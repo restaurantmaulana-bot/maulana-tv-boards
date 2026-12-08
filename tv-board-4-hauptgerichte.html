@@ -110,10 +110,10 @@ canvas{position:fixed;inset:0;z-index:2;pointer-events:none}
 
 /* ── HAUPTANSICHT — 2 Slides, je 9 Gerichte ── */
 .main-view{position:absolute;inset:0;z-index:15;
-  opacity:0;pointer-events:none;transition:opacity 1.4s cubic-bezier(.25,.46,.45,.94)}
+  opacity:0;pointer-events:none;transition:opacity 1.0s cubic-bezier(.25,.46,.45,.94)}
 .main-view.show{opacity:1;pointer-events:auto}
 .mv-slide{position:absolute;inset:0;padding:1.2vh 1.4vw 1.2vh;
-  opacity:0;transition:opacity 0.45s ease;pointer-events:none}
+  opacity:0;transition:opacity 0.75s cubic-bezier(.25,.46,.45,.94);pointer-events:none}
 .mv-slide.active{opacity:1;pointer-events:auto}
 
 /* ── CARD ANIMATIONS — von außen, dramatisch ── */
@@ -457,14 +457,14 @@ var CHOREOS = [
 
 ];
 
-var EASE_ENTRY  = 'cubic-bezier(.25,.46,.45,.94)';  /* smooth ease-out */
-var EASE_EXIT   = 'cubic-bezier(.55,.06,.68,.19)';  /* smooth ease-in  */
+var EASE_ENTRY  = 'cubic-bezier(.16,1,.3,1)';       /* spring ease-out */
+var EASE_EXIT   = 'cubic-bezier(.4,0,.8,.2)';       /* smooth ease-in  */
 
 /* timing */
 var QUAD_DUR    = 15000;  /* ms each quad scene stays on screen */
 var INTRO_DUR   = 4000;   /* ms intro (logo) stays on screen */
-var ENTRY_MS    = 760;    /* ms for one card entry animation */
-var EXIT_MS     = 560;    /* ms for one card exit animation */
+var ENTRY_MS    = 700;    /* ms for one card entry animation */
+var EXIT_MS     = 480;    /* ms for one card exit animation */
 
 var activeChoreo = null;  /* choreo in use by the current scene */
 
@@ -619,7 +619,7 @@ function triggerCardExit(slideIdx){
   var n = cards.length;
   cards.forEach(function(card,i){
     var anim = (lastChoreoObj && lastChoreoObj.eo[i]) ? lastChoreoObj.eo[i] : 'T';
-    var t = setTimeout(function(){ card.className='mv-card co-'+anim; }, (n-1-i)*24);
+    var t = setTimeout(function(){ card.className='mv-card co-'+anim; }, (n-1-i)*38);
     pendingTimers.push(t);
   });
 }
@@ -778,10 +778,10 @@ function showMainView(){
   activateSlide(0);
   for(var s=1; s<NUM_SLIDES; s++){
     (function(slideIdx){
-      /* 480ms vor dem Wechsel: Karten des laufenden Slides rausfliegen lassen */
+      /* 820ms vor dem Wechsel: Karten des laufenden Slides rausfliegen lassen */
       var tExit = setTimeout(function(){
         triggerCardExit(slideIdx-1);
-      }, SLIDE_DUR * slideIdx - 480);
+      }, SLIDE_DUR * slideIdx - 820);
       pendingTimers.push(tExit);
 
       var t = setTimeout(function(){
@@ -797,7 +797,7 @@ function showMainView(){
   /* letzter Slide: Karten sanft rausfahren, dann zu Quad */
   var tLastExit = setTimeout(function(){
     triggerCardExit(NUM_SLIDES - 1);
-  }, MAIN_DUR - 520);
+  }, MAIN_DUR - 820);
   pendingTimers.push(tLastExit);
 
   var t2 = setTimeout(function(){
