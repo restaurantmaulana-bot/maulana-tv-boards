@@ -302,15 +302,7 @@ img[src*="Objekt%204%202"]{transform:scaleX(-1)}
   to  {opacity:1;transform:none}}
 
 
-/* ── LOADING SCREEN ── */
-#loader{position:fixed;inset:0;z-index:999;background:#070f08;
-  display:flex;align-items:center;justify-content:center;
-  transition:opacity .6s ease}
-#loader.done{opacity:0;pointer-events:none}
-.ld-ring{width:5vw;height:5vw;border:2px solid rgba(201,168,76,.15);
-  border-top-color:rgba(201,168,76,.7);border-radius:50%;
-  animation:spin .8s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
+
 </style>
 </head>
 <body>
@@ -319,7 +311,6 @@ img[src*="Objekt%204%202"]{transform:scaleX(-1)}
 <div class="vign"></div>
 <div class="flash" id="flash"></div>
 
-<div id="loader"><div class="ld-ring"></div></div>
 <div class="stage">
   <div class="topbar">
     <div class="brand">M A U L A N A</div>
@@ -811,31 +802,10 @@ function showMainView(){
   });
 })();
 
-/* ═══ START — wait for all images ═══ */
+/* ═══ START ═══ */
 buildMainView();
 prebuildQuadScenes();
-(function(){
-  var srcs = [];
-  ALL_DISHES.forEach(function(d){ if(d.img) srcs.push(d.img); });
-  SCENES.forEach(function(sc){ if(sc.dishes) sc.dishes.forEach(function(d){ if(d.img) srcs.push(d.img); }); });
-  srcs = srcs.filter(function(s,i,a){ return a.indexOf(s)===i; });
-  var loaded = 0, total = srcs.length;
-  function check(){ loaded++; if(loaded >= total) go(); }
-  function go(){
-    var ld = document.getElementById('loader');
-    ld.className = 'done';
-    setTimeout(function(){ ld.style.display='none'; }, 650);
-    showMainView();
-  }
-  if(!total){ go(); return; }
-  srcs.forEach(function(src){
-    var img = new Image();
-    img.onload = img.onerror = check;
-    img.src = src;
-  });
-  /* safety: start after 4s even if some images fail */
-  setTimeout(function(){ if(loaded < total){ loaded = total; go(); } }, 4000);
-})();
+showMainView();
 
 /* particles removed for TV performance */
 
