@@ -70,8 +70,8 @@ canvas{position:fixed;inset:0;z-index:2;pointer-events:none}
 
 /* ── BREATHE — subtle living pulse on landed cards ── */
 @keyframes breathe{
-  0%,100%{transform:scale(1)}
-  50%    {transform:scale(1.013)}}
+  0%,100%{transform:translateZ(0) scale(1)}
+  50%    {transform:translateZ(0) scale(1.013)}}
 
 /* headGlow entfernt — filter-Animation nicht GPU-composited */
 
@@ -258,6 +258,7 @@ img[src*="Objekt%204%202"]{transform:scaleX(-1)}
     inset 0 -1px 0 rgba(201,168,76,.06);
   transform:translateZ(0);
   backface-visibility:hidden;
+  will-change:transform,opacity;
   contain:layout style}
 .qc-img-wrap{flex:1;min-height:0;position:relative;display:flex;align-items:center;
   justify-content:center;overflow:hidden;
@@ -296,7 +297,7 @@ img[src*="Objekt%204%202"]{transform:scaleX(-1)}
 /* INTRO */
 .intro-scene{position:absolute;inset:0;display:flex;flex-direction:column;
   align-items:center;justify-content:center;z-index:20;opacity:0;pointer-events:none;
-  transition:opacity 1.2s cubic-bezier(.25,.46,.45,.94)}
+  transition:opacity 0.5s cubic-bezier(.25,.46,.45,.94)}
 .intro-scene.show{opacity:1;pointer-events:auto}
 
 .intro-logo{
@@ -721,14 +722,14 @@ function exitAndAdvance(){
   var cards       = Array.from(quadArea.children);
 
   if(isIntro){
-    /* fade logo out (transition: opacity 1s), then load next scene */
+    /* fade logo out (transition: opacity 0.5s), then load next scene */
     introEl.className = 'intro-scene';
     var t = setTimeout(function(){
       cur = (cur+1) % SCENES.length;
       showScene(cur);
       var next = (SCENES[cur].type==='intro') ? INTRO_DUR : QUAD_DUR;
       setTimeout(exitAndAdvance, next);
-    }, 1050);
+    }, 500);
     pendingTimers.push(t);
     return;
   }
@@ -811,7 +812,7 @@ function showMainView(){
       showScene(cur);
       var next = (SCENES[cur].type==='intro') ? INTRO_DUR : QUAD_DUR;
       setTimeout(exitAndAdvance, next);
-    }, 1000);
+    }, 200);
   }, MAIN_DUR);
   pendingTimers.push(t2);
 }
