@@ -124,16 +124,13 @@ body{font-family:'Jost',sans-serif;color:#f0ebe0;
 .mv-slide.active{opacity:1;pointer-events:auto}
 
 /* ── CARD ANIMATIONS — von außen, dramatisch ── */
-/* TV-optimierte Animationen: nur opacity + translateY */
-@keyframes cI_all{from{opacity:0;transform:translateY(2.5vh)}to{opacity:1;transform:none}}
-@keyframes cO_all{to{opacity:0;transform:translateY(-2vh)}}
-
-.mv-card.ci-R,.mv-card.ci-L,.mv-card.ci-T,.mv-card.ci-B,
-.mv-card.ci-TR,.mv-card.ci-TL,.mv-card.ci-BR,.mv-card.ci-BL,
-.mv-card.ci-Z{animation:cI_all .55s cubic-bezier(.25,.46,.45,.94) both}
-.mv-card.co-R,.mv-card.co-L,.mv-card.co-T,.mv-card.co-B,
-.mv-card.co-TR,.mv-card.co-TL,.mv-card.co-BR,.mv-card.co-BL,
-.mv-card.co-Z{animation:cO_all .28s cubic-bezier(.4,0,1,1) both}
+.mv-card{transition:opacity .45s ease,transform .45s ease}
+.mv-card.ci-T,.mv-card.ci-R,.mv-card.ci-L,.mv-card.ci-B,
+.mv-card.ci-TR,.mv-card.ci-TL,.mv-card.ci-BR,.mv-card.ci-BL,.mv-card.ci-Z{
+  opacity:1!important;transform:none!important}
+.mv-card.co-T,.mv-card.co-R,.mv-card.co-L,.mv-card.co-B,
+.mv-card.co-TR,.mv-card.co-TL,.mv-card.co-BR,.mv-card.co-BL,.mv-card.co-Z{
+  opacity:0!important;transform:translateY(-1.5vh)!important}
 .mv-grid{display:grid;grid-template-columns:repeat(5,1fr);
   grid-template-rows:repeat(2,1fr);gap:1.1vh 1.0vw;height:100%;isolation:isolate}
 .mv-grid-4{grid-template-columns:repeat(4,1fr)}
@@ -473,7 +470,7 @@ SCENES.forEach(function(s,i){
   d.className = 'dot'+(i===0?' on':'');
   dotsEl.appendChild(d);
 });
-function updDots(i){ Array.from(dotsEl.children).forEach(function(d,j){ d.className='dot'+(j===i?' on':''); }); }
+function updDots(i){ [].slice.call(dotsEl.children).forEach(function(d,j){ d.className='dot'+(j===i?' on':''); }); }
 
 var introEl    = document.getElementById('intro');
 var storyCol   = document.getElementById('storyCol');
@@ -492,6 +489,8 @@ function buildMainView(){
     group.forEach(function(d){
       var c = document.createElement('div');
       c.className = 'mv-card';
+      c.style.opacity='0';
+      c.style.transform='translateY(1.5vh)';
       var imgContent = d.img
         ? '<img class="mv-img" src="'+d.img+'" alt="" loading="eager" onerror="var ph=document.createElement(\'div\');ph.className=\'mv-no-img\';ph.innerHTML=\'<div class=\\\'mv-no-img-icon\\\'>🍽</div><div class=\\\'mv-no-img-label\\\'>Bald verfügbar</div>\';this.replaceWith(ph)">'
         : '<div class="mv-no-img"><div class="mv-no-img-icon">🍽</div><div class="mv-no-img-label">Bald verfügbar</div></div>';
@@ -565,38 +564,23 @@ var lastChoreoObj = null;
 function triggerCardEntry(slideIdx){
   var grid = document.getElementById('mvGrid'+slideIdx);
   if(!grid) return;
-  var cards = Array.from(grid.children);
-  var choreoSet = (slideIdx === 0) ? MV_CHOREOS_5 : MV_CHOREOS_4;
-  var opts = choreoSet.map(function(_,i){return i;}).filter(function(i){return i!==lastMvChoreo;});
-  var ci = opts[Math.floor(Math.random()*opts.length)];
-  lastMvChoreo = ci;
-  lastChoreoObj = choreoSet[ci];
-  var ch = lastChoreoObj;
+  var cards = [].slice.call(grid.children);
   cards.forEach(function(card,i){
-    card.className = 'mv-card';
-    var d    = ch.d[i]  !== undefined ? ch.d[i]  : i*50;
-    var anim = ch.ei[i] !== undefined ? ch.ei[i] : 'T';
-    var t1 = setTimeout(function(){
-      card.className = 'mv-card ci-'+anim;
-      /* nur zurücksetzen wenn noch kein Exit läuft */
-      var t2 = setTimeout(function(){
-        if(card.className.indexOf('ci-') >= 0) card.className='mv-card';
-      }, 800);
-      pendingTimers.push(t2);
-    }, d);
-    pendingTimers.push(t1);
+    card.style.transitionDelay = (i*40)+'ms';
+    card.style.opacity = '1';
+    card.style.transform = 'none';
   });
 }
 
 function triggerCardExit(slideIdx){
   var grid = document.getElementById('mvGrid'+slideIdx);
   if(!grid) return;
-  var cards = Array.from(grid.children);
+  var cards = [].slice.call(grid.children);
   var n = cards.length;
   cards.forEach(function(card,i){
-    var anim = (lastChoreoObj && lastChoreoObj.eo[i]) ? lastChoreoObj.eo[i] : 'T';
-    var t = setTimeout(function(){ card.className='mv-card co-'+anim; }, (n-1-i)*22);
-    pendingTimers.push(t);
+    card.style.transitionDelay = ((n-1-i)*25)+'ms';
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(-1.5vh)';
   });
 }
 
@@ -634,25 +618,19 @@ function prebuildQuadScenes(){
 }
 
 function showQuadScene(sceneIdx){
-  /* hide all pre-built grids */
-  Object.keys(quadSceneEls).forEach(function(k){
+  /* hide all grids instantly, then fade in target */
+  for(var k in quadSceneEls){
+    if(!quadSceneEls.hasOwnProperty(k)) continue;
     var el = quadSceneEls[k];
+    el.style.transition = 'none';
     el.style.opacity = '0';
     el.style.pointerEvents = 'none';
-    Array.from(el.children).forEach(function(c){ c.style.animation=''; });
-  });
+  }
   var grid = quadSceneEls[sceneIdx];
   if(!grid) return;
-  /* stagger-fade cards in */
-  var cards = Array.from(grid.children);
-  cards.forEach(function(card, i){
-    card.style.opacity = '0';
-    card.style.animation = 'none';
-    var t = setTimeout(function(){
-      card.style.animation = 'cI_all .5s cubic-bezier(.25,.46,.45,.94) both';
-    }, i * 45);
-    pendingTimers.push(t);
-  });
+  /* force reflow then fade in */
+  void grid.offsetWidth;
+  grid.style.transition = 'opacity .45s ease';
   grid.style.opacity = '1';
   grid.style.pointerEvents = 'auto';
 }
@@ -660,14 +638,9 @@ function showQuadScene(sceneIdx){
 function hideQuadScene(sceneIdx){
   var grid = quadSceneEls[sceneIdx];
   if(!grid) return;
-  var cards = Array.from(grid.children);
-  var n = cards.length;
-  cards.forEach(function(card, i){
-    var t = setTimeout(function(){
-      card.style.animation = 'cO_all .25s cubic-bezier(.4,0,1,1) both';
-    }, (n-1-i)*20);
-    pendingTimers.push(t);
-  });
+  grid.style.transition = 'opacity .3s ease';
+  grid.style.opacity = '0';
+  grid.style.pointerEvents = 'none';
 }
 
 /* ═══ SHOW SCENE ═══ */
@@ -675,9 +648,7 @@ function showScene(i){
   var sc = SCENES[i];
   updDots(i);
 
-  /* subtle flash between scenes */
-  flashEl.className = 'flash pop';
-  setTimeout(function(){ flashEl.className='flash'; }, 520);
+
 
   /* progress bar for this scene's duration */
   var sceneDur = (sc.type==='intro') ? INTRO_DUR : QUAD_DUR;
@@ -705,7 +676,7 @@ function exitAndAdvance(){
 
   var isIntro     = (SCENES[cur].type === 'intro');
   var isLastScene = (!isIntro && cur === SCENES.length - 1);
-  var cards       = Array.from(quadArea.children);
+  var cards       = [].slice.call(quadArea.children);
 
   if(isIntro){
     /* fade logo out (transition: opacity 0.5s), then load next scene */
@@ -722,7 +693,7 @@ function exitAndAdvance(){
 
   /* fade out current scene cards */
   hideQuadScene(cur);
-  var waitMs = (SCENES.length * 20) + EXIT_MS + 80;
+  var waitMs = 350; /* 300ms fade + 50ms buffer */
 
   if(isLastScene){
     /* letzte Szene fertig → zurück zur Hauptansicht */
@@ -760,8 +731,6 @@ function showMainView(){
       pendingTimers.push(tExit);
 
       var t = setTimeout(function(){
-        flashEl.className='flash pop';
-        setTimeout(function(){ flashEl.className='flash'; },520);
         startProgress(SLIDE_DUR);
         activateSlide(slideIdx);
       }, SLIDE_DUR * slideIdx);
