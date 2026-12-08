@@ -65,7 +65,7 @@ body{font-family:'Jost',sans-serif;color:#f0ebe0;
 /* shimBrd entfernt — border-color Animationen sind nicht GPU-composited */
 
 /* ── STAGE ── */
-.stage{position:absolute;top:0;left:0;right:0;bottom:0;z-index:10;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
+.stage{position:fixed;top:0;left:0;right:0;bottom:0;z-index:10;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
 .topbar{-webkit--webkit-flex-shrink:0;flex-shrink:0;-webkit-flex-shrink:0;flex-shrink:0;height:9vh;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;
   padding:0 3.2vw;border-bottom:1px solid rgba(201,168,76,.18);
   background:rgba(2,6,3,.99);
@@ -78,11 +78,11 @@ body{font-family:'Jost',sans-serif;color:#f0ebe0;
 .scene-prog{position:absolute;bottom:0;left:0;height:1.5px;width:0%;pointer-events:none;
   background:linear-gradient(90deg,transparent,#c9a84c 35%,#f2df82 65%,transparent)}
 .brand{font-family:'Cormorant Garamond',serif;font-size:1.0vw;letter-spacing:.55em;
-  text--webkit-transform:uppercase;transform:uppercase;color:rgba(201,168,76,.45);font-weight:600;font-style:italic}
+  text-transform:uppercase;color:rgba(201,168,76,.45);font-weight:600;font-style:italic}
 .board-title{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:2.8vw;
   background:linear-gradient(110deg,#c8a44a 0%,#f2df82 45%,#e8cc6a 60%,#c8a44a 100%);
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-  letter-spacing:.22em;text--webkit-transform:uppercase;transform:uppercase;
+  letter-spacing:.22em;text-transform:uppercase;
   -webkit-filter:drop-shadow(0 0 24px rgba(201,168,76,.22));
   position:absolute;left:50%;-webkit-transform:translateX(-50%);transform:translateX(-50%);white-space:nowrap}
 /* slim indicator dots — unter dem Datum, rechts */
@@ -90,7 +90,7 @@ body{font-family:'Jost',sans-serif;color:#f0ebe0;
 .dot{width:.38vw;height:.38vw;border-radius:50%;background:rgba(201,168,76,.18);transition:background .5s,transform .4s}
 .dot.on{background:rgba(201,168,76,.7);transform:scale(1.3)}
 
-.scene-area{-webkit-flex:1;-webkit-flex:1;flex:1;min-height:0;display:-webkit-flex;display:flex;position:relative;overflow:hidden}
+.scene-area{-webkit-flex:1;flex:1;min-height:0;display:-webkit-flex;display:flex;position:relative;overflow:hidden}
 
 /* ── HAUPTANSICHT — 2 Slides, je 9 Gerichte ── */
 .main-view{position:absolute;top:0;left:0;right:0;bottom:0;z-index:15;
@@ -108,9 +108,9 @@ body{font-family:'Jost',sans-serif;color:#f0ebe0;
 .mv-card.co-T,.mv-card.co-R,.mv-card.co-L,.mv-card.co-B,
 .mv-card.co-TR,.mv-card.co-TL,.mv-card.co-BR,.mv-card.co-BL,.mv-card.co-Z{
   opacity:0!important;transform:translateY(-1.5vh)!important}
-.mv-grid{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;height:100%;gap:1.0vh .8vw;}
-.mv-grid .mv-card{width:calc(20% - .8vw);-webkit-box-sizing:border-box;box-sizing:border-box;}
-.mv-grid-4 .mv-card{width:calc(25% - .8vw);}
+.mv-grid{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;height:100%;gap:.8vh .6vw;align-content:flex-start;}
+.mv-grid .mv-card{width:calc(20% - .48vw);height:calc(50% - .4vh);-webkit-box-sizing:border-box;box-sizing:border-box;}
+.mv-grid-4 .mv-card{width:calc(25% - .45vw);}
 
 /* ── CARD ── */
 .mv-card{border:1px solid rgba(201,168,76,.18);border-radius:7px;
@@ -145,7 +145,7 @@ img[src*="Objekt%204%202"]{transform:scaleX(-1)}
 .mv-no-img{width:100%;height:100%;display:flex;flex-direction:column;
   align-items:center;justify-content:center;gap:1.4vh;background:rgba(5,14,8,1)}
 .mv-no-img-icon{font-size:6vh;opacity:.3}
-.mv-no-img-label{font-size:.85vw;letter-spacing:.2em;text--webkit-transform:uppercase;transform:uppercase;
+.mv-no-img-label{font-size:.85vw;letter-spacing:.2em;text-transform:uppercase;
   color:rgba(201,168,76,.3);font-weight:600}
 
 /* Info-Leiste */
@@ -165,7 +165,7 @@ img[src*="Objekt%204%202"]{transform:scaleX(-1)}
 
 /* Story column — hidden */
 .story-col{display:none}
-.sc-num{font-size:.75vw;letter-spacing:.06em;text--webkit-transform:uppercase;transform:uppercase;color:rgba(201,168,76,.5);font-weight:700;
+.sc-num{font-size:.75vw;letter-spacing:.06em;text-transform:uppercase;color:rgba(201,168,76,.5);font-weight:700;
   opacity:0;-webkit-transform:translateX(-2.5vw);transform:translateX(-2.5vw);transition:opacity .6s,transform .6s,letter-spacing 1s .05s cubic-bezier(.25,.46,.45,.94)}
 .sc-head{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:4vw;line-height:1.02;color:#f2df82;
   text-shadow:0 0 60px rgba(201,168,76,.18);
@@ -175,7 +175,7 @@ img[src*="Objekt%204%202"]{transform:scaleX(-1)}
   transition:width .9s .12s cubic-bezier(.25,.46,.45,.94)}
 .sc-story{font-size:.94vw;color:rgba(255,228,160,.68);font-style:italic;font-weight:300;line-height:1.85;
   opacity:0;-webkit-transform:translateY(1.5vh);transform:translateY(1.5vh);transition:opacity .65s .22s,transform .65s .22s}
-.sc-tag{margin-top:2.8vh;font-size:.76vw;letter-spacing:.22em;text--webkit-transform:uppercase;transform:uppercase;
+.sc-tag{margin-top:2.8vh;font-size:.76vw;letter-spacing:.22em;text-transform:uppercase;
   color:rgba(201,168,76,.44);font-weight:600;opacity:0;transition:opacity .55s .34s}
 .story-col.show .sc-head,.story-col.show .sc-story,.story-col.show .sc-tag{opacity:1;transform:none}
 .story-col.show .sc-num{opacity:1;-webkit-transform:none;transform:none;letter-spacing:.5em}
@@ -183,12 +183,12 @@ img[src*="Objekt%204%202"]{transform:scaleX(-1)}
 .story-col.show .sc-rule{width:72%}
 
 /* Quad grid — 4 × 2 */
-.quad-area{-webkit-flex:1;-webkit-flex:1;flex:1;min-width:0;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;gap:1.0vh .8vw;padding:1.2vh 1.6vw;position:relative;}
+.quad-area{-webkit-flex:1;flex:1;min-width:0;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;gap:.8vh .6vw;padding:1.0vh 1.4vw;position:relative;}
 
 /* Dish card */
 .qc{background:rgba(4,10,5,1);border:1px solid rgba(201,168,76,.18);border-radius:7px;
   overflow:hidden;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;position:relative;
-  width:calc(25% - .8vw);-webkit-box-sizing:border-box;box-sizing:border-box;height:calc(50% - .5vh);
+  width:calc(25% - .6vw);-webkit-box-sizing:border-box;box-sizing:border-box;height:calc(50% - .4vh);
   box-shadow:0 4px 20px rgba(0,0,0,.7);
   
 }
@@ -249,7 +249,7 @@ img[src*="Objekt%204%202"]{transform:scaleX(-1)}
 /* tagline — sanfte Einblendung nach dem Logo */
 .intro-tagline{
   font-family:'Cormorant Garamond',serif;font-size:2.1vw;
-  letter-spacing:.55em;text--webkit-transform:uppercase;transform:uppercase;
+  letter-spacing:.55em;text-transform:uppercase;
   color:rgba(201,168,76,.55);margin-top:4vh;font-style:italic;
   animation:tagReveal 1.2s cubic-bezier(.25,.46,.45,.94) 1.8s both}
 @keyframes tagReveal{
@@ -578,11 +578,11 @@ function prebuildQuadScenes(){
     if(sc.type !== 'quad') return;
     var grid = document.createElement('div');
     grid.className = 'quad-grid-pre';
-    grid.style.cssText = 'position:absolute;top:0;left:0;right:0;bottom:0;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;gap:1.0vh .8vw;padding:1.2vh 1.6vw;opacity:0;pointer-events:none;-webkit-box-sizing:border-box;box-sizing:border-box';
+    grid.style.cssText = 'position:absolute;top:0;left:0;right:0;bottom:0;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;gap:.8vh .6vw;padding:1.0vh 1.4vw;opacity:0;pointer-events:none;-webkit-box-sizing:border-box;box-sizing:border-box';
     sc.dishes.forEach(function(d){
       var card = document.createElement('div');
       card.className = 'qc';
-      card.style.cssText='width:calc(25% - .6vw);height:calc(50% - .5vh);box-sizing:border-box;-webkit-box-sizing:border-box';
+      card.style.cssText='width:calc(25% - .6vw);height:calc(50% - .4vh);-webkit-box-sizing:border-box;box-sizing:border-box;';
       var imgH = d.img
         ? '<img src="'+d.img+'" alt="'+d.name+'" style="width:100%;height:100%;object-fit:contain;display:block" loading="eager" decoding="async" onerror="this.style.display='none'">'
         : '<div class="qc-emoji">🍽</div>';
