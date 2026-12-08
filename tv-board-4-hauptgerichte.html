@@ -55,8 +55,8 @@ body{font-family:'Jost',sans-serif;color:#f0ebe0;
 
 /* ── BREATHE — subtle living pulse on landed cards ── */
 @keyframes breathe{
-  0%,100%{transform:translateZ(0) scale(1)}
-  50%    {transform:translateZ(0) scale(1.013)}}
+  0%,100%{-webkit-transform:scale(1);transform:scale(1)}
+  50%    {-webkit-transform:scale(1.013);transform:scale(1.013)}}
 
 /* headGlow entfernt — filter-Animation nicht GPU-composited */
 
@@ -65,8 +65,8 @@ body{font-family:'Jost',sans-serif;color:#f0ebe0;
 /* shimBrd entfernt — border-color Animationen sind nicht GPU-composited */
 
 /* ── STAGE ── */
-.stage{position:fixed;top:0;left:0;right:0;bottom:0;z-index:10;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
-.topbar{-webkit--webkit-flex-shrink:0;flex-shrink:0;-webkit-flex-shrink:0;flex-shrink:0;height:9vh;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;
+.stage{position:absolute;top:0;left:0;right:0;bottom:0;z-index:10;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
+.topbar{-webkit-flex-shrink:0;flex-shrink:0;height:9vh;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;
   padding:0 3.2vw;border-bottom:1px solid rgba(201,168,76,.18);
   background:rgba(2,6,3,.99);
   position:relative;overflow:hidden;
@@ -94,7 +94,7 @@ body{font-family:'Jost',sans-serif;color:#f0ebe0;
 
 /* ── HAUPTANSICHT — 2 Slides, je 9 Gerichte ── */
 .main-view{position:absolute;top:0;left:0;right:0;bottom:0;z-index:15;
-  opacity:0;pointer-events:none;transition:opacity 0.55s cubic-bezier(.25,.46,.45,.94)}
+  opacity:0;pointer-events:none;-webkit-transition:opacity 0.55s cubic-bezier(.25,.46,.45,.94);transition:opacity 0.55s cubic-bezier(.25,.46,.45,.94)}
 .main-view.show{opacity:1;pointer-events:auto}
 .mv-slide{position:absolute;top:0;left:0;right:0;bottom:0;padding:1.2vh 1.4vw 1.2vh;
   opacity:0;-webkit-transition:opacity 0.42s cubic-bezier(.25,.46,.45,.94);transition:opacity 0.42s cubic-bezier(.25,.46,.45,.94);pointer-events:none}
@@ -113,22 +113,21 @@ body{font-family:'Jost',sans-serif;color:#f0ebe0;
 .mv-grid-4 .mv-card{width:calc(25% - .45vw);}
 
 /* ── CARD ── */
-.mv-card{border:1px solid rgba(201,168,76,.18);border-radius:7px;
-  overflow:hidden;display:flex;flex-direction:column;position:relative;
-  background:rgba(4,10,5,1);
-  box-shadow:0 4px 20px rgba(0,0,0,.7);
+.mv-card{border:1px solid rgba(201,168,76,.22);border-radius:9px;
+  overflow:hidden;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;position:relative;
+  background:rgba(5,12,6,1);
+  box-shadow:0 6px 24px rgba(0,0,0,.75),inset 0 1px 0 rgba(201,168,76,.08);
 }
 
 /* Bildfläche */
 .mv-img-area{-webkit-flex:1;flex:1;min-height:0;position:relative;overflow:hidden;
   background:radial-gradient(ellipse 78% 70% at 50% 48%,rgba(10,30,14,.85) 0%,rgba(3,7,4,1) 100%)}
-.mv-img{width:100%;height:100%;object-fit:contain;display:block;padding:1% 2%;
+.mv-img{width:100%;height:100%;object-fit:contain;display:block;padding:2% 3%;
   image-rendering:-webkit-optimize-contrast;image-rendering:high-quality;
-  filter:brightness(1.06) contrast(1.05) saturate(1.10)
-         drop-shadow(0 28px 70px rgba(0,0,0,.98)) drop-shadow(0 8px 20px rgba(0,0,0,.75))
-         drop-shadow(0 2px 6px rgba(0,0,0,.5))}
+  -webkit-filter:brightness(1.06) saturate(1.08) drop-shadow(0 12px 30px rgba(0,0,0,.9));
+  filter:brightness(1.06) saturate(1.08) drop-shadow(0 12px 30px rgba(0,0,0,.9))}
 /* Chapli Kabab — horizontal gespiegelt */
-img[src*="Objekt%204%202"]{transform:scaleX(-1)}
+img[src*="Objekt%204%202"]{-webkit-transform:scaleX(-1);transform:scaleX(-1)}
 
 /* warm shadow under food */
 .mv-img-area::after{content:'';position:absolute;bottom:5%;left:20%;right:20%;height:10%;
@@ -186,20 +185,18 @@ img[src*="Objekt%204%202"]{transform:scaleX(-1)}
 .quad-area{-webkit-flex:1;flex:1;min-width:0;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;gap:.8vh .6vw;padding:1.0vh 1.4vw;position:relative;}
 
 /* Dish card */
-.qc{background:rgba(4,10,5,1);border:1px solid rgba(201,168,76,.18);border-radius:7px;
+.qc{background:rgba(5,12,6,1);border:1px solid rgba(201,168,76,.22);border-radius:9px;
   overflow:hidden;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;position:relative;
   width:calc(25% - .6vw);-webkit-box-sizing:border-box;box-sizing:border-box;height:calc(50% - .4vh);
-  box-shadow:0 4px 20px rgba(0,0,0,.7);
-  
+  box-shadow:0 6px 24px rgba(0,0,0,.75),inset 0 1px 0 rgba(201,168,76,.08);
 }
 .qc-img-wrap{-webkit-flex:1;flex:1;min-height:0;position:relative;display:flex;align-items:center;
   justify-content:center;overflow:hidden;
   background:radial-gradient(ellipse 78% 70% at 50% 48%,rgba(10,30,14,.85) 0%,rgba(3,7,4,1) 100%)}
-.qc-img{max-width:96%;max-height:96%;object-fit:contain;
+.qc-img{max-width:92%;max-height:92%;object-fit:contain;
   image-rendering:-webkit-optimize-contrast;image-rendering:high-quality;
-  filter:brightness(1.07) contrast(1.05) saturate(1.10)
-         drop-shadow(0 25px 65px rgba(0,0,0,.98)) drop-shadow(0 6px 18px rgba(0,0,0,.75))
-         drop-shadow(0 2px 6px rgba(0,0,0,.5))}
+  -webkit-filter:brightness(1.07) saturate(1.08) drop-shadow(0 10px 28px rgba(0,0,0,.9));
+  filter:brightness(1.07) saturate(1.08) drop-shadow(0 10px 28px rgba(0,0,0,.9))}
 .qc.landed .qc-img,.qc.landed .qc-emoji{animation:breathe 4.4s ease-in-out .6s infinite}
 .qc-emoji{font-size:9.5vh;-webkit-filter:drop-shadow(0 10px 24px rgba(0,0,0,.8))}
 /* Nr-Chip */
@@ -227,9 +224,9 @@ img[src*="Objekt%204%202"]{transform:scaleX(-1)}
 
 
 /* INTRO */
-.intro-scene{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;z-index:20;opacity:0;pointer-events:none;
-  transition:opacity 0.5s cubic-bezier(.25,.46,.45,.94)}
+.intro-scene{position:absolute;top:0;left:0;right:0;bottom:0;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;
+  -webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;z-index:20;opacity:0;pointer-events:none;
+  -webkit-transition:opacity 0.5s cubic-bezier(.25,.46,.45,.94);transition:opacity 0.5s cubic-bezier(.25,.46,.45,.94)}
 .intro-scene.show{opacity:1;pointer-events:auto}
 
 .intro-logo{
@@ -432,6 +429,7 @@ function startProgress(ms){
   progEl.style.webkitTransition = 'none'; progEl.style.transition='none';
   progEl.style.width = '0%';
   requestAnimationFrame(function(){ requestAnimationFrame(function(){
+    progEl.style.webkitTransition = 'width '+ms+'ms linear';
     progEl.style.transition = 'width '+ms+'ms linear';
     progEl.style.width = '100%';
   }); });
