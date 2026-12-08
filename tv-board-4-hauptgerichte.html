@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=3840, initial-scale=1">
+<meta name="viewport" content="width=1920, initial-scale=1">
 <link rel="preload" href="fotos_aa/kabuli_palau.webp" as="image" type="image/webp">
 <link rel="preload" href="fotos_aa/afghan_chalaw.webp" as="image" type="image/webp">
 <link rel="preload" href="fotos_aa/Objekt%2023.webp" as="image" type="image/webp">
@@ -49,24 +49,14 @@
 }
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);
-  background-image:
-    radial-gradient(ellipse 130% 90% at 50% -5%,rgba(14,48,20,.72) 0%,transparent 55%),
-    radial-gradient(ellipse 60% 40% at 20% 100%,rgba(10,32,14,.45) 0%,transparent 50%),
-    radial-gradient(ellipse 60% 40% at 80% 100%,rgba(10,32,14,.45) 0%,transparent 50%)}
+}
 body{font-family:'Jost',sans-serif;color:#f0ebe0;
   -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
   text-rendering:optimizeLegibility;font-kerning:normal;
   font-feature-settings:"kern" 1,"liga" 1,"calt" 1}
-canvas{position:fixed;inset:0;z-index:2;pointer-events:none}
-.amb{position:fixed;inset:0;z-index:1;background:
-  radial-gradient(ellipse 100% 55% at 50% -5%,rgba(8,38,14,.92) 0%,transparent 60%),
-  var(--bg)}
-.vign{position:fixed;inset:0;z-index:9;pointer-events:none;
-  background:radial-gradient(ellipse 100% 100% at 50% 50%,transparent 55%,rgba(0,0,0,.55) 100%)}
+.vign{display:none}
 /* film-grain noise overlay */
-.grain{position:fixed;inset:0;z-index:8;pointer-events:none;opacity:.028;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-repeat:repeat;background-size:200px 200px}
+
 .rays{display:none}
 .flash{position:fixed;inset:0;z-index:99;pointer-events:none;opacity:0}
 .flash.pop{animation:flashPop .9s ease forwards}
@@ -134,48 +124,16 @@ canvas{position:fixed;inset:0;z-index:2;pointer-events:none}
 .mv-slide.active{opacity:1;pointer-events:auto}
 
 /* ── CARD ANIMATIONS — von außen, dramatisch ── */
-/* Eingang: von off-screen */
-@keyframes cI_R  {from{opacity:0;transform:translateX(70vw)  scale(.8)}           to{opacity:1;transform:none}}
-@keyframes cI_L  {from{opacity:0;transform:translateX(-70vw) scale(.8)}           to{opacity:1;transform:none}}
-@keyframes cI_T  {from{opacity:0;transform:translateY(-65vh) scale(.82)}          to{opacity:1;transform:none}}
-@keyframes cI_B  {from{opacity:0;transform:translateY(65vh)  scale(.82)}          to{opacity:1;transform:none}}
-@keyframes cI_TR {from{opacity:0;transform:translate(55vw,-50vh) rotate(6deg) scale(.75)}  to{opacity:1;transform:none}}
-@keyframes cI_TL {from{opacity:0;transform:translate(-55vw,-50vh) rotate(-6deg) scale(.75)} to{opacity:1;transform:none}}
-@keyframes cI_BR {from{opacity:0;transform:translate(55vw,50vh) rotate(-6deg) scale(.75)}  to{opacity:1;transform:none}}
-@keyframes cI_BL {from{opacity:0;transform:translate(-55vw,50vh) rotate(6deg) scale(.75)}  to{opacity:1;transform:none}}
-@keyframes cI_Z  {from{opacity:0;transform:scale(.32) rotate(14deg)}              to{opacity:1;transform:none}}
+/* TV-optimierte Animationen: nur opacity + translateY */
+@keyframes cI_all{from{opacity:0;transform:translateY(2.5vh)}to{opacity:1;transform:none}}
+@keyframes cO_all{to{opacity:0;transform:translateY(-2vh)}}
 
-/* Ausgang: nach außen — alle 9 Richtungen + Z */
-@keyframes cO_R  {to{opacity:0;transform:translateX(70vw)  scale(.8)}}
-@keyframes cO_L  {to{opacity:0;transform:translateX(-70vw) scale(.8)}}
-@keyframes cO_T  {to{opacity:0;transform:translateY(-65vh) scale(.82)}}
-@keyframes cO_B  {to{opacity:0;transform:translateY(65vh)  scale(.82)}}
-@keyframes cO_TR {to{opacity:0;transform:translate(55vw,-50vh) rotate(6deg) scale(.75)}}
-@keyframes cO_TL {to{opacity:0;transform:translate(-55vw,-50vh) rotate(-6deg) scale(.75)}}
-@keyframes cO_BR {to{opacity:0;transform:translate(55vw,50vh) rotate(-6deg) scale(.75)}}
-@keyframes cO_BL {to{opacity:0;transform:translate(-55vw,50vh) rotate(6deg) scale(.75)}}
-@keyframes cO_Z  {to{opacity:0;transform:scale(.32) rotate(-14deg)}}
-
-/* expo ease-out: schneller Start, sanfte Landung */
-.mv-card.ci-R  {animation:cI_R  0.62s cubic-bezier(.16,1,.3,1) both}
-.mv-card.ci-L  {animation:cI_L  0.62s cubic-bezier(.16,1,.3,1) both}
-.mv-card.ci-T  {animation:cI_T  0.58s cubic-bezier(.16,1,.3,1) both}
-.mv-card.ci-B  {animation:cI_B  0.58s cubic-bezier(.16,1,.3,1) both}
-.mv-card.ci-TR {animation:cI_TR 0.65s cubic-bezier(.16,1,.3,1) both}
-.mv-card.ci-TL {animation:cI_TL 0.65s cubic-bezier(.16,1,.3,1) both}
-.mv-card.ci-BR {animation:cI_BR 0.65s cubic-bezier(.16,1,.3,1) both}
-.mv-card.ci-BL {animation:cI_BL 0.65s cubic-bezier(.16,1,.3,1) both}
-.mv-card.ci-Z  {animation:cI_Z  0.68s cubic-bezier(.16,1,.3,1) both}
-
-.mv-card.co-R  {animation:cO_R  0.30s cubic-bezier(.4,0,.8,.2) both}
-.mv-card.co-L  {animation:cO_L  0.30s cubic-bezier(.4,0,.8,.2) both}
-.mv-card.co-T  {animation:cO_T  0.28s cubic-bezier(.4,0,.8,.2) both}
-.mv-card.co-B  {animation:cO_B  0.28s cubic-bezier(.4,0,.8,.2) both}
-.mv-card.co-TR {animation:cO_TR 0.32s cubic-bezier(.4,0,.8,.2) both}
-.mv-card.co-TL {animation:cO_TL 0.32s cubic-bezier(.4,0,.8,.2) both}
-.mv-card.co-BR {animation:cO_BR 0.32s cubic-bezier(.4,0,.8,.2) both}
-.mv-card.co-BL {animation:cO_BL 0.32s cubic-bezier(.4,0,.8,.2) both}
-.mv-card.co-Z  {animation:cO_Z  0.28s cubic-bezier(.4,0,.8,.2) both}
+.mv-card.ci-R,.mv-card.ci-L,.mv-card.ci-T,.mv-card.ci-B,
+.mv-card.ci-TR,.mv-card.ci-TL,.mv-card.ci-BR,.mv-card.ci-BL,
+.mv-card.ci-Z{animation:cI_all .55s cubic-bezier(.25,.46,.45,.94) both}
+.mv-card.co-R,.mv-card.co-L,.mv-card.co-T,.mv-card.co-B,
+.mv-card.co-TR,.mv-card.co-TL,.mv-card.co-BR,.mv-card.co-BL,
+.mv-card.co-Z{animation:cO_all .28s cubic-bezier(.4,0,1,1) both}
 .mv-grid{display:grid;grid-template-columns:repeat(5,1fr);
   grid-template-rows:repeat(2,1fr);gap:1.1vh 1.0vw;height:100%;isolation:isolate}
 .mv-grid-4{grid-template-columns:repeat(4,1fr)}
@@ -357,9 +315,6 @@ img[src*="Objekt%204%202"]{transform:scaleX(-1)}
 </head>
 <body>
 
-<canvas id="fx"></canvas>
-<div class="amb"></div>
-<div class="grain"></div>
 <div class="rays"><div class="lr lr1"></div><div class="lr lr2"></div><div class="lr lr3"></div></div>
 <div class="vign"></div>
 <div class="flash" id="flash"></div>
@@ -393,6 +348,7 @@ img[src*="Objekt%204%202"]{transform:scaleX(-1)}
       <div class="sc-tag"   id="scTag"></div>
     </div>
     <div class="quad-area" id="quadArea"></div>
+<div id="scenePool" style="display:none"></div>
   </div>
 </div>
 
@@ -661,54 +617,65 @@ function activateSlide(idx){
   if(idx >= 0) triggerCardEntry(idx);
 }
 
-/* ═══ BUILD CARDS — choreographed entry ═══ */
-function buildCards(dishes){
-  quadArea.innerHTML = '';
-  activeChoreo = CHOREOS[Math.floor(Math.random() * CHOREOS.length)];
-  var cin = activeChoreo.in;
+/* ═══ PRE-BUILT QUAD SCENES ═══ */
+var quadSceneEls = {};  /* scene index → grid element */
 
-  dishes.forEach(function(d,i){
-    var card = document.createElement('div');
-    card.className = 'qc';
+function prebuildQuadScenes(){
+  SCENES.forEach(function(sc, si){
+    if(sc.type !== 'quad') return;
+    var grid = document.createElement('div');
+    grid.className = 'quad-grid-pre';
+    grid.style.cssText = 'position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr);gap:1.1vh 1.0vw;padding:1.2vh 1.4vw;opacity:0;pointer-events:none';
+    sc.dishes.forEach(function(d){
+      var card = document.createElement('div');
+      card.className = 'qc';
+      var imgH = d.img
+        ? '<img src="'+d.img+'" alt="'+d.name+'" style="width:100%;height:100%;object-fit:contain;display:block" loading="eager" decoding="async" onerror="this.style.display='none'">'
+        : '<div class="qc-emoji">🍽</div>';
+      card.innerHTML =
+        '<div class="qc-img-wrap"><div class="qc-nr">'+d.nr+'</div>'+imgH+'</div>'
+        +'<div class="qc-info"><div class="qc-top-row"><div class="qc-name">'+d.name+'</div><div class="qc-price">'+d.price+'</div></div><div class="qc-sub">'+d.sub+'</div></div>';
+      grid.appendChild(card);
+    });
+    document.getElementById('quadArea').appendChild(grid);
+    quadSceneEls[si] = grid;
+  });
+}
+
+function showQuadScene(sceneIdx){
+  /* hide all pre-built grids */
+  Object.keys(quadSceneEls).forEach(function(k){
+    var el = quadSceneEls[k];
+    el.style.opacity = '0';
+    el.style.pointerEvents = 'none';
+    Array.from(el.children).forEach(function(c){ c.style.animation=''; });
+  });
+  var grid = quadSceneEls[sceneIdx];
+  if(!grid) return;
+  /* stagger-fade cards in */
+  var cards = Array.from(grid.children);
+  cards.forEach(function(card, i){
     card.style.opacity = '0';
+    card.style.animation = 'none';
+    var t = setTimeout(function(){
+      card.style.animation = 'cI_all .5s cubic-bezier(.25,.46,.45,.94) both';
+    }, i * 45);
+    pendingTimers.push(t);
+  });
+  grid.style.opacity = '1';
+  grid.style.pointerEvents = 'auto';
+}
 
-    var imgH = d.img
-      ? '<img class="qc-img" src="'+d.img+'" alt="'+d.name+'" loading="eager" decoding="async" onerror="this.replaceWith(Object.assign(document.createElement(\'div\'),{className:\'qc-emoji\',textContent:\'🍽\'}))">'
-      : '<div class="qc-emoji">'+d.emoji+'</div>';
-
-    card.innerHTML =
-      '<div class="qc-img-wrap">'
-        +'<div class="qc-nr">'+d.nr+'</div>'
-        +imgH
-      +'</div>'
-      +'<div class="qc-info">'
-        +'<div class="qc-top-row">'
-          +'<div class="qc-name">'+d.name+'</div>'
-          +'<div class="qc-price">'+d.price+'</div>'
-        +'</div>'
-        +'<div class="qc-sub">'+d.sub+'</div>'
-      +'</div>';
-
-    quadArea.appendChild(card);
-
-    (function(idx, delay, anim){
-      var t1 = setTimeout(function(){
-        var c = quadArea.children[idx];
-        if(!c) return;
-        c.style.opacity = '';
-        c.style.animation = anim+' '+ENTRY_MS+'ms '+EASE_ENTRY+' both';
-
-        var t2 = setTimeout(function(){
-          var c2 = quadArea.children[idx];
-          if(!c2) return;
-          c2.style.animation = '';
-          c2.className = 'qc landed';
-        }, ENTRY_MS + 40);
-
-        pendingTimers.push(t2);
-      }, delay);
-      pendingTimers.push(t1);
-    })(i, cin.delays[i] || 0, cin.anims[i] || 'revealUp');
+function hideQuadScene(sceneIdx){
+  var grid = quadSceneEls[sceneIdx];
+  if(!grid) return;
+  var cards = Array.from(grid.children);
+  var n = cards.length;
+  cards.forEach(function(card, i){
+    var t = setTimeout(function(){
+      card.style.animation = 'cO_all .25s cubic-bezier(.4,0,1,1) both';
+    }, (n-1-i)*20);
+    pendingTimers.push(t);
   });
 }
 
@@ -733,12 +700,12 @@ function showScene(i){
     if(tagline){ tagline.style.animation='none'; void tagline.offsetWidth; tagline.style.animation=''; }
     introEl.className = 'intro-scene show';
     storyCol.className = 'story-col';
-    quadArea.innerHTML = '';
+  
     return;
   }
 
   introEl.className = 'intro-scene';
-  buildCards(sc.dishes);
+  showQuadScene(i);
 }
 
 /* ═══ EXIT & ADVANCE ═══ */
@@ -762,20 +729,9 @@ function exitAndAdvance(){
     return;
   }
 
-  /* choreographed exit — mirrors this scene's entry pattern */
-  var cout = activeChoreo ? activeChoreo.out : null;
-  cards.forEach(function(card, i){
-    var delay = cout ? (cout.delays[i] || 0) : i * 110;
-    var anim  = cout ? (cout.anims[i]  || 'flyRight') : 'flyRight';
-    var t = setTimeout(function(){
-      card.className = 'qc';
-      card.style.animation = anim+' '+EXIT_MS+'ms '+EASE_EXIT+' both';
-    }, delay);
-    pendingTimers.push(t);
-  });
-
-  var maxOutDelay = cout ? Math.max.apply(null, cout.delays) : 770;
-  var waitMs = maxOutDelay + EXIT_MS + 100;
+  /* fade out current scene cards */
+  hideQuadScene(cur);
+  var waitMs = (SCENES.length * 20) + EXIT_MS + 80;
 
   if(isLastScene){
     /* letzte Szene fertig → zurück zur Hauptansicht */
@@ -798,7 +754,6 @@ function showMainView(){
   lastMvChoreo  = -1;
   lastChoreoObj = null;
   introEl.className  = 'intro-scene';
-  quadArea.innerHTML = '';
   mainViewEl.className = 'main-view show';
   updDots(-1);
   startProgress(SLIDE_DUR);
@@ -858,6 +813,7 @@ function showMainView(){
 
 /* ═══ START — wait for all images ═══ */
 buildMainView();
+prebuildQuadScenes();
 (function(){
   var srcs = [];
   ALL_DISHES.forEach(function(d){ if(d.img) srcs.push(d.img); });
@@ -881,36 +837,7 @@ buildMainView();
   setTimeout(function(){ if(loaded < total){ loaded = total; go(); } }, 4000);
 })();
 
-/* ═══ PARTICLES — auf halber Auflösung für smooth 4K ═══ */
-var cv=document.getElementById('fx'),cx=cv.getContext('2d',{alpha:true}),pts=[];
-var SCALE=0.5; /* Canvas auf 50% rendern, CSS auf 100% skalieren */
-cv.style.width='100%'; cv.style.height='100%';
-function resize(){
-  cv.width =Math.round(innerWidth *SCALE);
-  cv.height=Math.round(innerHeight*SCALE);
-}
-resize(); addEventListener('resize',resize);
-function mkPt(){ pts.push({x:Math.random()*cv.width,y:cv.height+6,vx:(Math.random()-.5)*.2,vy:-(0.2+Math.random()*.6),r:.2+Math.random()*.45,life:1,dc:.004+Math.random()*.004,col:Math.random()>.6?'#c9a84c':'#d4aa50',star:Math.random()>.88}); }
-var lastFrame=0;
-(function loop(ts){
-  /* max 30fps für Partikel — spart GPU für CSS-Animationen */
-  requestAnimationFrame(loop);
-  if(ts-lastFrame < 33) return;
-  lastFrame=ts;
-  cx.clearRect(0,0,cv.width,cv.height);
-  if(pts.length<14) mkPt(); if(Math.random()<.18) mkPt();
-  for(var i=pts.length-1;i>=0;i--){
-    var p=pts[i]; p.x+=p.vx; p.y+=p.vy; p.vx+=(Math.random()-.5)*.03; p.life-=p.dc;
-    if(p.life<=0){pts.splice(i,1);continue;}
-    cx.globalAlpha=p.life*(p.star?.85:.45);
-    if(p.star){
-      cx.save();cx.translate(p.x,p.y);cx.fillStyle=p.col;var s=p.r*p.life*1.7;
-      cx.beginPath();cx.moveTo(0,-s*2);cx.lineTo(s*.38,-s*.38);cx.lineTo(s*2,0);cx.lineTo(s*.38,s*.38);cx.lineTo(0,s*2);cx.lineTo(-s*.38,s*.38);cx.lineTo(-s*2,0);cx.lineTo(-s*.38,-s*.38);
-      cx.closePath();cx.fill();cx.restore();
-    }else{ cx.fillStyle=p.col; cx.beginPath();cx.arc(p.x,p.y,p.r*p.life,0,6.283);cx.fill(); }
-  }
-  cx.globalAlpha=1;
-})(0);
+/* particles removed for TV performance */
 
 /* Fullscreen */
 (function(){ function fs(){ var e=document.documentElement; if(!document.fullscreenElement&&!document.webkitFullscreenElement){ if(e.requestFullscreen) e.requestFullscreen().catch(function(){}); else if(e.webkitRequestFullscreen) e.webkitRequestFullscreen(); } } fs(); ['click','keydown'].forEach(function(ev){ addEventListener(ev,fs,{once:true,passive:true}); }); }());
