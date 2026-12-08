@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=3840, initial-scale=1">
+<title>Maulana · Hauptgerichte</title>
+<style>
+/* ── Offline-Fonts (lokal, kein Internet nötig) ── */
+@font-face{font-family:'Jost';font-style:normal;font-weight:200;font-display:swap;src:url('web/fonts/jost-latin.woff2') format('woff2')}
+@font-face{font-family:'Jost';font-style:normal;font-weight:300;font-display:swap;src:url('web/fonts/jost-latin.woff2') format('woff2')}
+@font-face{font-family:'Jost';font-style:normal;font-weight:400;font-display:swap;src:url('web/fonts/jost-latin.woff2') format('woff2')}
+@font-face{font-family:'Jost';font-style:normal;font-weight:500;font-display:swap;src:url('web/fonts/jost-latin.woff2') format('woff2')}
+@font-face{font-family:'Jost';font-style:normal;font-weight:600;font-display:swap;src:url('web/fonts/jost-latin.woff2') format('woff2')}
+@font-face{font-family:'Jost';font-style:normal;font-weight:700;font-display:swap;src:url('web/fonts/jost-latin.woff2') format('woff2')}
+@font-face{font-family:'Jost';font-style:normal;font-weight:800;font-display:swap;src:url('web/fonts/jost-latin.woff2') format('woff2')}
+@font-face{font-family:'Jost';font-style:normal;font-weight:900;font-display:swap;src:url('web/fonts/jost-latin.woff2') format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:400;font-display:swap;src:url('web/fonts/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtKky2F7g.woff2') format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:600;font-display:swap;src:url('web/fonts/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtKky2F7g.woff2') format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:700;font-display:swap;src:url('web/fonts/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtKky2F7g.woff2') format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:400;font-display:swap;src:url('web/fonts/co3ZmX5slCNuHLi8bLeY9MK7whWMhyjYrEtImSqn7B6D.woff2') format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:600;font-display:swap;src:url('web/fonts/co3ZmX5slCNuHLi8bLeY9MK7whWMhyjYrEtImSqn7B6D.woff2') format('woff2')}
+.tb-right{display:flex;flex-direction:column;align-items:flex-end;gap:.2vh}
+.tb-clock{font-size:1.6vw;font-weight:300;color:rgba(232,197,106,.65);font-variant-numeric:tabular-nums}
+.tb-date{font-size:.75vw;color:rgba(201,168,76,.32);letter-spacing:.12em;text-transform:uppercase}
+</style>
+<style>
+:root{
+  --bg:#070f08;--gold:#c9a84c;--gl:#d6ac52;--gw:#f2df82;
+  --card:rgba(4,10,5,1);--bdr:rgba(201,168,76,.18);
+  --ease:cubic-bezier(.25,.46,.45,.94);--r:.7vw;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);
+  background-image:
+    radial-gradient(ellipse 130% 90% at 50% -5%,rgba(14,48,20,.72) 0%,transparent 55%),
+    radial-gradient(ellipse 60% 40% at 20% 100%,rgba(10,32,14,.45) 0%,transparent 50%),
+    radial-gradient(ellipse 60% 40% at 80% 100%,rgba(10,32,14,.45) 0%,transparent 50%)}
+body{font-family:'Jost',sans-serif;color:#f0ebe0;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;font-kerning:normal;
+  font-feature-settings:"kern" 1,"liga" 1,"calt" 1}
+canvas{position:fixed;inset:0;z-index:2;pointer-events:none}
+.amb{position:fixed;inset:0;z-index:1;background:
+  radial-gradient(ellipse 100% 55% at 50% -5%,rgba(8,38,14,.92) 0%,transparent 60%),
+  var(--bg)}
+.vign{position:fixed;inset:0;z-index:9;pointer-events:none;
+  box-shadow:inset 0 0 22vw 10vw rgba(0,0,0,.72),inset 0 0 5vw 2vw rgba(0,0,0,.35)}
+/* film-grain noise overlay */
+.grain{position:fixed;inset:0;z-index:8;pointer-events:none;opacity:.028;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat:repeat;background-size:200px 200px}
+.rays{display:none}
+.flash{position:fixed;inset:0;z-index:99;pointer-events:none;opacity:0}
+.flash.pop{animation:flashPop .9s ease forwards}
+@keyframes flashPop{0%{opacity:.022}to{opacity:0}}
+
+/* ── ENTRY — clean fade-up / fade-in-scale ── */
+@keyframes revealUp{
+  from{opacity:0;transform:translateY(2.6vh)}
+  to  {opacity:1;transform:none}}
+@keyframes revealScale{
+  from{opacity:0;transform:scale(.955)}
+  to  {opacity:1;transform:none}}
+
+/* ── EXIT — fade-down / fade-out-scale ── */
+@keyframes fadeDown{
+  to{opacity:0;transform:translateY(1.8vh)}}
+@keyframes fadeScale{
+  to{opacity:0;transform:scale(.96)}}
+
+/* ── BREATHE — subtle living pulse on landed cards ── */
+@keyframes breathe{
+  0%,100%{transform:scale(1)}
+  50%    {transform:scale(1.013)}}
+
+/* headGlow entfernt — filter-Animation nicht GPU-composited */
+
+/* priceGlow entfernt — filter Animationen sind nicht GPU-composited */
+
+/* shimBrd entfernt — border-color Animationen sind nicht GPU-composited */
+
+/* ── STAGE ── */
+.stage{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column}
+.topbar{flex-shrink:0;height:9vh;display:flex;align-items:center;justify-content:space-between;
+  padding:0 3.2vw;border-bottom:1px solid rgba(201,168,76,.18);
+  background:rgba(2,6,3,.98);backdrop-filter:blur(28px) saturate(1.4);
+  -webkit-backdrop-filter:blur(28px) saturate(1.4);
+  position:relative;overflow:hidden;
+  box-shadow:0 4px 32px rgba(0,0,0,.6),0 1px 0 rgba(201,168,76,.08)}
+/* thin gold accent line at very top */
+.topbar::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(201,168,76,.4) 30%,rgba(237,216,122,.6) 50%,rgba(201,168,76,.4) 70%,transparent)}
+/* progress line */
+.scene-prog{position:absolute;bottom:0;left:0;height:1.5px;width:0%;pointer-events:none;
+  background:linear-gradient(90deg,transparent,var(--gold) 35%,var(--gw) 65%,transparent)}
+.brand{font-family:'Cormorant Garamond',serif;font-size:1.0vw;letter-spacing:.55em;
+  text-transform:uppercase;color:rgba(201,168,76,.45);font-weight:600;font-style:italic}
+.board-title{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:2.8vw;
+  background:linear-gradient(110deg,#c8a44a 0%,#f2df82 45%,#e8cc6a 60%,#c8a44a 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  letter-spacing:.22em;text-transform:uppercase;
+  filter:drop-shadow(0 0 24px rgba(201,168,76,.22))}
+/* slim indicator dots */
+.top-dots{display:flex;gap:.5vw;align-items:center}
+.dot{width:.55vw;height:.55vw;border-radius:50%;background:rgba(201,168,76,.2);transition:background .5s,transform .4s}
+.dot.on{background:var(--gold);transform:scale(1.4)}
+
+.scene-area{flex:1;min-height:0;display:flex;position:relative;overflow:hidden}
+
+/* ── HAUPTANSICHT — 2 Slides, je 9 Gerichte ── */
+.main-view{position:absolute;inset:0;z-index:15;
+  opacity:0;pointer-events:none;transition:opacity 1.4s cubic-bezier(.25,.46,.45,.94)}
+.main-view.show{opacity:1;pointer-events:auto}
+.mv-slide{position:absolute;inset:0;padding:1.2vh 1.4vw 1.2vh;
+  opacity:0;transition:opacity 0.45s ease;pointer-events:none}
+.mv-slide.active{opacity:1;pointer-events:auto}
+
+/* ── CARD ANIMATIONS — von außen, dramatisch ── */
+/* Eingang: von off-screen */
+@keyframes cI_R  {from{opacity:0;transform:translateX(70vw)  scale(.8)}           to{opacity:1;transform:none}}
+@keyframes cI_L  {from{opacity:0;transform:translateX(-70vw) scale(.8)}           to{opacity:1;transform:none}}
+@keyframes cI_T  {from{opacity:0;transform:translateY(-65vh) scale(.82)}          to{opacity:1;transform:none}}
+@keyframes cI_B  {from{opacity:0;transform:translateY(65vh)  scale(.82)}          to{opacity:1;transform:none}}
+@keyframes cI_TR {from{opacity:0;transform:translate(55vw,-50vh) rotate(6deg) scale(.75)}  to{opacity:1;transform:none}}
+@keyframes cI_TL {from{opacity:0;transform:translate(-55vw,-50vh) rotate(-6deg) scale(.75)} to{opacity:1;transform:none}}
+@keyframes cI_BR {from{opacity:0;transform:translate(55vw,50vh) rotate(-6deg) scale(.75)}  to{opacity:1;transform:none}}
+@keyframes cI_BL {from{opacity:0;transform:translate(-55vw,50vh) rotate(6deg) scale(.75)}  to{opacity:1;transform:none}}
+@keyframes cI_Z  {from{opacity:0;transform:scale(.32) rotate(14deg)}              to{opacity:1;transform:none}}
+
+/* Ausgang: nach außen — alle 9 Richtungen + Z */
+@keyframes cO_R  {to{opacity:0;transform:translateX(70vw)  scale(.8)}}
+@keyframes cO_L  {to{opacity:0;transform:translateX(-70vw) scale(.8)}}
+@keyframes cO_T  {to{opacity:0;transform:translateY(-65vh) scale(.82)}}
+@keyframes cO_B  {to{opacity:0;transform:translateY(65vh)  scale(.82)}}
+@keyframes cO_TR {to{opacity:0;transform:translate(55vw,-50vh) rotate(6deg) scale(.75)}}
+@keyframes cO_TL {to{opacity:0;transform:translate(-55vw,-50vh) rotate(-6deg) scale(.75)}}
+@keyframes cO_BR {to{opacity:0;transform:translate(55vw,50vh) rotate(-6deg) scale(.75)}}
+@keyframes cO_BL {to{opacity:0;transform:translate(-55vw,50vh) rotate(6deg) scale(.75)}}
+@keyframes cO_Z  {to{opacity:0;transform:scale(.32) rotate(-14deg)}}
+
+/* expo ease-out: schneller Start, sanfte Landung */
+.mv-card.ci-R  {animation:cI_R  1.15s cubic-bezier(.16,1,.3,1) both}
+.mv-card.ci-L  {animation:cI_L  1.15s cubic-bezier(.16,1,.3,1) both}
+.mv-card.ci-T  {animation:cI_T  1.10s cubic-bezier(.16,1,.3,1) both}
+.mv-card.ci-B  {animation:cI_B  1.10s cubic-bezier(.16,1,.3,1) both}
+.mv-card.ci-TR {animation:cI_TR 1.20s cubic-bezier(.16,1,.3,1) both}
+.mv-card.ci-TL {animation:cI_TL 1.20s cubic-bezier(.16,1,.3,1) both}
+.mv-card.ci-BR {animation:cI_BR 1.20s cubic-bezier(.16,1,.3,1) both}
+.mv-card.ci-BL {animation:cI_BL 1.20s cubic-bezier(.16,1,.3,1) both}
+.mv-card.ci-Z  {animation:cI_Z  1.25s cubic-bezier(.16,1,.3,1) both}
+
+.mv-card.co-R  {animation:cO_R  0.52s cubic-bezier(.55,.06,.68,.19) both}
+.mv-card.co-L  {animation:cO_L  0.52s cubic-bezier(.55,.06,.68,.19) both}
+.mv-card.co-T  {animation:cO_T  0.50s cubic-bezier(.55,.06,.68,.19) both}
+.mv-card.co-B  {animation:cO_B  0.50s cubic-bezier(.55,.06,.68,.19) both}
+.mv-card.co-TR {animation:cO_TR 0.55s cubic-bezier(.55,.06,.68,.19) both}
+.mv-card.co-TL {animation:cO_TL 0.55s cubic-bezier(.55,.06,.68,.19) both}
+.mv-card.co-BR {animation:cO_BR 0.55s cubic-bezier(.55,.06,.68,.19) both}
+.mv-card.co-BL {animation:cO_BL 0.55s cubic-bezier(.55,.06,.68,.19) both}
+.mv-card.co-Z  {animation:cO_Z  0.50s cubic-bezier(.55,.06,.68,.19) both}
+.mv-grid{display:grid;grid-template-columns:repeat(5,1fr);
+  grid-template-rows:repeat(2,1fr);gap:1.1vh 1.0vw;height:100%;isolation:isolate}
+.mv-grid-4{grid-template-columns:repeat(4,1fr)}
+
+/* ── CARD ── */
+.mv-card{border:1px solid rgba(201,168,76,.18);border-radius:var(--r);
+  overflow:hidden;display:flex;flex-direction:column;position:relative;
+  background:rgba(4,10,5,1);
+  box-shadow:
+    0 2px 4px rgba(0,0,0,.55),
+    0 8px 24px rgba(0,0,0,.65),
+    0 24px 70px rgba(0,0,0,.75),
+    0 50px 120px rgba(0,0,0,.45),
+    inset 0 1px 0 rgba(255,255,255,.04),
+    inset 0 -1px 0 rgba(201,168,76,.06);
+  will-change:transform,opacity;
+  transform:translateZ(0);
+  backface-visibility:hidden;
+  contain:layout style}
+
+/* Bildfläche */
+.mv-img-area{flex:1;min-height:0;position:relative;overflow:hidden;
+  background:radial-gradient(ellipse 78% 70% at 50% 48%,rgba(10,30,14,.85) 0%,rgba(3,7,4,1) 100%)}
+.mv-img{width:100%;height:100%;object-fit:contain;display:block;padding:1% 2%;
+  image-rendering:-webkit-optimize-contrast;image-rendering:high-quality;
+  filter:brightness(1.06) contrast(1.05) saturate(1.10)
+         drop-shadow(0 28px 70px rgba(0,0,0,.98)) drop-shadow(0 8px 20px rgba(0,0,0,.75))
+         drop-shadow(0 2px 6px rgba(0,0,0,.5))}
+/* Chapli Kabab — horizontal gespiegelt */
+img[src*="Objekt%204%202"]{transform:scaleX(-1)}
+
+/* warm shadow under food */
+.mv-img-area::after{content:'';position:absolute;bottom:5%;left:20%;right:20%;height:10%;
+  background:radial-gradient(ellipse,rgba(180,80,0,.22) 0%,transparent 70%);
+  filter:blur(18px);pointer-events:none}
+
+/* Nr-Chip — elegant, transparent */
+.mv-nr-badge{position:absolute;top:.65vh;left:.6vw;z-index:2;
+  background:rgba(0,0,0,.72);border:1px solid rgba(201,168,76,.38);
+  color:rgba(201,168,76,.92);font-size:.82vw;font-weight:700;
+  padding:.28vh .58vw;border-radius:10vw;letter-spacing:.1em}
+
+/* Kein Bild */
+.mv-no-img{width:100%;height:100%;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:1.4vh;background:rgba(5,14,8,1)}
+.mv-no-img-icon{font-size:6vh;opacity:.3}
+.mv-no-img-label{font-size:.85vw;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(201,168,76,.3);font-weight:600}
+
+/* Info-Leiste */
+.mv-bar{flex-shrink:0;padding:1.0vh 1.1vw 1.4vh;
+  background:linear-gradient(180deg,rgba(3,8,4,1) 0%,rgba(2,6,3,1) 100%);
+  border-top:1px solid rgba(201,168,76,.16);
+  display:flex;flex-direction:column;gap:.3vh}
+.mv-top-row{display:flex;justify-content:space-between;align-items:baseline;gap:.6vw}
+.mv-name{font-size:1.62vw;font-weight:600;color:#f0ebde;line-height:1.25;
+  flex:1;letter-spacing:.025em;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.mv-sub{font-size:.88vw;color:rgba(235,222,195,.75);
+  font-style:italic;letter-spacing:.04em;font-weight:300;line-height:1.35}
+.mv-price{font-size:1.90vw;font-weight:700;flex-shrink:0;white-space:nowrap;
+  background:linear-gradient(135deg,#c8a44a,#f0d978,#c8a44a);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  filter:drop-shadow(0 1px 6px rgba(201,168,76,.35))}
+
+/* Story column — hidden */
+.story-col{display:none}
+.sc-num{font-size:.75vw;letter-spacing:.06em;text-transform:uppercase;color:rgba(201,168,76,.5);font-weight:700;
+  opacity:0;transform:translateX(-2.5vw);transition:opacity .6s,transform .6s,letter-spacing 1s .05s var(--out)}
+.sc-head{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:4vw;line-height:1.02;color:var(--gw);
+  text-shadow:0 0 60px rgba(201,168,76,.18);
+  opacity:0;transform:translateX(-4vw);transition:opacity .7s .1s,transform .7s .1s}
+.sc-rule{width:0;height:1px;margin:2vh 0;
+  background:linear-gradient(90deg,transparent,rgba(201,168,76,.4),transparent);
+  transition:width .9s .12s var(--out)}
+.sc-story{font-size:.94vw;color:rgba(255,228,160,.68);font-style:italic;font-weight:300;line-height:1.85;
+  opacity:0;transform:translateY(1.5vh);transition:opacity .65s .22s,transform .65s .22s}
+.sc-tag{margin-top:2.8vh;font-size:.76vw;letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(201,168,76,.44);font-weight:600;opacity:0;transition:opacity .55s .34s}
+.story-col.show .sc-head,.story-col.show .sc-story,.story-col.show .sc-tag{opacity:1;transform:none}
+.story-col.show .sc-num{opacity:1;transform:none;letter-spacing:.5em}
+.story-col.show .sc-head{animation:headGlow 3.8s ease-in-out 1s infinite}
+.story-col.show .sc-rule{width:72%}
+
+/* Quad grid — 4 × 2 */
+.quad-area{flex:1;min-width:0;display:grid;
+  grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;
+  gap:1.0vh .8vw;padding:1.2vh 1.6vw;isolation:isolate}
+
+/* Dish card */
+.qc{background:rgba(4,10,5,1);border:1px solid rgba(201,168,76,.18);border-radius:var(--r);
+  overflow:hidden;display:flex;flex-direction:column;position:relative;
+  box-shadow:
+    0 2px 4px rgba(0,0,0,.55),
+    0 8px 24px rgba(0,0,0,.65),
+    0 24px 70px rgba(0,0,0,.75),
+    inset 0 1px 0 rgba(255,255,255,.04),
+    inset 0 -1px 0 rgba(201,168,76,.06);
+  transform:translateZ(0);
+  backface-visibility:hidden;
+  contain:layout style}
+.qc-img-wrap{flex:1;min-height:0;position:relative;display:flex;align-items:center;
+  justify-content:center;overflow:hidden;
+  background:radial-gradient(ellipse 78% 70% at 50% 48%,rgba(10,30,14,.85) 0%,rgba(3,7,4,1) 100%)}
+.qc-img{max-width:96%;max-height:96%;object-fit:contain;
+  image-rendering:-webkit-optimize-contrast;image-rendering:high-quality;
+  filter:brightness(1.07) contrast(1.05) saturate(1.10)
+         drop-shadow(0 25px 65px rgba(0,0,0,.98)) drop-shadow(0 6px 18px rgba(0,0,0,.75))
+         drop-shadow(0 2px 6px rgba(0,0,0,.5))}
+.qc.landed .qc-img,.qc.landed .qc-emoji{animation:breathe 4.4s ease-in-out .6s infinite}
+.qc-emoji{font-size:9.5vh;filter:drop-shadow(0 10px 24px rgba(0,0,0,.8))}
+/* Nr-Chip */
+.qc-nr{position:absolute;top:.6vh;left:.55vw;z-index:2;
+  background:rgba(0,0,0,.72);border:1px solid rgba(201,168,76,.38);
+  color:rgba(201,168,76,.92);padding:.3vh .62vw;font-size:.82vw;
+  font-weight:700;border-radius:10vw;letter-spacing:.1em}
+/* warm shadow under food */
+.qc-img-wrap::after{content:'';position:absolute;bottom:4%;left:16%;right:16%;height:10%;
+  background:radial-gradient(ellipse,rgba(180,80,0,.2) 0%,transparent 70%);
+  filter:blur(14px);pointer-events:none}
+.qc-info{flex-shrink:0;padding:1.4vh 1.4vw 1.7vh;
+  border-top:1px solid rgba(201,168,76,.16);
+  background:linear-gradient(180deg,rgba(3,8,4,1) 0%,rgba(2,6,3,1) 100%);
+  display:flex;flex-direction:column;gap:.35vh}
+.qc-top-row{display:flex;justify-content:space-between;align-items:baseline;gap:.8vw}
+.qc-name{font-weight:600;font-size:1.72vw;color:#f0ebde;line-height:1.2;
+  letter-spacing:.025em;flex:1;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.qc-sub{font-size:1.0vw;color:rgba(235,222,195,.75);letter-spacing:.04em;font-weight:300;
+  font-style:italic;line-height:1.35}
+.qc-price{font-weight:700;font-size:2.20vw;white-space:nowrap;
+  background:linear-gradient(135deg,#c8a44a,#f0d978,#c8a44a);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  flex-shrink:0;filter:drop-shadow(0 1px 6px rgba(201,168,76,.35))}
+
+
+/* INTRO */
+.intro-scene{position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;z-index:20;opacity:0;pointer-events:none;
+  transition:opacity 1.2s cubic-bezier(.25,.46,.45,.94)}
+.intro-scene.show{opacity:1;pointer-events:auto}
+
+.intro-logo{
+  max-width:44vw;max-height:44vh;object-fit:contain;
+  animation:
+    logoReveal 1.6s cubic-bezier(.25,.46,.45,.94) both,
+    logoFloat  5.5s ease-in-out 1.6s infinite alternate}
+
+/* elegant reveal — aus leichter Unschärfe in die Schärfe */
+@keyframes logoReveal{
+  0%  {opacity:0;transform:scale(.92);filter:blur(6px)}
+  100%{opacity:1;transform:none;filter:blur(0)}}
+
+/* sanftes Schweben — nur transform (GPU-composited) */
+@keyframes logoFloat{
+  from{transform:translateY(0) scale(1)}
+  to  {transform:translateY(-13px) scale(1.012)}}
+
+/* tagline — sanfte Einblendung nach dem Logo */
+.intro-tagline{
+  font-family:'Cormorant Garamond',serif;font-size:2.1vw;
+  letter-spacing:.55em;text-transform:uppercase;
+  color:rgba(201,168,76,.55);margin-top:4vh;font-style:italic;
+  animation:tagReveal 1.2s cubic-bezier(.25,.46,.45,.94) 1.8s both}
+@keyframes tagReveal{
+  from{opacity:0;transform:translateY(1.4vh)}
+  to  {opacity:1;transform:none}}
+
+</style>
+</head>
+<body>
+
+<canvas id="fx"></canvas>
+<div class="amb"></div>
+<div class="grain"></div>
+<div class="rays"><div class="lr lr1"></div><div class="lr lr2"></div><div class="lr lr3"></div></div>
+<div class="vign"></div>
+<div class="flash" id="flash"></div>
+
+<div class="stage">
+  <div class="topbar">
+    <div class="brand">M A U L A N A</div>
+    <div class="board-title">Hauptgerichte</div>
+    <div class="top-dots" id="dots"></div>
+    <div class="scene-prog" id="scProg"></div>
+    <div class="tb-right">
+      <div class="tb-clock" id="clock">--:--</div>
+      <div class="tb-date" id="ddate">---</div>
+    </div>
+  </div>
+  <div class="scene-area">
+    <div class="main-view" id="mainView">
+      <div class="mv-slide" id="mvSlide0"><div class="mv-grid" id="mvGrid0"></div></div>
+      <div class="mv-slide" id="mvSlide1"><div class="mv-grid mv-grid-4" id="mvGrid1"></div></div>
+    </div>
+    <div class="intro-scene" id="intro">
+      <img class="intro-logo" src="fotos_aa/logo.png" alt="Maulana Restaurant">
+      <div class="intro-tagline">Maulana Restaurant</div>
+    </div>
+    <div class="story-col" id="storyCol">
+      <div class="sc-num"   id="scNum"></div>
+      <div class="sc-head"  id="scHead"></div>
+      <div class="sc-rule"></div>
+      <div class="sc-story" id="scStory"></div>
+      <div class="sc-tag"   id="scTag"></div>
+    </div>
+    <div class="quad-area" id="quadArea"></div>
+  </div>
+</div>
+
+<script>
+/* ═══ ALLE HAUPTGERICHTE — Hauptansicht ═══ */
+var ALL_DISHES=[
+  /* ── Slide 1: Palau & Reis (Reihe 1) ── */
+  { nr:'21', name:'Kabuli Palau',   sub:'Kalbfleisch · Karotten · Rosinen',    price:'9,99 €',  img:'fotos_aa/kabuli_palau.png'       },
+  { nr:'22', name:'Afghan Chalau',  sub:'Basmatireis · zartes Kalb',            price:'9,49 €',  img:'fotos_aa/afghan_chalaw.png'      },
+  { nr:'25', name:'Biryani Palau',  sub:'Hähnchen · Safran · Kardamom',         price:'9,99 €',  img:'fotos_aa/Objekt%2023.png'        },
+  { nr:'24', name:'Mahicha-Palau',  sub:'Haxe · Basmatireis · Karotten',        price:'12,99 €', img:'fotos_aa/Objekt%205.png'         },
+  { nr:'23', name:'Molong Palau',   sub:'Basmatireis · für 2 Personen',         price:'18,99 €', img:'fotos_aa/Objekt%203%202.png'     },
+  /* ── Slide 1: Fleisch & Karahi (Reihe 2) ── */
+  { nr:'31', name:'Chapli Kabab',   sub:'Rind & Lamm · frische Tomaten',        price:'8,00 €',  img:'fotos_aa/Objekt%204%202.png'     },
+  { nr:'34', name:'Lamm Karahi',    sub:'Lammfleisch · Tomaten · Chili',        price:'11,99 €', img:'fotos_aa/Objekt%2018.png'        },
+  { nr:'35', name:'Chicken Karahi', sub:'Hähnchen · Tomaten · Ingwer',          price:'10,99 €', img:'fotos_aa/Objekt%2019.png'        },
+  { nr:'29', name:'Dopiaza',        sub:'Zwiebeln · Kalbfleisch · Gewürze',     price:'9,99 €',  img:'fotos_aa/Objekt%2021.png'        },
+  { nr:'30', name:'Qorma',          sub:'Kalbfleisch · Kartoffeln · Soße',      price:'9,99 €',  img:'fotos_aa/qorma.png'              },
+  /* ── Slide 2: Teigtaschen (Reihe 1) ── */
+  { nr:'26', name:'Mantu',          sub:'Gedämpfte Teigtaschen · Joghurt',      price:'10,99 €', img:'fotos_aa/Objekt%2017.png'        },
+  { nr:'27', name:'Ashak',          sub:'Lauch-Teigtaschen · Joghurt',          price:'8,99 €',  img:'fotos_aa/Objekt%2016.png'        },
+  /* ── Slide 2: Gemüse ── */
+  { nr:'32', name:'Lubia',          sub:'Bohnen · Tomaten · Gewürze',           price:'6,99 €',  img:'fotos_aa/lubia.png'              },
+  { nr:'36', name:'Bamya',          sub:'Okraschoten · Tomaten · Afghani',      price:'8,99 €',  img:'fotos_aa/bamya.png'              },
+  /* ── Slide 2: Gemüse & Besonderes (Reihe 2) ── */
+  { nr:'37', name:'Sabzi Palak',    sub:'Blatt-Spinat · Gewürze · Kräuter',     price:'7,99 €',  img:'fotos_aa/sabzi_palak.png'        },
+  { nr:'43', name:'Badanjan',       sub:'Auberginen · Knoblauch · Quark',       price:'7,99 €',  img:'fotos_aa/badendjan.png'          },
+  { nr:'33', name:'Pacha',          sub:'Schafsfuß · herzhafte Brühe',          price:'9,99 €',  img:'fotos_aa/pacha.png'              },
+  { nr:'44', name:'Fisch Fry',      sub:'Knusprig gebratener Fisch · Chutney',  price:'14,99 €', img:'fotos_aa/fisch_fry.png'          },
+];
+
+var MAIN_DUR = 30000; /* ms Hauptansicht sichtbar bleibt */
+
+/* ═══ DATA ═══ */
+var SCENES=[
+  { type:'intro', bgWord:'KÜCHE' },
+  {
+    type:'quad', bgWord:'PALAU',
+    dishes:[
+      { nr:'21', name:'Kabuli Palau',   sub:'Kalbfleisch · Karotten · Rosinen',   price:'9,99 €',  img:'fotos_aa/kabuli_palau.png'   },
+      { nr:'22', name:'Afghan Chalau',  sub:'Basmatireis · zartes Kalb',           price:'9,49 €',  img:'fotos_aa/afghan_chalaw.png'  },
+      { nr:'25', name:'Biryani Palau',  sub:'Hähnchen · Safran · Kardamom',        price:'9,99 €',  img:'fotos_aa/Objekt%2023.png'    },
+      { nr:'24', name:'Mahicha-Palau',  sub:'Haxe · Basmatireis · Karotten',       price:'12,99 €', img:'fotos_aa/Objekt%205.png'     },
+      { nr:'23', name:'Molong Palau',   sub:'Basmatireis · für 2 Personen',        price:'18,99 €', img:'fotos_aa/Objekt%203%202.png' },
+      { nr:'31', name:'Chapli Kabab',   sub:'Rind & Lamm · frische Tomaten',       price:'8,00 €',  img:'fotos_aa/Objekt%204%202.png' },
+      { nr:'34', name:'Lamm Karahi',    sub:'Lammfleisch · Tomaten · Chili',       price:'11,99 €', img:'fotos_aa/Objekt%2018.png'    },
+      { nr:'35', name:'Chicken Karahi', sub:'Hähnchen · Tomaten · Ingwer',         price:'10,99 €', img:'fotos_aa/Objekt%2019.png'    },
+    ]
+  },
+  {
+    type:'quad', bgWord:'SPEZIALITÄTEN',
+    dishes:[
+      { nr:'29', name:'Dopiaza',        sub:'Zwiebeln · Kalbfleisch · Gewürze',    price:'9,99 €',  img:'fotos_aa/Objekt%2021.png'    },
+      { nr:'30', name:'Qorma',          sub:'Kalbfleisch · Kartoffeln · Soße',     price:'9,99 €',  img:'fotos_aa/qorma.png'          },
+      { nr:'26', name:'Mantu',          sub:'Gedämpfte Teigtaschen · Joghurt',     price:'10,99 €', img:'fotos_aa/Objekt%2017.png'    },
+      { nr:'27', name:'Ashak',          sub:'Lauch-Teigtaschen · Joghurt',         price:'8,99 €',  img:'fotos_aa/Objekt%2016.png'    },
+      { nr:'32', name:'Lubia',          sub:'Bohnen · Tomaten · Gewürze',          price:'6,99 €',  img:'fotos_aa/lubia.png'          },
+      { nr:'36', name:'Bamya',          sub:'Okraschoten · Tomaten · Afghani',     price:'8,99 €',  img:'fotos_aa/bamya.png'          },
+      { nr:'37', name:'Sabzi Palak',    sub:'Blatt-Spinat · Gewürze · Kräuter',    price:'7,99 €',  img:'fotos_aa/sabzi_palak.png'    },
+      { nr:'43', name:'Badanjan',       sub:'Auberginen · Knoblauch · Quark',      price:'7,99 €',  img:'fotos_aa/badendjan.png'      },
+    ]
+  },
+];
+
+/* ═══ CHOREOGRAPHIES ═══
+   4×2 grid indices:  [0 1 2 3]
+                      [4 5 6 7]  */
+var RU = 'revealUp', RS = 'revealScale', FD = 'fadeDown', FS = 'fadeScale';
+var CHOREOS = [
+
+  { /* "Stagger" — sanfter Welleneffekt L→R, Zeile für Zeile */
+    in:  { delays:[0,55,110,165, 28,83,138,193],
+           anims: [RU,RU,RU,RU, RU,RU,RU,RU] },
+    out: { delays:[165,110,55,0, 193,138,83,28],
+           anims: [FD,FD,FD,FD, FD,FD,FD,FD] }
+  },
+
+  { /* "Columns" — Spalte für Spalte, oben & unten gleichzeitig */
+    in:  { delays:[0,70,140,210, 0,70,140,210],
+           anims: [RU,RU,RU,RU, RU,RU,RU,RU] },
+    out: { delays:[210,140,70,0, 210,140,70,0],
+           anims: [FD,FD,FD,FD, FD,FD,FD,FD] }
+  },
+
+  { /* "Rows" — obere Reihe zuerst, dann untere Reihe */
+    in:  { delays:[0,45,90,135, 190,235,280,325],
+           anims: [RS,RS,RS,RS, RS,RS,RS,RS] },
+    out: { delays:[135,90,45,0, 325,280,235,190],
+           anims: [FS,FS,FS,FS, FS,FS,FS,FS] }
+  },
+
+];
+
+var EASE_ENTRY  = 'cubic-bezier(.25,.46,.45,.94)';  /* smooth ease-out */
+var EASE_EXIT   = 'cubic-bezier(.55,.06,.68,.19)';  /* smooth ease-in  */
+
+/* timing */
+var QUAD_DUR    = 15000;  /* ms each quad scene stays on screen */
+var INTRO_DUR   = 4000;   /* ms intro (logo) stays on screen */
+var ENTRY_MS    = 760;    /* ms for one card entry animation */
+var EXIT_MS     = 560;    /* ms for one card exit animation */
+
+var activeChoreo = null;  /* choreo in use by the current scene */
+
+var cur = 0;
+var pendingTimers = [];
+
+/* ═══ HELPERS ═══ */
+function shuffle(arr){
+  var a=arr.slice();
+  for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}
+  return a;
+}
+function clearPending(){ pendingTimers.forEach(clearTimeout); pendingTimers=[]; }
+
+/* progress bar that sweeps across topbar bottom */
+var progEl = document.getElementById('scProg');
+function startProgress(ms){
+  progEl.style.transition = 'none';
+  progEl.style.width = '0%';
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){
+    progEl.style.transition = 'width '+ms+'ms linear';
+    progEl.style.width = '100%';
+  }); });
+}
+
+/* ═══ DOTS ═══ */
+var dotsEl = document.getElementById('dots');
+SCENES.forEach(function(s,i){
+  var d = document.createElement('div');
+  d.className = 'dot'+(i===0?' on':'');
+  dotsEl.appendChild(d);
+});
+function updDots(i){ Array.from(dotsEl.children).forEach(function(d,j){ d.className='dot'+(j===i?' on':''); }); }
+
+var introEl    = document.getElementById('intro');
+var storyCol   = document.getElementById('storyCol');
+var quadArea   = document.getElementById('quadArea');
+var flashEl    = document.getElementById('flash');
+var mainViewEl = document.getElementById('mainView');
+var NUM_SLIDES = 2;
+var SLIDE_DUR  = MAIN_DUR / NUM_SLIDES; /* 10s pro Slide */
+
+function buildMainView(){
+  var chunk = 10;
+  var groups = [ALL_DISHES.slice(0,chunk), ALL_DISHES.slice(chunk)];
+  groups.forEach(function(group, gi){
+    var grid = document.getElementById('mvGrid'+gi);
+    if(!grid) return;
+    group.forEach(function(d){
+      var c = document.createElement('div');
+      c.className = 'mv-card';
+      var imgContent = d.img
+        ? '<img class="mv-img" src="'+d.img+'" alt="" loading="eager" onerror="var ph=document.createElement(\'div\');ph.className=\'mv-no-img\';ph.innerHTML=\'<div class=\\\'mv-no-img-icon\\\'>🍽</div><div class=\\\'mv-no-img-label\\\'>Bald verfügbar</div>\';this.replaceWith(ph)">'
+        : '<div class="mv-no-img"><div class="mv-no-img-icon">🍽</div><div class="mv-no-img-label">Bald verfügbar</div></div>';
+      c.innerHTML =
+        '<div class="mv-img-area">'
+          +'<div class="mv-nr-badge">'+d.nr+'</div>'
+          +imgContent
+        +'</div>'
+        +'<div class="mv-bar">'
+          +'<div class="mv-top-row">'
+            +'<div class="mv-name">'+d.name+'</div>'
+            +'<div class="mv-price">'+d.price+'</div>'
+          +'</div>'
+          +'<div class="mv-sub">'+d.sub+'</div>'
+        +'</div>';
+      grid.appendChild(c);
+    });
+  });
+}
+
+/* Choreographie-Format: d=delays(ms), ei=entry-anim, eo=exit-anim */
+/* 5×2 grid  [0 1 2 3 4 / 5 6 7 8 9] */
+var MV_CHOREOS_5 = [
+  { name:'meteor',   /* Alle von oben-rechts, Diagonalwelle */
+    d:  [280,210,140, 70,  0,  330,260,190,120, 50],
+    ei: ['TR','TR','TR','TR','TR', 'TR','TR','TR','TR','TR'],
+    eo: ['BL','BL','BL','BL','BL', 'BL','BL','BL','BL','BL'] },
+  { name:'conveyor', /* Reihe 0 von links, Reihe 1 von rechts */
+    d:  [160,120, 80, 40,  0,    0, 40, 80,120,160],
+    ei: ['L', 'L', 'L', 'L', 'L',  'R', 'R', 'R', 'R', 'R'],
+    eo: ['R', 'R', 'R', 'R', 'R',  'L', 'L', 'L', 'L', 'L'] },
+  { name:'wirbel',   /* Jede Karte von nächster Ecke */
+    d:  [  0, 55,110, 55,  0,   70,125,180,125, 70],
+    ei: ['TL','T', 'T', 'T','TR', 'BL','B', 'B', 'B','BR'],
+    eo: ['TR','T', 'T', 'T','TL', 'BR','B', 'B', 'B','BL'] },
+  { name:'explosion', /* Alle aus der Mitte, Zoom */
+    d:  [120, 80, 40, 80,120,  160,120, 80,120,160],
+    ei: ['Z', 'Z', 'Z', 'Z', 'Z',  'Z', 'Z', 'Z', 'Z', 'Z'],
+    eo: ['Z', 'Z', 'Z', 'Z', 'Z',  'Z', 'Z', 'Z', 'Z', 'Z'] },
+  { name:'sturzflut', /* Regen von oben, Welle L→R */
+    d:  [  0, 55,110,165,220,  90,145,200,255,310],
+    ei: ['T', 'T', 'T', 'T', 'T',  'T', 'T', 'T', 'T', 'T'],
+    eo: ['T', 'T', 'T', 'T', 'T',  'T', 'T', 'T', 'T', 'T'] },
+];
+/* 4×2 grid  [0 1 2 3 / 4 5 6 7] */
+var MV_CHOREOS_4 = [
+  { name:'meteor',
+    d:  [240,160, 80,  0,  280,200,120, 40],
+    ei: ['TR','TR','TR','TR', 'TR','TR','TR','TR'],
+    eo: ['BL','BL','BL','BL', 'BL','BL','BL','BL'] },
+  { name:'conveyor',
+    d:  [120, 80, 40,  0,    0, 40, 80,120],
+    ei: ['L', 'L', 'L', 'L',  'R', 'R', 'R', 'R'],
+    eo: ['R', 'R', 'R', 'R',  'L', 'L', 'L', 'L'] },
+  { name:'wirbel',
+    d:  [  0, 60, 60,  0,   70,130,130, 70],
+    ei: ['TL','T', 'T','TR', 'BL','B', 'B','BR'],
+    eo: ['TR','T', 'T','TL', 'BR','B', 'B','BL'] },
+  { name:'explosion',
+    d:  [100, 50, 50,100,  150,100,100,150],
+    ei: ['Z', 'Z', 'Z', 'Z',  'Z', 'Z', 'Z', 'Z'],
+    eo: ['Z', 'Z', 'Z', 'Z',  'Z', 'Z', 'Z', 'Z'] },
+  { name:'sturzflut',
+    d:  [  0, 65,130,195,  90,155,220,285],
+    ei: ['T', 'T', 'T', 'T',  'T', 'T', 'T', 'T'],
+    eo: ['T', 'T', 'T', 'T',  'T', 'T', 'T', 'T'] },
+];
+var lastMvChoreo = -1;
+var lastChoreoObj = null;
+
+function triggerCardEntry(slideIdx){
+  var grid = document.getElementById('mvGrid'+slideIdx);
+  if(!grid) return;
+  var cards = Array.from(grid.children);
+  var choreoSet = (slideIdx === 0) ? MV_CHOREOS_5 : MV_CHOREOS_4;
+  var opts = choreoSet.map(function(_,i){return i;}).filter(function(i){return i!==lastMvChoreo;});
+  var ci = opts[Math.floor(Math.random()*opts.length)];
+  lastMvChoreo = ci;
+  lastChoreoObj = choreoSet[ci];
+  var ch = lastChoreoObj;
+  cards.forEach(function(card,i){
+    card.className = 'mv-card';
+    var d    = ch.d[i]  !== undefined ? ch.d[i]  : i*50;
+    var anim = ch.ei[i] !== undefined ? ch.ei[i] : 'T';
+    var t1 = setTimeout(function(){
+      card.className = 'mv-card ci-'+anim;
+      /* nur zurücksetzen wenn noch kein Exit läuft */
+      var t2 = setTimeout(function(){
+        if(card.className.indexOf('ci-') >= 0) card.className='mv-card';
+      }, 1400);
+      pendingTimers.push(t2);
+    }, d);
+    pendingTimers.push(t1);
+  });
+}
+
+function triggerCardExit(slideIdx){
+  var grid = document.getElementById('mvGrid'+slideIdx);
+  if(!grid) return;
+  var cards = Array.from(grid.children);
+  var n = cards.length;
+  cards.forEach(function(card,i){
+    var anim = (lastChoreoObj && lastChoreoObj.eo[i]) ? lastChoreoObj.eo[i] : 'T';
+    var t = setTimeout(function(){ card.className='mv-card co-'+anim; }, (n-1-i)*24);
+    pendingTimers.push(t);
+  });
+}
+
+function activateSlide(idx){
+  [0,1].forEach(function(i){
+    var el = document.getElementById('mvSlide'+i);
+    if(el) el.className = 'mv-slide'+(i===idx?' active':'');
+  });
+  if(idx >= 0) triggerCardEntry(idx);
+}
+
+/* ═══ BUILD CARDS — choreographed entry ═══ */
+function buildCards(dishes){
+  quadArea.innerHTML = '';
+  activeChoreo = CHOREOS[Math.floor(Math.random() * CHOREOS.length)];
+  var cin = activeChoreo.in;
+
+  dishes.forEach(function(d,i){
+    var card = document.createElement('div');
+    card.className = 'qc';
+    card.style.opacity = '0';
+
+    var imgH = d.img
+      ? '<img class="qc-img" src="'+d.img+'" alt="'+d.name+'" loading="eager" decoding="async" onerror="this.replaceWith(Object.assign(document.createElement(\'div\'),{className:\'qc-emoji\',textContent:\'🍽\'}))">'
+      : '<div class="qc-emoji">'+d.emoji+'</div>';
+
+    card.innerHTML =
+      '<div class="qc-img-wrap">'
+        +'<div class="qc-nr">'+d.nr+'</div>'
+        +imgH
+      +'</div>'
+      +'<div class="qc-info">'
+        +'<div class="qc-top-row">'
+          +'<div class="qc-name">'+d.name+'</div>'
+          +'<div class="qc-price">'+d.price+'</div>'
+        +'</div>'
+        +'<div class="qc-sub">'+d.sub+'</div>'
+      +'</div>';
+
+    quadArea.appendChild(card);
+
+    (function(idx, delay, anim){
+      var t1 = setTimeout(function(){
+        var c = quadArea.children[idx];
+        if(!c) return;
+        c.style.opacity = '';
+        c.style.animation = anim+' '+ENTRY_MS+'ms '+EASE_ENTRY+' both';
+
+        var t2 = setTimeout(function(){
+          var c2 = quadArea.children[idx];
+          if(!c2) return;
+          c2.style.animation = '';
+          c2.className = 'qc landed';
+        }, ENTRY_MS + 40);
+
+        pendingTimers.push(t2);
+      }, delay);
+      pendingTimers.push(t1);
+    })(i, cin.delays[i] || 0, cin.anims[i] || 'revealUp');
+  });
+}
+
+/* ═══ SHOW SCENE ═══ */
+function showScene(i){
+  var sc = SCENES[i];
+  updDots(i);
+
+  /* subtle flash between scenes */
+  flashEl.className = 'flash pop';
+  setTimeout(function(){ flashEl.className='flash'; }, 520);
+
+  /* progress bar for this scene's duration */
+  var sceneDur = (sc.type==='intro') ? INTRO_DUR : QUAD_DUR;
+  startProgress(sceneDur);
+
+  if(sc.type==='intro'){
+    /* restart logo + tagline animations fresh every loop */
+    var logo    = introEl.querySelector('.intro-logo');
+    var tagline = introEl.querySelector('.intro-tagline');
+    if(logo){    logo.style.animation='none';    void logo.offsetWidth;    logo.style.animation=''; }
+    if(tagline){ tagline.style.animation='none'; void tagline.offsetWidth; tagline.style.animation=''; }
+    introEl.className = 'intro-scene show';
+    storyCol.className = 'story-col';
+    quadArea.innerHTML = '';
+    return;
+  }
+
+  introEl.className = 'intro-scene';
+  buildCards(sc.dishes);
+}
+
+/* ═══ EXIT & ADVANCE ═══ */
+function exitAndAdvance(){
+  clearPending();
+
+  var isIntro     = (SCENES[cur].type === 'intro');
+  var isLastScene = (!isIntro && cur === SCENES.length - 1);
+  var cards       = Array.from(quadArea.children);
+
+  if(isIntro){
+    /* fade logo out (transition: opacity 1s), then load next scene */
+    introEl.className = 'intro-scene';
+    var t = setTimeout(function(){
+      cur = (cur+1) % SCENES.length;
+      showScene(cur);
+      var next = (SCENES[cur].type==='intro') ? INTRO_DUR : QUAD_DUR;
+      setTimeout(exitAndAdvance, next);
+    }, 1050);
+    pendingTimers.push(t);
+    return;
+  }
+
+  /* choreographed exit — mirrors this scene's entry pattern */
+  var cout = activeChoreo ? activeChoreo.out : null;
+  cards.forEach(function(card, i){
+    var delay = cout ? (cout.delays[i] || 0) : i * 110;
+    var anim  = cout ? (cout.anims[i]  || 'flyRight') : 'flyRight';
+    var t = setTimeout(function(){
+      card.className = 'qc';
+      card.style.animation = anim+' '+EXIT_MS+'ms '+EASE_EXIT+' both';
+    }, delay);
+    pendingTimers.push(t);
+  });
+
+  var maxOutDelay = cout ? Math.max.apply(null, cout.delays) : 770;
+  var waitMs = maxOutDelay + EXIT_MS + 100;
+
+  if(isLastScene){
+    /* letzte Szene fertig → zurück zur Hauptansicht */
+    var t = setTimeout(showMainView, waitMs);
+    pendingTimers.push(t);
+  } else {
+    var t = setTimeout(function(){
+      cur = (cur+1) % SCENES.length;
+      showScene(cur);
+      var next = (SCENES[cur].type==='intro') ? INTRO_DUR : QUAD_DUR;
+      setTimeout(exitAndAdvance, next);
+    }, waitMs);
+    pendingTimers.push(t);
+  }
+}
+
+/* ═══ HAUPTANSICHT ANZEIGEN ═══ */
+function showMainView(){
+  clearPending();
+  lastMvChoreo  = -1;
+  lastChoreoObj = null;
+  introEl.className  = 'intro-scene';
+  quadArea.innerHTML = '';
+  mainViewEl.className = 'main-view show';
+  updDots(-1);
+  startProgress(SLIDE_DUR);
+
+  /* Slides nacheinander — Karten erst raus, dann nächster Slide rein */
+  activateSlide(0);
+  for(var s=1; s<NUM_SLIDES; s++){
+    (function(slideIdx){
+      /* 480ms vor dem Wechsel: Karten des laufenden Slides rausfliegen lassen */
+      var tExit = setTimeout(function(){
+        triggerCardExit(slideIdx-1);
+      }, SLIDE_DUR * slideIdx - 480);
+      pendingTimers.push(tExit);
+
+      var t = setTimeout(function(){
+        flashEl.className='flash pop';
+        setTimeout(function(){ flashEl.className='flash'; },520);
+        startProgress(SLIDE_DUR);
+        activateSlide(slideIdx);
+      }, SLIDE_DUR * slideIdx);
+      pendingTimers.push(t);
+    })(s);
+  }
+
+  /* letzter Slide: Karten sanft rausfahren, dann zu Quad */
+  var tLastExit = setTimeout(function(){
+    triggerCardExit(NUM_SLIDES - 1);
+  }, MAIN_DUR - 520);
+  pendingTimers.push(tLastExit);
+
+  var t2 = setTimeout(function(){
+    mainViewEl.className = 'main-view';
+    [0,1].forEach(function(i){
+      var el = document.getElementById('mvSlide'+i);
+      if(el) el.className = 'mv-slide';
+    });
+    setTimeout(function(){
+      cur = 0;
+      showScene(cur);
+      var next = (SCENES[cur].type==='intro') ? INTRO_DUR : QUAD_DUR;
+      setTimeout(exitAndAdvance, next);
+    }, 1000);
+  }, MAIN_DUR);
+  pendingTimers.push(t2);
+}
+
+/* ═══ PRELOAD — alle Bilder (Hauptansicht + Quad) vor dem ersten Start ═══ */
+(function(){
+  var seen = {};
+  function preImg(src){ if(src && !seen[src]){ seen[src]=true; var i=new Image(); i.src=src; } }
+  ALL_DISHES.forEach(function(d){ preImg(d.img); });
+  SCENES.forEach(function(sc){
+    if(!sc.dishes) return;
+    sc.dishes.forEach(function(d){ preImg(d.img); });
+  });
+})();
+
+/* ═══ START ═══ */
+buildMainView();
+showMainView();
+
+/* ═══ PARTICLES — auf halber Auflösung für smooth 4K ═══ */
+var cv=document.getElementById('fx'),cx=cv.getContext('2d',{alpha:true}),pts=[];
+var SCALE=0.5; /* Canvas auf 50% rendern, CSS auf 100% skalieren */
+cv.style.width='100%'; cv.style.height='100%';
+function resize(){
+  cv.width =Math.round(innerWidth *SCALE);
+  cv.height=Math.round(innerHeight*SCALE);
+}
+resize(); addEventListener('resize',resize);
+function mkPt(){ pts.push({x:Math.random()*cv.width,y:cv.height+6,vx:(Math.random()-.5)*.2,vy:-(0.2+Math.random()*.6),r:.2+Math.random()*.45,life:1,dc:.004+Math.random()*.004,col:Math.random()>.6?'#c9a84c':'#d4aa50',star:Math.random()>.88}); }
+var lastFrame=0;
+(function loop(ts){
+  /* max 30fps für Partikel — spart GPU für CSS-Animationen */
+  requestAnimationFrame(loop);
+  if(ts-lastFrame < 33) return;
+  lastFrame=ts;
+  cx.clearRect(0,0,cv.width,cv.height);
+  if(pts.length<14) mkPt(); if(Math.random()<.18) mkPt();
+  for(var i=pts.length-1;i>=0;i--){
+    var p=pts[i]; p.x+=p.vx; p.y+=p.vy; p.vx+=(Math.random()-.5)*.03; p.life-=p.dc;
+    if(p.life<=0){pts.splice(i,1);continue;}
+    cx.globalAlpha=p.life*(p.star?.85:.45);
+    if(p.star){
+      cx.save();cx.translate(p.x,p.y);cx.fillStyle=p.col;var s=p.r*p.life*1.7;
+      cx.beginPath();cx.moveTo(0,-s*2);cx.lineTo(s*.38,-s*.38);cx.lineTo(s*2,0);cx.lineTo(s*.38,s*.38);cx.lineTo(0,s*2);cx.lineTo(-s*.38,s*.38);cx.lineTo(-s*2,0);cx.lineTo(-s*.38,-s*.38);
+      cx.closePath();cx.fill();cx.restore();
+    }else{ cx.fillStyle=p.col; cx.beginPath();cx.arc(p.x,p.y,p.r*p.life,0,6.283);cx.fill(); }
+  }
+  cx.globalAlpha=1;
+})(0);
+
+/* Fullscreen */
+(function(){ function fs(){ var e=document.documentElement; if(!document.fullscreenElement&&!document.webkitFullscreenElement){ if(e.requestFullscreen) e.requestFullscreen().catch(function(){}); else if(e.webkitRequestFullscreen) e.webkitRequestFullscreen(); } } fs(); ['click','keydown'].forEach(function(ev){ addEventListener(ev,fs,{once:true,passive:true}); }); }());
+
+
+/* ── UHR ── */
+function tick(){
+  var n=new Date();
+  document.getElementById('clock').textContent=
+    String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');
+  var D=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
+  var M=['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
+  document.getElementById('ddate').textContent=
+    D[n.getDay()]+'  '+n.getDate()+'. '+M[n.getMonth()];
+}
+tick(); setInterval(tick,10000);
+</script>
+</body>
+</html>
