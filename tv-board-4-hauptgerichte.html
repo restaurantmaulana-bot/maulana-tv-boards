@@ -3,6 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=3840, initial-scale=1">
+<link rel="preload" href="fotos_aa/kabuli_palau.webp" as="image" type="image/webp">
+<link rel="preload" href="fotos_aa/afghan_chalaw.webp" as="image" type="image/webp">
+<link rel="preload" href="fotos_aa/Objekt%2023.webp" as="image" type="image/webp">
+<link rel="preload" href="fotos_aa/Objekt%205.webp" as="image" type="image/webp">
+<link rel="preload" href="fotos_aa/Objekt%203%202.webp" as="image" type="image/webp">
+<link rel="preload" href="fotos_aa/Objekt%204%202.webp" as="image" type="image/webp">
+<link rel="preload" href="fotos_aa/Objekt%2018.webp" as="image" type="image/webp">
+<link rel="preload" href="fotos_aa/Objekt%2019.webp" as="image" type="image/webp">
+<link rel="preload" href="fotos_aa/Objekt%2021.webp" as="image" type="image/webp">
+<link rel="preload" href="fotos_aa/qorma.webp" as="image" type="image/webp">
+<link rel="preload" href="fotos_aa/Objekt%2017.webp" as="image" type="image/webp">
+<link rel="preload" href="fotos_aa/Objekt%2016.webp" as="image" type="image/webp">
+<link rel="preload" href="fotos_aa/lubia.webp" as="image" type="image/webp">
+<link rel="preload" href="fotos_aa/bamya.webp" as="image" type="image/webp">
+<link rel="preload" href="fotos_aa/sabzi_palak.webp" as="image" type="image/webp">
+<link rel="preload" href="fotos_aa/badendjan.webp" as="image" type="image/webp">
+<link rel="preload" href="fotos_aa/pacha.webp" as="image" type="image/webp">
+<link rel="preload" href="fotos_aa/fisch_fry.webp" as="image" type="image/webp">
 <title>Maulana · Hauptgerichte</title>
 <style>
 /* ── Offline-Fonts (lokal, kein Internet nötig) ── */
@@ -44,7 +62,7 @@ canvas{position:fixed;inset:0;z-index:2;pointer-events:none}
   radial-gradient(ellipse 100% 55% at 50% -5%,rgba(8,38,14,.92) 0%,transparent 60%),
   var(--bg)}
 .vign{position:fixed;inset:0;z-index:9;pointer-events:none;
-  box-shadow:inset 0 0 22vw 10vw rgba(0,0,0,.72),inset 0 0 5vw 2vw rgba(0,0,0,.35)}
+  background:radial-gradient(ellipse 100% 100% at 50% 50%,transparent 55%,rgba(0,0,0,.55) 100%)}
 /* film-grain noise overlay */
 .grain{position:fixed;inset:0;z-index:8;pointer-events:none;opacity:.028;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -83,8 +101,7 @@ canvas{position:fixed;inset:0;z-index:2;pointer-events:none}
 .stage{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column}
 .topbar{flex-shrink:0;height:9vh;display:flex;align-items:center;justify-content:space-between;
   padding:0 3.2vw;border-bottom:1px solid rgba(201,168,76,.18);
-  background:rgba(2,6,3,.98);backdrop-filter:blur(28px) saturate(1.4);
-  -webkit-backdrop-filter:blur(28px) saturate(1.4);
+  background:rgba(2,6,3,.99);
   position:relative;overflow:hidden;
   box-shadow:0 4px 32px rgba(0,0,0,.6),0 1px 0 rgba(201,168,76,.08)}
 /* thin gold accent line at very top */
@@ -308,8 +325,8 @@ img[src*="Objekt%204%202"]{transform:scaleX(-1)}
 
 /* elegant reveal — aus leichter Unschärfe in die Schärfe */
 @keyframes logoReveal{
-  0%  {opacity:0;transform:scale(.92);filter:blur(6px)}
-  100%{opacity:1;transform:none;filter:blur(0)}}
+  0%  {opacity:0;transform:scale(.96)}
+  100%{opacity:1;transform:none}}
 
 /* sanftes Schweben — nur transform (GPU-composited) */
 @keyframes logoFloat{
@@ -326,6 +343,16 @@ img[src*="Objekt%204%202"]{transform:scaleX(-1)}
   from{opacity:0;transform:translateY(1.4vh)}
   to  {opacity:1;transform:none}}
 
+
+/* ── LOADING SCREEN ── */
+#loader{position:fixed;inset:0;z-index:999;background:#070f08;
+  display:flex;align-items:center;justify-content:center;
+  transition:opacity .6s ease}
+#loader.done{opacity:0;pointer-events:none}
+.ld-ring{width:5vw;height:5vw;border:2px solid rgba(201,168,76,.15);
+  border-top-color:rgba(201,168,76,.7);border-radius:50%;
+  animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
@@ -337,6 +364,7 @@ img[src*="Objekt%204%202"]{transform:scaleX(-1)}
 <div class="vign"></div>
 <div class="flash" id="flash"></div>
 
+<div id="loader"><div class="ld-ring"></div></div>
 <div class="stage">
   <div class="topbar">
     <div class="brand">M A U L A N A</div>
@@ -828,9 +856,30 @@ function showMainView(){
   });
 })();
 
-/* ═══ START ═══ */
+/* ═══ START — wait for all images ═══ */
 buildMainView();
-showMainView();
+(function(){
+  var srcs = [];
+  ALL_DISHES.forEach(function(d){ if(d.img) srcs.push(d.img); });
+  SCENES.forEach(function(sc){ if(sc.dishes) sc.dishes.forEach(function(d){ if(d.img) srcs.push(d.img); }); });
+  srcs = srcs.filter(function(s,i,a){ return a.indexOf(s)===i; });
+  var loaded = 0, total = srcs.length;
+  function check(){ loaded++; if(loaded >= total) go(); }
+  function go(){
+    var ld = document.getElementById('loader');
+    ld.className = 'done';
+    setTimeout(function(){ ld.style.display='none'; }, 650);
+    showMainView();
+  }
+  if(!total){ go(); return; }
+  srcs.forEach(function(src){
+    var img = new Image();
+    img.onload = img.onerror = check;
+    img.src = src;
+  });
+  /* safety: start after 4s even if some images fail */
+  setTimeout(function(){ if(loaded < total){ loaded = total; go(); } }, 4000);
+})();
 
 /* ═══ PARTICLES — auf halber Auflösung für smooth 4K ═══ */
 var cv=document.getElementById('fx'),cx=cv.getContext('2d',{alpha:true}),pts=[];
