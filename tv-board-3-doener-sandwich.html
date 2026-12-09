@@ -132,8 +132,12 @@ body{font-family:'Jost',sans-serif;color:#f0ebe0;
 <body>
 
 <div id="preloader" style="position:absolute;z-index:-1;overflow:hidden;width:1px;height:1px">
-  <img src="fotos_hq/07_Durum_Doener.jpg" style="position:absolute;width:1px;height:1px;opacity:0" loading="eager" decoding="async" alt="">
-  <img src="fotos_aa/doener_box.png"       style="position:absolute;width:1px;height:1px;opacity:0" loading="eager" decoding="async" alt="">
+  <img src="fotos_hq/01_Samosa.jpg"         style="position:absolute;width:1px;height:1px;opacity:0" loading="eager" decoding="async" alt="">
+  <img src="fotos_hq/02_Afghan_Burger.jpg"  style="position:absolute;width:1px;height:1px;opacity:0" loading="eager" decoding="async" alt="">
+  <img src="fotos_hq/03_Afghan_Soup.jpg"    style="position:absolute;width:1px;height:1px;opacity:0" loading="eager" decoding="async" alt="">
+  <img src="fotos_hq/04_Bolani.jpg"         style="position:absolute;width:1px;height:1px;opacity:0" loading="eager" decoding="async" alt="">
+  <img src="fotos_hq/07_Durum_Doener.jpg"   style="position:absolute;width:1px;height:1px;opacity:0" loading="eager" decoding="async" alt="">
+  <img src="fotos_aa/doener_box.png"        style="position:absolute;width:1px;height:1px;opacity:0" loading="eager" decoding="async" alt="">
   <img src="fotos_hq/09_Falafel_Doener.jpg" style="position:absolute;width:1px;height:1px;opacity:0" loading="eager" decoding="async" alt="">
   <img src="fotos_hq/12_Doener_Teller.jpg"  style="position:absolute;width:1px;height:1px;opacity:0" loading="eager" decoding="async" alt="">
 </div>
@@ -143,7 +147,7 @@ body{font-family:'Jost',sans-serif;color:#f0ebe0;
 <div class="stage">
   <div class="topbar">
     <div class="brand">M A U L A N A</div>
-    <div class="board-title">Döner &amp; Sandwich</div>
+    <div class="board-title">Vorspeisen &amp; Döner</div>
     <div class="scene-prog" id="scProg"></div>
     <div class="tb-right">
       <div class="tb-clock" id="clock">--:--</div>
@@ -153,46 +157,57 @@ body{font-family:'Jost',sans-serif;color:#f0ebe0;
   </div>
   <div class="scene-area">
     <div class="intro-scene show" id="intro">
-      <div class="intro-word">DÖNER</div>
-      <div class="intro-sub">Das Original · Seit Generationen</div>
+      <div class="intro-word">MAULANA</div>
+      <div class="intro-sub">Vorspeisen &amp; Döner Spezialitäten</div>
     </div>
     <div class="quad-area" id="quadArea"></div>
   </div>
 </div>
 
 <script>
-var DISHES = [
+/* ═══ DATEN ═══ */
+var VORSPEISEN = [
+  { name:'Samosa Gemüse',  sub:'Frittierte Teigtasche · Kartoffeln · Erbsen',  price:'4,99 €',  img:'fotos_hq/01_Samosa.jpg'        },
+  { name:'Afghan Burger',  sub:'Lammhack · Pommes · Salat · Gurke · Ei',      price:'6,99 €',  img:'fotos_hq/02_Afghan_Burger.jpg'  },
+  { name:'Afghan Soup',    sub:'Hähnchensuppe · Kichererbsen · Ei · Mais',    price:'5,99 €',  img:'fotos_hq/03_Afghan_Soup.jpg'    },
+  { name:'Bolani Kachalo', sub:'Fladenbrot · Kartoffeln · Koriander',         price:'2,49 €',  img:'fotos_hq/04_Bolani.jpg'         },
+  { name:'Bolani Gandana', sub:'Fladenbrot · Lauch · Zwiebeln · Koriander',   price:'2,49 €',  img:'fotos_hq/04_Bolani.jpg'         },
+];
+
+var DOENER = [
   { name:'Döner Kebap',   sub:'Klassisch · Im frischen Brot',          price:'7,99 €',  img:'fotos_hq/07_Durum_Doener.jpg'  },
   { name:'Durum Döner',   sub:'Fladenbrot · Fleisch · Frischer Salat', price:'8,99 €',  img:'fotos_hq/07_Durum_Doener.jpg'  },
   { name:'Döner Box',     sub:'Fleisch · Salat · Soße · Pommes',       price:'7,49 €',  img:'fotos_aa/doener_box.png'        },
-  { name:'Falafel Döner', sub:'Knusprige Falafel · Hummus-Soße',        price:'6,99 €',  img:'fotos_hq/09_Falafel_Doener.jpg' },
+  { name:'Falafel Döner', sub:'Knusprige Falafel · Hummus-Soße',       price:'6,99 €',  img:'fotos_hq/09_Falafel_Doener.jpg' },
   { name:'Döner Teller',  sub:'Fleisch · Salat · Soßen · Pommes/Reis', price:'11,49 €', img:'fotos_hq/12_Doener_Teller.jpg'  },
 ];
 
-var INTRO_DUR = 5000;
-var DISHES_DUR = 20000;
-var ENTRY_MS  = 480;
-var EXIT_MS   = 300;
+var SCENES = [
+  { type:'intro' },
+  { type:'quad', label:'VORSPEISEN', dishes:VORSPEISEN },
+  { type:'quad', label:'DÖNER',      dishes:DOENER     },
+];
 
+var INTRO_DUR = 5000;
+var SCENE_DUR = 18000;
+var cur = 0;
+var quadSceneEls = {};
 var pendingTimers = [];
 function clearPending(){ pendingTimers.forEach(clearTimeout); pendingTimers=[]; }
 
 var introEl  = document.getElementById('intro');
 var quadArea = document.getElementById('quadArea');
-var flashEl  = document.getElementById('flash');
 var progEl   = document.getElementById('scProg');
 var dotsEl   = document.getElementById('dots');
 
-/* dots */
-[0,1].forEach(function(i){
+/* dots: 1 per scene */
+SCENES.forEach(function(s,i){
   var d = document.createElement('div');
   d.className = 'dot'+(i===0?' on':'');
   dotsEl.appendChild(d);
 });
 function updDots(i){
-  [].slice.call(dotsEl.children).forEach(function(d,j){
-    d.className = 'dot'+(j===i?' on':'');
-  });
+  [].slice.call(dotsEl.children).forEach(function(d,j){ d.className='dot'+(j===i?' on':''); });
 }
 
 function startProgress(ms){
@@ -205,44 +220,116 @@ function startProgress(ms){
   }); });
 }
 
-/* Pre-build cards once */
-(function(){
-  DISHES.forEach(function(d, i){
-    var card = document.createElement('div');
-    card.className = 'qc';
-    var imgH = d.img
-      ? '<img class="qc-img" src="'+d.img+'" alt="'+d.name+'" loading="eager" decoding="async" onerror="this.style.display=\'none\'">'
-      : '<div class="qc-emoji">🥙</div>';
-    card.innerHTML =
-      '<div class="qc-img-wrap">'+imgH+'</div>'
-      +'<div class="qc-info">'
-        +'<div class="qc-top-row"><div class="qc-name">'+d.name+'</div><div class="qc-price">'+d.price+'</div></div>'
-        +'<div class="qc-sub">'+d.sub+'</div>'
-      +'</div>';
-    quadArea.appendChild(card);
+/* Pre-build one grid per quad scene */
+function prebuildScenes(){
+  SCENES.forEach(function(sc, si){
+    if(sc.type !== 'quad') return;
+    var grid = document.createElement('div');
+    grid.style.cssText = 'position:absolute;top:0;left:0;right:0;bottom:0;display:-webkit-flex;display:flex;-webkit-flex-wrap:nowrap;flex-wrap:nowrap;gap:.8vh .6vw;padding:1.2vh 1.4vw;opacity:0;pointer-events:none;-webkit-box-sizing:border-box;box-sizing:border-box';
+    sc.dishes.forEach(function(d){
+      var card = document.createElement('div');
+      card.className = 'qc';
+      var imgH = d.img
+        ? '<img class="qc-img" src="'+d.img+'" alt="'+d.name+'" loading="eager" decoding="async" onerror="this.style.display=\'none\'">'
+        : '<div class="qc-emoji">🥙</div>';
+      card.innerHTML =
+        '<div class="qc-img-wrap">'+imgH+'</div>'
+        +'<div class="qc-info">'
+          +'<div class="qc-top-row"><div class="qc-name">'+d.name+'</div><div class="qc-price">'+d.price+'</div></div>'
+          +'<div class="qc-sub">'+d.sub+'</div>'
+        +'</div>';
+      grid.appendChild(card);
+    });
+    quadArea.appendChild(grid);
+    quadSceneEls[si] = grid;
   });
-})();
+}
 
-function showIntro(){
+function showQuadScene(si){
+  for(var k in quadSceneEls){
+    if(!quadSceneEls.hasOwnProperty(k)) continue;
+    var el=quadSceneEls[k];
+    el.style.webkitTransition='none'; el.style.transition='none';
+    el.style.opacity='0'; el.style.pointerEvents='none';
+  }
+  var grid=quadSceneEls[si]; if(!grid) return;
+  grid.style.webkitTransition='none'; grid.style.transition='none';
+  grid.style.opacity='1'; grid.style.pointerEvents='auto';
+
+  var choreo=pickDC();
+  var cards=[].slice.call(grid.children);
+  cards.forEach(function(card,i){
+    var c=choreo.i[i]||{x:'0',y:'-4vh',r:'0',s:'.88',d:0};
+    card.className='qc';
+    card.style.webkitTransition='none'; card.style.transition='none';
+    card.style.opacity='0';
+    card.style.webkitTransform='translateX('+c.x+') translateY('+c.y+') scale('+c.s+') rotate('+c.r+')';
+    card.style.transform      ='translateX('+c.x+') translateY('+c.y+') scale('+c.s+') rotate('+c.r+')';
+  });
+  void grid.offsetWidth;
+  cards.forEach(function(card,i){
+    var c=choreo.i[i]||{d:i*80};
+    var t=setTimeout(function(){
+      card.style.webkitTransition='opacity 580ms cubic-bezier(.16,1,.3,1),-webkit-transform 580ms cubic-bezier(.16,1,.3,1)';
+      card.style.transition      ='opacity 580ms cubic-bezier(.16,1,.3,1),transform 580ms cubic-bezier(.16,1,.3,1)';
+      card.style.opacity='1';
+      card.style.webkitTransform='none'; card.style.transform='none';
+      var t2=setTimeout(function(){ card.className='qc landed'; },620);
+      pendingTimers.push(t2);
+    },c.d);
+    pendingTimers.push(t);
+  });
+}
+
+function hideQuadScene(si){
+  var grid=quadSceneEls[si]; if(!grid) return;
+  var cards=[].slice.call(grid.children);
+  var EO=[2,1,3,0,4];
+  EO.forEach(function(ci,step){
+    var card=cards[ci]; if(!card) return;
+    card.className='qc';
+    var toX=ci<2?'-3.5vw':ci>2?'3.5vw':'0';
+    var t=setTimeout(function(){
+      card.style.webkitTransition='opacity 300ms cubic-bezier(.4,0,1,1),-webkit-transform 300ms cubic-bezier(.4,0,1,1)';
+      card.style.transition      ='opacity 300ms cubic-bezier(.4,0,1,1),transform 300ms cubic-bezier(.4,0,1,1)';
+      card.style.opacity='0';
+      card.style.webkitTransform='translateX('+toX+') translateY(-3vh) scale(.93)';
+      card.style.transform      ='translateX('+toX+') translateY(-3vh) scale(.93)';
+    },step*50);
+    pendingTimers.push(t);
+  });
+}
+
+function showScene(i){
+  var sc=SCENES[i]; updDots(i);
+  startProgress(sc.type==='intro'?INTRO_DUR:SCENE_DUR);
+  if(sc.type==='intro'){
+    var word=introEl.querySelector('.intro-word');
+    var sub =introEl.querySelector('.intro-sub');
+    if(word){ word.style.animation='none'; void word.offsetWidth; word.style.animation=''; }
+    if(sub){  sub.style.animation='none';  void sub.offsetWidth;  sub.style.animation=''; }
+    introEl.className='intro-scene show';
+    return;
+  }
+  introEl.className='intro-scene';
+  showQuadScene(i);
+}
+
+function exitAndAdvance(){
   clearPending();
-  updDots(0);
-  startProgress(INTRO_DUR);
-
-  /* restart animations */
-  var word = introEl.querySelector('.intro-word');
-  var sub  = introEl.querySelector('.intro-sub');
-  if(word){ word.style.animation='none'; void word.offsetWidth; word.style.animation=''; }
-  if(sub){  sub.style.animation='none';  void sub.offsetWidth;  sub.style.animation=''; }
-
-  quadArea.style.webkitTransition = 'opacity .4s ease';
-  quadArea.style.transition = 'opacity .4s ease';
-  quadArea.style.opacity = '0';
-  quadArea.style.pointerEvents = 'none';
-
-  introEl.className = 'intro-scene show';
-
-  var t = setTimeout(showDishes, INTRO_DUR);
-  pendingTimers.push(t);
+  if(SCENES[cur].type==='intro'){
+    introEl.className='intro-scene';
+    var t=setTimeout(function(){
+      cur=(cur+1)%SCENES.length; showScene(cur);
+      setTimeout(exitAndAdvance, SCENES[cur].type==='intro'?INTRO_DUR:SCENE_DUR);
+    },500); pendingTimers.push(t);
+    return;
+  }
+  hideQuadScene(cur);
+  var t=setTimeout(function(){
+    cur=(cur+1)%SCENES.length; showScene(cur);
+    setTimeout(exitAndAdvance, SCENES[cur].type==='intro'?INTRO_DUR:SCENE_DUR);
+  },4*50+400); pendingTimers.push(t);
 }
 
 /* ═══ 5 CHOREOGRAFIEN (5 Karten) ═══
@@ -296,72 +383,10 @@ function pickDC(){
   lastDC = idx; return DC[idx];
 }
 
-function showDishes(){
-  clearPending();
-  updDots(1);
-  startProgress(DISHES_DUR);
-  introEl.className = 'intro-scene';
-
-  var cards  = [].slice.call(quadArea.children);
-  var choreo = pickDC();
-
-  /* set start positions */
-  cards.forEach(function(card, i){
-    var c = choreo.i[i] || {x:'0',y:'-4vh',r:'0',s:'.88',d:0};
-    card.className = 'qc';
-    card.style.webkitTransition = 'none'; card.style.transition = 'none';
-    card.style.opacity = '0';
-    card.style.webkitTransform = 'translateX('+c.x+') translateY('+c.y+') scale('+c.s+') rotate('+c.r+')';
-    card.style.transform       = 'translateX('+c.x+') translateY('+c.y+') scale('+c.s+') rotate('+c.r+')';
-  });
-
-  void quadArea.offsetWidth;
-  quadArea.style.webkitTransition = 'none'; quadArea.style.transition = 'none';
-  quadArea.style.opacity = '1'; quadArea.style.pointerEvents = 'auto';
-
-  cards.forEach(function(card, i){
-    var c = choreo.i[i] || {d:i*80};
-    var t = setTimeout(function(){
-      card.style.webkitTransition = 'opacity 580ms cubic-bezier(.16,1,.3,1),-webkit-transform 580ms cubic-bezier(.16,1,.3,1)';
-      card.style.transition       = 'opacity 580ms cubic-bezier(.16,1,.3,1),transform 580ms cubic-bezier(.16,1,.3,1)';
-      card.style.opacity = '1';
-      card.style.webkitTransform = 'none'; card.style.transform = 'none';
-      var t2 = setTimeout(function(){ card.className = 'qc landed'; }, 620);
-      pendingTimers.push(t2);
-    }, c.d);
-    pendingTimers.push(t);
-  });
-
-  var t = setTimeout(exitDishes, DISHES_DUR);
-  pendingTimers.push(t);
-}
-
-function exitDishes(){
-  clearPending();
-  var cards = [].slice.call(quadArea.children);
-  /* exit: Mitte zuerst dann nach außen, oben raus */
-  var EO = [2, 1, 3, 0, 4];
-  EO.forEach(function(ci, step){
-    var card = cards[ci]; if(!card) return;
-    card.className = 'qc';
-    var toX = ci < 2 ? '-3.5vw' : ci > 2 ? '3.5vw' : '0';
-    var t = setTimeout(function(){
-      card.style.webkitTransition = 'opacity 300ms cubic-bezier(.4,0,1,1),-webkit-transform 300ms cubic-bezier(.4,0,1,1)';
-      card.style.transition       = 'opacity 300ms cubic-bezier(.4,0,1,1),transform 300ms cubic-bezier(.4,0,1,1)';
-      card.style.opacity = '0';
-      card.style.webkitTransform = 'translateX('+toX+') translateY(-3vh) scale(.93)';
-      card.style.transform       = 'translateX('+toX+') translateY(-3vh) scale(.93)';
-    }, step * 50);
-    pendingTimers.push(t);
-  });
-  var t = setTimeout(showIntro, 4*50 + 350);
-  pendingTimers.push(t);
-}
-
 /* START */
-startProgress(INTRO_DUR);
-var t = setTimeout(showDishes, INTRO_DUR);
-pendingTimers.push(t);
+prebuildScenes();
+showScene(0);
+setTimeout(exitAndAdvance, INTRO_DUR);
 
 /* FULLSCREEN */
 (function(){
