@@ -92,20 +92,18 @@ body{font-family:'Jost',sans-serif;color:#f0ebe0;
   filter:brightness(1.07) saturate(1.08) drop-shadow(0 10px 28px rgba(0,0,0,.9))}
 .qc.landed .qc-img,.qc.landed .qc-emoji{-webkit-animation:breathe 4.4s ease-in-out .6s infinite;animation:breathe 4.4s ease-in-out .6s infinite}
 .qc-emoji{font-size:9.5vh;-webkit-filter:drop-shadow(0 10px 24px rgba(0,0,0,.8));filter:drop-shadow(0 10px 24px rgba(0,0,0,.8))}
-.qc-info{-webkit-flex-shrink:0;flex-shrink:0;padding:1.5vh 1.4vw 1.8vh;
+.qc-info{-webkit-flex-shrink:0;flex-shrink:0;padding:1.0vh 1.1vw 1.4vh;
   border-top:1px solid rgba(201,168,76,.16);
   background:linear-gradient(180deg,rgba(3,8,4,1) 0%,rgba(2,6,3,1) 100%);
-  display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;
-  -webkit-align-items:flex-end;align-items:flex-end;gap:.8vw}
-.qc-info>div:first-child{-webkit-flex:1;flex:1;min-width:0}
-.qc-name{font-weight:600;font-size:1.72vw;color:#f0ebde;line-height:1.15;letter-spacing:.025em;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 8px rgba(0,0,0,.8)}
-.qc-sub{font-size:.92vw;color:rgba(235,222,195,.72);margin-top:.4vh;letter-spacing:.04em;font-weight:300;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-style:italic}
-.qc-price{font-weight:700;font-size:2.35vw;white-space:nowrap;
+  display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;gap:.3vh}
+.qc-top-row{display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;-webkit-align-items:baseline;align-items:baseline;gap:.6vw}
+.qc-name{font-weight:600;font-size:1.62vw;color:#f0ebde;line-height:1.25;
+  -webkit-flex:1;flex:1;letter-spacing:.025em;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.qc-sub{font-size:.88vw;color:rgba(235,222,195,.75);
+  font-style:italic;letter-spacing:.04em;font-weight:300;line-height:1.35}
+.qc-price{font-size:1.90vw;font-weight:700;-webkit-flex-shrink:0;flex-shrink:0;white-space:nowrap;
   background:linear-gradient(135deg,#c8a44a,#f0d978,#c8a44a);
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-  -webkit-flex-shrink:0;flex-shrink:0;
   -webkit-filter:drop-shadow(0 1px 6px rgba(201,168,76,.35));filter:drop-shadow(0 1px 6px rgba(201,168,76,.35))}
 
 /* INTRO */
@@ -218,8 +216,8 @@ function startProgress(ms){
     card.innerHTML =
       '<div class="qc-img-wrap">'+imgH+'</div>'
       +'<div class="qc-info">'
-        +'<div><div class="qc-name">'+d.name+'</div><div class="qc-sub">'+d.sub+'</div></div>'
-        +'<div class="qc-price">'+d.price+'</div>'
+        +'<div class="qc-top-row"><div class="qc-name">'+d.name+'</div><div class="qc-price">'+d.price+'</div></div>'
+        +'<div class="qc-sub">'+d.sub+'</div>'
       +'</div>';
     quadArea.appendChild(card);
   });
