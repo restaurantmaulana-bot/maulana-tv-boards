@@ -591,29 +591,64 @@ function prebuildQuadScenes(){
 }
 
 function showQuadScene(sceneIdx){
-  /* hide all grids instantly, then fade in target */
+  /* hide all grids instantly */
   for(var k in quadSceneEls){
     if(!quadSceneEls.hasOwnProperty(k)) continue;
     var el = quadSceneEls[k];
     el.style.webkitTransition = 'none'; el.style.transition='none';
-    el.style.opacity = '0';
-    el.style.pointerEvents = 'none';
+    el.style.opacity = '0'; el.style.pointerEvents = 'none';
   }
   var grid = quadSceneEls[sceneIdx];
   if(!grid) return;
-  /* force reflow then fade in */
+
+  /* make grid container visible immediately */
+  grid.style.webkitTransition = 'none'; grid.style.transition = 'none';
+  grid.style.opacity = '1'; grid.style.pointerEvents = 'auto';
+
+  /* set all cards to start position */
+  var cards = [].slice.call(grid.children);
+  cards.forEach(function(card, i){
+    var row = Math.floor(i / 4);
+    var fromY = row === 0 ? '-4.5vh' : '4.5vh';
+    var fromRot = (i % 2 === 0 ? '-' : '') + '1.8deg';
+    card.style.webkitTransition = 'none'; card.style.transition = 'none';
+    card.style.opacity = '0';
+    card.style.webkitTransform = 'translateY('+fromY+') scale(.88) rotate('+fromRot+')';
+    card.style.transform       = 'translateY('+fromY+') scale(.88) rotate('+fromRot+')';
+  });
+
   void grid.offsetWidth;
-  grid.style.webkitTransition = 'opacity .45s ease'; grid.style.transition = 'opacity .45s ease';
-  grid.style.opacity = '1';
-  grid.style.pointerEvents = 'auto';
+
+  /* stagger each card in with spring easing */
+  cards.forEach(function(card, i){
+    var t = setTimeout(function(){
+      card.style.webkitTransition = 'opacity 560ms cubic-bezier(.16,1,.3,1),-webkit-transform 560ms cubic-bezier(.16,1,.3,1)';
+      card.style.transition       = 'opacity 560ms cubic-bezier(.16,1,.3,1),transform 560ms cubic-bezier(.16,1,.3,1)';
+      card.style.opacity = '1';
+      card.style.webkitTransform = 'none';
+      card.style.transform       = 'none';
+    }, i * 55);
+    pendingTimers.push(t);
+  });
 }
 
 function hideQuadScene(sceneIdx){
   var grid = quadSceneEls[sceneIdx];
   if(!grid) return;
-  grid.style.webkitTransition = 'opacity .3s ease'; grid.style.transition='opacity .3s ease';
-  grid.style.opacity = '0';
-  grid.style.pointerEvents = 'none';
+  var cards = [].slice.call(grid.children);
+  var n = cards.length;
+  cards.forEach(function(card, i){
+    var row = Math.floor(i / 4);
+    var toY = row === 0 ? '-3vh' : '3vh';
+    var t = setTimeout(function(){
+      card.style.webkitTransition = 'opacity 300ms cubic-bezier(.4,0,1,1),-webkit-transform 300ms cubic-bezier(.4,0,1,1)';
+      card.style.transition       = 'opacity 300ms cubic-bezier(.4,0,1,1),transform 300ms cubic-bezier(.4,0,1,1)';
+      card.style.opacity = '0';
+      card.style.webkitTransform = 'translateY('+toY+') scale(.94)';
+      card.style.transform       = 'translateY('+toY+') scale(.94)';
+    }, (n-1-i) * 32);
+    pendingTimers.push(t);
+  });
 }
 
 /* ═══ SHOW SCENE ═══ */
@@ -664,9 +699,9 @@ function exitAndAdvance(){
     return;
   }
 
-  /* fade out current scene cards */
+  /* stagger out current scene cards */
   hideQuadScene(cur);
-  var waitMs = 350; /* 300ms fade + 50ms buffer */
+  var waitMs = 600; /* 8 cards × 32ms stagger + 300ms anim + buffer */
 
   if(isLastScene){
     /* letzte Szene fertig → zurück zur Hauptansicht */
