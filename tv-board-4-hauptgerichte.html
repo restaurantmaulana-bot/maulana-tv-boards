@@ -410,7 +410,69 @@ var INTRO_DUR   = 4000;   /* ms intro (logo) stays on screen */
 var ENTRY_MS    = 480;    /* ms for one card entry animation */
 var EXIT_MS     = 300;    /* ms for one card exit animation */
 
-var activeChoreo = null;  /* choreo in use by the current scene */
+var activeChoreo = null;
+
+/* ═══ QUAD CHOREOGRAFIEN (8 Karten, 4×2) ═══
+   Jede Choreografie: Array[8] mit {x,y,r,s,d}
+   x=translateX, y=translateY, r=rotate, s=scale, d=delay(ms) */
+var QC = [
+  /* 0 · Rows — Reihe 1 von links, Reihe 2 von rechts */
+  { n:'rows', i:[
+    {x:'-5.5vw',y:'0',   r:'-2.5deg',s:'.90',d:0  },
+    {x:'-5.5vw',y:'0',   r:'-1.5deg',s:'.90',d:65 },
+    {x:'-5.5vw',y:'0',   r:'-0.5deg',s:'.90',d:130},
+    {x:'-5.5vw',y:'0',   r:'0.5deg', s:'.90',d:195},
+    {x:'5.5vw', y:'0',   r:'0.5deg', s:'.90',d:0  },
+    {x:'5.5vw', y:'0',   r:'1.5deg', s:'.90',d:65 },
+    {x:'5.5vw', y:'0',   r:'2deg',   s:'.90',d:130},
+    {x:'5.5vw', y:'0',   r:'2.5deg', s:'.90',d:195},
+  ]},
+  /* 1 · Waterfall — oben links → unten rechts diagonal */
+  { n:'waterfall', i:[
+    {x:'0',y:'-5vh',r:'-2deg',  s:'.88',d:0  },
+    {x:'0',y:'-5vh',r:'1.5deg', s:'.88',d:60 },
+    {x:'0',y:'-5vh',r:'-1deg',  s:'.88',d:120},
+    {x:'0',y:'-5vh',r:'2deg',   s:'.88',d:180},
+    {x:'0',y:'5vh', r:'2deg',   s:'.88',d:240},
+    {x:'0',y:'5vh', r:'-1.5deg',s:'.88',d:300},
+    {x:'0',y:'5vh', r:'1deg',   s:'.88',d:360},
+    {x:'0',y:'5vh', r:'-2deg',  s:'.88',d:420},
+  ]},
+  /* 2 · Columns — Spalte 0 zuerst, Spalte 3 zuletzt */
+  { n:'columns', i:[
+    {x:'0',y:'-5vh',r:'-2.5deg',s:'.88',d:0  },
+    {x:'0',y:'-5vh',r:'-1deg',  s:'.88',d:85 },
+    {x:'0',y:'-5vh',r:'1deg',   s:'.88',d:170},
+    {x:'0',y:'-5vh',r:'2.5deg', s:'.88',d:255},
+    {x:'0',y:'5vh', r:'2.5deg', s:'.88',d:0  },
+    {x:'0',y:'5vh', r:'1deg',   s:'.88',d:85 },
+    {x:'0',y:'5vh', r:'-1deg',  s:'.88',d:170},
+    {x:'0',y:'5vh', r:'-2.5deg',s:'.88',d:255},
+  ]},
+  /* 3 · Scale-Pop — alle aus der Mitte, versetzt */
+  { n:'scale-pop', i:[
+    {x:'0',y:'2.5vh', r:'-3deg',s:'.65',d:0  },
+    {x:'0',y:'2.5vh', r:'2deg', s:'.65',d:55 },
+    {x:'0',y:'-2.5vh',r:'-2deg',s:'.65',d:110},
+    {x:'0',y:'-2.5vh',r:'3deg', s:'.65',d:165},
+    {x:'0',y:'2.5vh', r:'3deg', s:'.65',d:55 },
+    {x:'0',y:'-2.5vh',r:'-2deg',s:'.65',d:110},
+    {x:'0',y:'2.5vh', r:'2deg', s:'.65',d:165},
+    {x:'0',y:'-2.5vh',r:'-3deg',s:'.65',d:220},
+  ]},
+  /* 4 · Anti-diagonal — unten links → oben rechts */
+  { n:'anti-diag', i:[
+    {x:'2.5vw', y:'-4vh',r:'-1.5deg',s:'.88',d:330},
+    {x:'1.2vw', y:'-4vh',r:'-0.5deg',s:'.88',d:220},
+    {x:'-1.2vw',y:'-4vh',r:'0.5deg', s:'.88',d:110},
+    {x:'-2.5vw',y:'-4vh',r:'1.5deg', s:'.88',d:0  },
+    {x:'2.5vw', y:'4vh', r:'1.5deg', s:'.88',d:440},
+    {x:'1.2vw', y:'4vh', r:'0.5deg', s:'.88',d:330},
+    {x:'-1.2vw',y:'4vh', r:'-0.5deg',s:'.88',d:220},
+    {x:'-2.5vw',y:'4vh', r:'-1.5deg',s:'.88',d:110},
+  ]},
+];
+var lastQC = -1;
 
 var cur = 0;
 var pendingTimers = [];
@@ -590,6 +652,11 @@ function prebuildQuadScenes(){
   });
 }
 
+function pickQC(){
+  var idx; do { idx = Math.floor(Math.random()*QC.length); } while(idx===lastQC && QC.length>1);
+  lastQC = idx; return QC[idx];
+}
+
 function showQuadScene(sceneIdx){
   /* hide all grids instantly */
   for(var k in quadSceneEls){
@@ -601,33 +668,31 @@ function showQuadScene(sceneIdx){
   var grid = quadSceneEls[sceneIdx];
   if(!grid) return;
 
-  /* make grid container visible immediately */
   grid.style.webkitTransition = 'none'; grid.style.transition = 'none';
   grid.style.opacity = '1'; grid.style.pointerEvents = 'auto';
 
-  /* set all cards to start position */
-  var cards = [].slice.call(grid.children);
+  var choreo = pickQC();
+  var cards  = [].slice.call(grid.children);
+
+  /* set start positions */
   cards.forEach(function(card, i){
-    var row = Math.floor(i / 4);
-    var fromY = row === 0 ? '-4.5vh' : '4.5vh';
-    var fromRot = (i % 2 === 0 ? '-' : '') + '1.8deg';
+    var c = choreo.i[i] || {x:'0',y:'-4vh',r:'0',s:'.88',d:0};
     card.style.webkitTransition = 'none'; card.style.transition = 'none';
     card.style.opacity = '0';
-    card.style.webkitTransform = 'translateY('+fromY+') scale(.88) rotate('+fromRot+')';
-    card.style.transform       = 'translateY('+fromY+') scale(.88) rotate('+fromRot+')';
+    card.style.webkitTransform = 'translateX('+c.x+') translateY('+c.y+') scale('+c.s+') rotate('+c.r+')';
+    card.style.transform       = 'translateX('+c.x+') translateY('+c.y+') scale('+c.s+') rotate('+c.r+')';
   });
 
   void grid.offsetWidth;
 
-  /* stagger each card in with spring easing */
   cards.forEach(function(card, i){
+    var c = choreo.i[i] || {d:i*55};
     var t = setTimeout(function(){
-      card.style.webkitTransition = 'opacity 560ms cubic-bezier(.16,1,.3,1),-webkit-transform 560ms cubic-bezier(.16,1,.3,1)';
-      card.style.transition       = 'opacity 560ms cubic-bezier(.16,1,.3,1),transform 560ms cubic-bezier(.16,1,.3,1)';
+      card.style.webkitTransition = 'opacity 580ms cubic-bezier(.16,1,.3,1),-webkit-transform 580ms cubic-bezier(.16,1,.3,1)';
+      card.style.transition       = 'opacity 580ms cubic-bezier(.16,1,.3,1),transform 580ms cubic-bezier(.16,1,.3,1)';
       card.style.opacity = '1';
-      card.style.webkitTransform = 'none';
-      card.style.transform       = 'none';
-    }, i * 55);
+      card.style.webkitTransform = 'none'; card.style.transform = 'none';
+    }, c.d);
     pendingTimers.push(t);
   });
 }
@@ -637,16 +702,17 @@ function hideQuadScene(sceneIdx){
   if(!grid) return;
   var cards = [].slice.call(grid.children);
   var n = cards.length;
+  /* exit: immer Rückrichtung je Reihe, reverse Stagger */
   cards.forEach(function(card, i){
     var row = Math.floor(i / 4);
-    var toY = row === 0 ? '-3vh' : '3vh';
+    var toY = row === 0 ? '-3.5vh' : '3.5vh';
     var t = setTimeout(function(){
-      card.style.webkitTransition = 'opacity 300ms cubic-bezier(.4,0,1,1),-webkit-transform 300ms cubic-bezier(.4,0,1,1)';
-      card.style.transition       = 'opacity 300ms cubic-bezier(.4,0,1,1),transform 300ms cubic-bezier(.4,0,1,1)';
+      card.style.webkitTransition = 'opacity 310ms cubic-bezier(.4,0,1,1),-webkit-transform 310ms cubic-bezier(.4,0,1,1)';
+      card.style.transition       = 'opacity 310ms cubic-bezier(.4,0,1,1),transform 310ms cubic-bezier(.4,0,1,1)';
       card.style.opacity = '0';
-      card.style.webkitTransform = 'translateY('+toY+') scale(.94)';
-      card.style.transform       = 'translateY('+toY+') scale(.94)';
-    }, (n-1-i) * 32);
+      card.style.webkitTransform = 'translateY('+toY+') scale(.93)';
+      card.style.transform       = 'translateY('+toY+') scale(.93)';
+    }, (n-1-i) * 35);
     pendingTimers.push(t);
   });
 }
