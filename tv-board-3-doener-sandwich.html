@@ -247,23 +247,55 @@ function showIntro(){
   pendingTimers.push(t);
 }
 
-/* Fächer-Order: Kanten zuerst (0,4), dann (1,3), Mitte zuletzt (2) */
-var FAN_ORDER   = [0, 4, 1, 3, 2];
-var FAN_DELAYS  = [0, 0, 110, 110, 220]; /* ms pro FAN_ORDER-Schritt */
+/* ═══ 5 CHOREOGRAFIEN (5 Karten) ═══
+   Jede: Array[5] mit {x,y,r,s,d} → Startzustand + Delay */
+var DC = [
+  /* 0 · Fächer — Außen zuerst, Mitte zuletzt */
+  { n:'faecher', i:[
+    {x:'-5.5vw',y:'2vh', r:'-4deg',  s:'.88',d:0  },
+    {x:'-3.2vw',y:'2vh', r:'-2.5deg',s:'.88',d:110},
+    {x:'0',     y:'5vh', r:'0',      s:'.85',d:220},
+    {x:'3.2vw', y:'2vh', r:'2.5deg', s:'.88',d:110},
+    {x:'5.5vw', y:'2vh', r:'4deg',   s:'.88',d:0  },
+  ]},
+  /* 1 · Regen — alle von oben, links→rechts */
+  { n:'regen', i:[
+    {x:'0',y:'-5.5vh',r:'-2deg',  s:'.90',d:0  },
+    {x:'0',y:'-5.5vh',r:'1.5deg', s:'.90',d:80 },
+    {x:'0',y:'-5.5vh',r:'-1deg',  s:'.90',d:160},
+    {x:'0',y:'-5.5vh',r:'2deg',   s:'.90',d:240},
+    {x:'0',y:'-5.5vh',r:'-1.5deg',s:'.90',d:320},
+  ]},
+  /* 2 · Welle — abwechselnd oben/unten */
+  { n:'welle', i:[
+    {x:'0',y:'-5vh',r:'-2.5deg',s:'.88',d:0  },
+    {x:'0',y:'5vh', r:'2deg',   s:'.88',d:80 },
+    {x:'0',y:'-5vh',r:'-1deg',  s:'.88',d:160},
+    {x:'0',y:'5vh', r:'2.5deg', s:'.88',d:240},
+    {x:'0',y:'-5vh',r:'-2deg',  s:'.88',d:320},
+  ]},
+  /* 3 · Scale-Pop — aus der Mitte, staggered */
+  { n:'scale-pop', i:[
+    {x:'0',y:'0',r:'-3.5deg',s:'.62',d:0  },
+    {x:'0',y:'0',r:'2.5deg', s:'.62',d:70 },
+    {x:'0',y:'0',r:'-2deg',  s:'.62',d:140},
+    {x:'0',y:'0',r:'3deg',   s:'.62',d:70 },
+    {x:'0',y:'0',r:'-3deg',  s:'.62',d:0  },
+  ]},
+  /* 4 · Slide — alle von rechts, rechts→links */
+  { n:'slide', i:[
+    {x:'6vw',y:'0',r:'2deg',  s:'.90',d:320},
+    {x:'6vw',y:'0',r:'1.5deg',s:'.90',d:240},
+    {x:'6vw',y:'0',r:'0',     s:'.90',d:160},
+    {x:'6vw',y:'0',r:'-1.5deg',s:'.90',d:80 },
+    {x:'6vw',y:'0',r:'-2deg', s:'.90',d:0  },
+  ]},
+];
+var lastDC = -1;
 
-function cardStart(card, i){
-  /* Startposition je nach Position in der Reihe */
-  var fromX, fromRot;
-  if(i === 0){ fromX='-5vw'; fromRot='-4deg'; }
-  else if(i === 1){ fromX='-3vw'; fromRot='-2.5deg'; }
-  else if(i === 2){ fromX='0';   fromRot='0'; } /* Mitte: von unten */
-  else if(i === 3){ fromX='3vw'; fromRot='2.5deg'; }
-  else            { fromX='5vw'; fromRot='4deg'; }
-  var fromY = (i === 2) ? '5vh' : '2vh';
-  card.style.webkitTransition = 'none'; card.style.transition = 'none';
-  card.style.opacity = '0';
-  card.style.webkitTransform = 'translateX('+fromX+') translateY('+fromY+') scale(.88) rotate('+fromRot+')';
-  card.style.transform       = 'translateX('+fromX+') translateY('+fromY+') scale(.88) rotate('+fromRot+')';
+function pickDC(){
+  var idx; do { idx = Math.floor(Math.random()*DC.length); } while(idx===lastDC && DC.length>1);
+  lastDC = idx; return DC[idx];
 }
 
 function showDishes(){
@@ -272,24 +304,33 @@ function showDishes(){
   startProgress(DISHES_DUR);
   introEl.className = 'intro-scene';
 
-  var cards = [].slice.call(quadArea.children);
-  cards.forEach(function(card, i){ card.className = 'qc'; cardStart(card, i); });
+  var cards  = [].slice.call(quadArea.children);
+  var choreo = pickDC();
+
+  /* set start positions */
+  cards.forEach(function(card, i){
+    var c = choreo.i[i] || {x:'0',y:'-4vh',r:'0',s:'.88',d:0};
+    card.className = 'qc';
+    card.style.webkitTransition = 'none'; card.style.transition = 'none';
+    card.style.opacity = '0';
+    card.style.webkitTransform = 'translateX('+c.x+') translateY('+c.y+') scale('+c.s+') rotate('+c.r+')';
+    card.style.transform       = 'translateX('+c.x+') translateY('+c.y+') scale('+c.s+') rotate('+c.r+')';
+  });
 
   void quadArea.offsetWidth;
   quadArea.style.webkitTransition = 'none'; quadArea.style.transition = 'none';
   quadArea.style.opacity = '1'; quadArea.style.pointerEvents = 'auto';
 
-  /* Fächer-Einflug */
-  FAN_ORDER.forEach(function(cardIdx, step){
+  cards.forEach(function(card, i){
+    var c = choreo.i[i] || {d:i*80};
     var t = setTimeout(function(){
-      var card = cards[cardIdx]; if(!card) return;
       card.style.webkitTransition = 'opacity 580ms cubic-bezier(.16,1,.3,1),-webkit-transform 580ms cubic-bezier(.16,1,.3,1)';
       card.style.transition       = 'opacity 580ms cubic-bezier(.16,1,.3,1),transform 580ms cubic-bezier(.16,1,.3,1)';
       card.style.opacity = '1';
       card.style.webkitTransform = 'none'; card.style.transform = 'none';
       var t2 = setTimeout(function(){ card.className = 'qc landed'; }, 620);
       pendingTimers.push(t2);
-    }, FAN_DELAYS[step]);
+    }, c.d);
     pendingTimers.push(t);
   });
 
@@ -300,23 +341,22 @@ function showDishes(){
 function exitDishes(){
   clearPending();
   var cards = [].slice.call(quadArea.children);
-  /* Fächer-Ausflug: Mitte zuerst, dann nach außen */
-  var EXIT_ORDER = [2, 1, 3, 0, 4];
-  EXIT_ORDER.forEach(function(cardIdx, step){
-    var card = cards[cardIdx]; if(!card) return;
+  /* exit: Mitte zuerst dann nach außen, oben raus */
+  var EO = [2, 1, 3, 0, 4];
+  EO.forEach(function(ci, step){
+    var card = cards[ci]; if(!card) return;
     card.className = 'qc';
-    var toX = cardIdx < 2 ? '-4vw' : cardIdx > 2 ? '4vw' : '0';
-    var toY = cardIdx === 2 ? '4vh' : '-2vh';
+    var toX = ci < 2 ? '-3.5vw' : ci > 2 ? '3.5vw' : '0';
     var t = setTimeout(function(){
       card.style.webkitTransition = 'opacity 300ms cubic-bezier(.4,0,1,1),-webkit-transform 300ms cubic-bezier(.4,0,1,1)';
       card.style.transition       = 'opacity 300ms cubic-bezier(.4,0,1,1),transform 300ms cubic-bezier(.4,0,1,1)';
       card.style.opacity = '0';
-      card.style.webkitTransform = 'translateX('+toX+') translateY('+toY+') scale(.92)';
-      card.style.transform       = 'translateX('+toX+') translateY('+toY+') scale(.92)';
-    }, step * 55);
+      card.style.webkitTransform = 'translateX('+toX+') translateY(-3vh) scale(.93)';
+      card.style.transform       = 'translateX('+toX+') translateY(-3vh) scale(.93)';
+    }, step * 50);
     pendingTimers.push(t);
   });
-  var t = setTimeout(showIntro, 4*55 + 350);
+  var t = setTimeout(showIntro, 4*50 + 350);
   pendingTimers.push(t);
 }
 
