@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920, initial-scale=1">
+<title>Maulana · Speisekarte</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Jost:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ─── TOKENS ─── */
+:root{
+  --bg:    #070f09;
+  --bg2:   #0c1e10;
+  --gold:  #c9a84c;
+  --gl:    #e8c56a;
+  --gw:    #ffe8a0;
+  --card:  rgba(12,30,16,.88);
+  --bdr:   rgba(201,168,76,.16);
+  --bdr-h: rgba(201,168,76,.55);
+  --txt:   #fffaf0;
+  --sub:   rgba(201,168,76,.7);
+  --spring:cubic-bezier(.34,1.56,.64,1);
+  --ease:  cubic-bezier(.16,1,.3,1);
+  --r:     .9vw;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);touch-action:manipulation}
+body{font-family:'Jost',sans-serif;color:var(--txt);-webkit-font-smoothing:antialiased}
+
+/* ─── AMBIENT ─── */
+.amb{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 100% 55% at 50% -4%,rgba(15,50,20,.8),transparent 52%),
+    radial-gradient(ellipse 60%  50% at 5%  95%,rgba(8,30,12,.55),transparent 55%),
+    radial-gradient(ellipse 60%  50% at 95% 95%,rgba(8,30,12,.55),transparent 55%),
+    radial-gradient(ellipse 55%  45% at 50% 108%,rgba(120,70,8,.35),rgba(60,35,4,.2) 45%,transparent 65%)
+}
+canvas{position:fixed;inset:0;z-index:1;pointer-events:none}
+.vign{position:fixed;inset:0;z-index:2;pointer-events:none;box-shadow:inset 0 0 20vw 6vw rgba(0,0,0,.55)}
+
+/* ─── LAYOUT ─── */
+.shell{
+  position:fixed;inset:0;z-index:5;
+  display:flex;flex-direction:column;
+}
+
+/* ─── TOPBAR ─── */
+.topbar{
+  flex-shrink:0;height:7vh;display:flex;align-items:center;
+  padding:0 3vw;gap:2vw;
+  border-bottom:1px solid rgba(201,168,76,.1);
+  background:rgba(5,12,7,.6);backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+}
+.logo-text{
+  font-family:'Cormorant Garamond',serif;font-weight:700;
+  font-size:2.4vw;letter-spacing:.22em;
+  background:linear-gradient(110deg,var(--gl),var(--gw),var(--gl));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.logo-sub{
+  font-size:.72vw;letter-spacing:.55em;text-transform:uppercase;
+  color:rgba(201,168,76,.5);font-weight:600;margin-top:-.2vh
+}
+.topbar-right{margin-left:auto;display:flex;align-items:center;gap:2vw}
+.top-badge{
+  display:flex;align-items:center;gap:.4vw;
+  font-size:.78vw;letter-spacing:.12em;text-transform:uppercase;color:rgba(201,168,76,.5)
+}
+.top-badge span{font-size:.9vw;color:rgba(201,168,76,.7)}
+#clock{
+  font-family:'Jost',sans-serif;font-weight:600;font-size:1.6vw;
+  color:rgba(255,232,140,.7);letter-spacing:.06em
+}
+.halal-badge{
+  padding:.3vh 1.1vw;border:1px solid rgba(201,168,76,.3);border-radius:2vw;
+  font-size:.7vw;letter-spacing:.2em;text-transform:uppercase;color:rgba(201,168,76,.55)
+}
+
+/* ─── HERO ─── */
+.hero{
+  flex-shrink:0;height:34vh;
+  display:flex;align-items:stretch;overflow:hidden;position:relative;
+  border-bottom:1px solid rgba(201,168,76,.12)
+}
+.hero-bg-img{
+  position:absolute;inset:-5%;
+  background-size:cover;background-position:center;
+  filter:blur(18px) brightness(.45);
+  transition:background-image .5s;
+  transform:scale(1.05)
+}
+.hero-left{
+  position:relative;z-index:3;
+  flex:1;display:flex;flex-direction:column;justify-content:center;
+  padding:0 0 0 4vw;max-width:50%
+}
+.hero-cat-tag{
+  font-size:.75vw;letter-spacing:.45em;text-transform:uppercase;
+  color:rgba(201,168,76,.65);font-weight:600;margin-bottom:.8vh;
+  transition:opacity .4s
+}
+.hero-name{
+  font-family:'Cormorant Garamond',serif;font-weight:700;
+  font-size:5.8vw;line-height:.9;letter-spacing:-.01em;color:#fff;
+  text-shadow:0 2px 30px rgba(0,0,0,.8);
+  transition:opacity .4s
+}
+.hero-desc{
+  font-size:.92vw;color:rgba(255,228,160,.72);margin-top:1.2vh;
+  font-weight:300;font-style:italic;line-height:1.6;
+  transition:opacity .4s
+}
+.hero-price{
+  margin-top:2vh;font-family:'Jost',sans-serif;font-weight:900;
+  font-size:4.2vw;letter-spacing:-.01em;
+  background:linear-gradient(135deg,var(--gold),var(--gw),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  filter:drop-shadow(0 0 18px rgba(201,168,76,.4));
+  transition:opacity .4s
+}
+.hero-right{
+  position:relative;z-index:3;
+  width:42%;display:flex;align-items:center;justify-content:center
+}
+.hero-img{
+  max-width:88%;max-height:90%;object-fit:contain;
+  filter:drop-shadow(0 15px 50px rgba(0,0,0,.95)) drop-shadow(0 0 30px rgba(201,168,76,.1));
+  transition:opacity .45s ease;
+  animation:heroFloat 6s ease-in-out infinite
+}
+@keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+
+/* hero progress dots */
+.hero-dots{
+  position:absolute;bottom:1.2vh;left:50%;transform:translateX(-50%);
+  display:flex;gap:.5vw;z-index:4
+}
+.hdot{width:.55vw;height:.55vw;border-radius:50%;background:rgba(201,168,76,.22);transition:background .4s,transform .3s}
+.hdot.on{background:var(--gold);transform:scale(1.4)}
+
+/* ─── CATEGORY NAV ─── */
+.cat-nav{
+  flex-shrink:0;height:9vh;
+  display:flex;align-items:center;gap:1vw;
+  padding:0 2.5vw;overflow-x:auto;scrollbar-width:none;
+  border-bottom:1px solid rgba(201,168,76,.1);
+  background:rgba(5,12,7,.4)
+}
+.cat-nav::-webkit-scrollbar{display:none}
+.cat-btn{
+  flex-shrink:0;display:flex;align-items:center;gap:.5vw;
+  padding:.7vh 1.8vw;border-radius:3vw;
+  border:1px solid rgba(201,168,76,.18);background:rgba(15,35,18,.6);
+  cursor:pointer;user-select:none;
+  transition:all .3s var(--ease);
+  -webkit-tap-highlight-color:transparent
+}
+.cat-btn:hover,.cat-btn:active{border-color:rgba(201,168,76,.4);background:rgba(20,50,24,.8)}
+.cat-btn.active{
+  background:linear-gradient(135deg,rgba(201,168,76,.2),rgba(201,130,20,.12));
+  border-color:var(--gold);
+  box-shadow:0 0 20px rgba(201,168,76,.2),inset 0 0 15px rgba(201,168,76,.05)
+}
+.cat-icon{font-size:1.8vh}
+.cat-label{
+  font-family:'Jost',sans-serif;font-size:.92vw;font-weight:600;
+  color:rgba(255,240,190,.7);letter-spacing:.04em;
+  transition:color .3s
+}
+.cat-btn.active .cat-label{color:var(--gw)}
+.cat-count{
+  font-size:.68vw;color:rgba(201,168,76,.5);margin-left:.2vw;font-weight:400
+}
+.cat-btn.active .cat-count{color:rgba(201,168,76,.75)}
+
+/* ─── DISH GRID ─── */
+.grid-wrap{
+  flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;
+  padding:1.5vh 2.5vw 2vh;
+  scrollbar-width:thin;scrollbar-color:rgba(201,168,76,.2) transparent
+}
+.grid-wrap::-webkit-scrollbar{width:4px}
+.grid-wrap::-webkit-scrollbar-track{background:transparent}
+.grid-wrap::-webkit-scrollbar-thumb{background:rgba(201,168,76,.2);border-radius:2px}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:1.2vh 1.2vw;
+}
+
+/* ─── DISH CARD ─── */
+.dc{
+  display:flex;flex-direction:column;
+  background:var(--card);border:1px solid var(--bdr);
+  border-radius:var(--r);overflow:hidden;
+  cursor:pointer;user-select:none;
+  transition:border-color .3s,box-shadow .3s,transform .25s var(--spring);
+  -webkit-tap-highlight-color:transparent;
+  opacity:0;animation:cardIn .55s var(--ease) both;
+  animation-delay:var(--di,0s)
+}
+@keyframes cardIn{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+.dc:hover,.dc:active{
+  border-color:var(--bdr-h);
+  box-shadow:0 0 28px rgba(201,168,76,.18),0 4px 20px rgba(0,0,0,.4);
+  transform:translateY(-3px) scale(1.015)
+}
+.dc:active{transform:scale(.97)}
+
+/* card image */
+.dc-img-wrap{
+  position:relative;height:14vh;overflow:hidden;
+  background:rgba(8,20,10,.6);flex-shrink:0
+}
+.dc-img{
+  width:100%;height:100%;object-fit:contain;
+  filter:drop-shadow(0 4px 14px rgba(0,0,0,.7));
+  transition:transform .4s var(--ease)
+}
+.dc:hover .dc-img{transform:scale(1.06)}
+.dc-img.wb{mix-blend-mode:multiply;filter:brightness(1.15) contrast(1.08)}
+.dc-nr{
+  position:absolute;top:0;left:0;
+  background:rgba(201,168,76,.92);padding:.3vh .6vw;
+  font-size:.7vw;font-weight:700;color:#1a2a1a;
+  border-radius:0 0 var(--r) 0
+}
+.dc-emoji{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:4.5vh
+}
+
+/* card info */
+.dc-body{padding:.7vh .8vw .8vh;flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.dc-name{
+  font-family:'Jost',sans-serif;font-weight:700;font-size:1.02vw;
+  color:#fff;line-height:1.2;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  text-shadow:0 1px 4px rgba(0,0,0,.8)
+}
+.dc-desc{
+  font-size:.68vw;color:rgba(201,168,76,.62);margin-top:.25vh;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  letter-spacing:.03em
+}
+.dc-price{
+  margin-top:.6vh;font-weight:800;font-size:1.32vw;
+  background:linear-gradient(135deg,var(--gold),var(--gw));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  filter:drop-shadow(0 1px 3px rgba(0,0,0,.7))
+}
+
+/* ─── DETAIL MODAL ─── */
+.modal{
+  position:fixed;inset:0;z-index:50;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(0,0,0,0);pointer-events:none;
+  transition:background .35s
+}
+.modal.open{background:rgba(0,0,0,.78);pointer-events:auto}
+.modal-box{
+  width:72vw;max-height:88vh;
+  background:linear-gradient(145deg,rgba(12,30,16,.98),rgba(8,20,10,.98));
+  border:1px solid rgba(201,168,76,.3);border-radius:1.5vw;
+  overflow:hidden;display:flex;
+  box-shadow:0 0 80px rgba(0,0,0,.8),0 0 40px rgba(201,168,76,.1);
+  transform:scale(.85) translateY(4vh);opacity:0;
+  transition:transform .45s var(--spring),opacity .35s
+}
+.modal.open .modal-box{transform:none;opacity:1}
+
+/* modal image side */
+.modal-img-side{
+  width:45%;flex-shrink:0;background:rgba(5,15,7,.6);
+  display:flex;align-items:center;justify-content:center;
+  padding:3vh 2vw;position:relative
+}
+.modal-img{max-width:100%;max-height:54vh;object-fit:contain;filter:drop-shadow(0 20px 60px rgba(0,0,0,.95))}
+.modal-img.wb{mix-blend-mode:multiply}
+.modal-emoji{font-size:15vh}
+.modal-glow{position:absolute;bottom:0;left:5%;right:5%;height:20%;background:radial-gradient(ellipse,rgba(201,100,0,.25) 0%,transparent 70%);filter:blur(15px)}
+
+/* modal info side */
+.modal-info{
+  flex:1;padding:3.5vh 3vw 3.5vh 2.5vw;
+  display:flex;flex-direction:column;justify-content:space-between;overflow-y:auto
+}
+.modal-nr{
+  font-size:.78vw;color:rgba(201,168,76,.55);letter-spacing:.3em;margin-bottom:.5vh
+}
+.modal-name{
+  font-family:'Cormorant Garamond',serif;font-weight:700;
+  font-size:4.2vw;line-height:.9;letter-spacing:-.01em;color:#fff
+}
+.modal-cat{
+  font-size:.78vw;letter-spacing:.35em;text-transform:uppercase;
+  color:rgba(201,168,76,.55);margin-top:.8vh;font-weight:600
+}
+.modal-rule{width:100%;height:1px;background:linear-gradient(90deg,rgba(201,168,76,.3),transparent);margin:1.5vh 0}
+.modal-desc{font-size:1.05vw;color:rgba(255,228,160,.78);line-height:1.7;font-weight:300;font-style:italic}
+.modal-price{
+  font-family:'Jost',sans-serif;font-weight:900;font-size:5vw;letter-spacing:-.01em;
+  background:linear-gradient(135deg,var(--gold),var(--gw),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  filter:drop-shadow(0 0 22px rgba(201,168,76,.45));margin-top:2vh
+}
+.modal-allergen{font-size:.72vw;color:rgba(201,168,76,.4);margin-top:.6vh;letter-spacing:.05em}
+.modal-close{
+  margin-top:2.5vh;padding:1.2vh 2.5vw;
+  background:rgba(201,168,76,.12);border:1px solid rgba(201,168,76,.3);
+  border-radius:2vw;cursor:pointer;
+  font-size:.9vw;font-weight:600;letter-spacing:.15em;text-transform:uppercase;
+  color:rgba(201,168,76,.8);text-align:center;
+  transition:background .25s,border-color .25s;-webkit-tap-highlight-color:transparent
+}
+.modal-close:hover{background:rgba(201,168,76,.22);border-color:var(--gold)}
+.modal-close:active{background:rgba(201,168,76,.3)}
+
+/* ─── AUTO-PROGRESS BAR (hero) ─── */
+.hero-progress{
+  position:absolute;bottom:0;left:0;right:0;height:2.5px;z-index:4;
+  background:rgba(201,168,76,.1)
+}
+.hero-progress-fill{
+  height:100%;width:0%;
+  background:linear-gradient(90deg,transparent,var(--gold),var(--gw));
+  transition:width linear
+}
+
+/* ─── FOOTER ─── */
+.footer{
+  flex-shrink:0;height:4vh;display:flex;align-items:center;justify-content:center;
+  gap:2vw;border-top:1px solid rgba(201,168,76,.08);
+  background:rgba(4,10,6,.5)
+}
+.footer span{font-size:.65vh;letter-spacing:.32em;color:rgba(110,75,20,.45);text-transform:uppercase}
+</style>
+</head>
+<body>
+
+<canvas id="fx"></canvas>
+<div class="amb"></div>
+<div class="vign"></div>
+
+<!-- SHELL -->
+<div class="shell">
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div>
+      <div class="logo-text">MAULANA</div>
+      <div class="logo-sub">Restaurant</div>
+    </div>
+    <div class="topbar-right">
+      <div class="halal-badge">🌿 Halal</div>
+      <div class="top-badge"><span>📍</span>Kaiserstraße 72 · Frankfurt</div>
+      <div id="clock">--:--</div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero" id="hero">
+    <div class="hero-bg-img" id="heroBg"></div>
+    <div class="hero-left">
+      <div class="hero-cat-tag" id="heroCat"></div>
+      <div class="hero-name"   id="heroName"></div>
+      <div class="hero-desc"   id="heroDesc"></div>
+      <div class="hero-price"  id="heroPrice"></div>
+    </div>
+    <div class="hero-right">
+      <img class="hero-img" id="heroImg" src="#" alt="">
+    </div>
+    <div class="hero-dots" id="heroDots"></div>
+    <div class="hero-progress"><div class="hero-progress-fill" id="hpbar"></div></div>
+  </div>
+
+  <!-- CATEGORY NAV -->
+  <div class="cat-nav" id="catNav"></div>
+
+  <!-- DISH GRID -->
+  <div class="grid-wrap"><div class="grid" id="grid"></div></div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <span>Alle Preise inkl. MwSt.</span>
+    <span style="color:rgba(201,168,76,.25)">✦</span>
+    <span>Guten Appetit — Noush-e-Jaan</span>
+    <span style="color:rgba(201,168,76,.25)">✦</span>
+    <span>Mo – So · 11:00 – 23:00 Uhr · Tel 0178 4858800</span>
+  </div>
+</div>
+
+<!-- DETAIL MODAL -->
+<div class="modal" id="modal" onclick="closeModal(event)">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div class="modal-img-side">
+      <img class="modal-img" id="mImg" src="#" alt="">
+      <div class="modal-emoji" id="mEmoji" style="display:none"></div>
+      <div class="modal-glow"></div>
+    </div>
+    <div class="modal-info">
+      <div>
+        <div class="modal-nr" id="mNr"></div>
+        <div class="modal-name" id="mName"></div>
+        <div class="modal-cat" id="mCat"></div>
+        <div class="modal-rule"></div>
+        <div class="modal-desc" id="mDesc"></div>
+      </div>
+      <div>
+        <div class="modal-price" id="mPrice"></div>
+        <div class="modal-allergen" id="mAllergen"></div>
+        <div class="modal-close" onclick="closeModal()">✕ &nbsp; Schließen</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════ DATA ═══════════════════════ */
+var CATS = [
+  { id:'vorspeisen', label:'Vorspeisen',          icon:'🥗', color:'rgba(20,80,30,.8)'  },
+  { id:'doener',     label:'Döner & Sandwich',     icon:'🥙', color:'rgba(80,45,10,.8)'  },
+  { id:'grill',      label:'Grill',                icon:'🔥', color:'rgba(80,20,8,.8)'   },
+  { id:'haupt',      label:'Hauptgerichte',        icon:'🍛', color:'rgba(15,55,30,.8)'  },
+  { id:'extra',      label:'Extra & Beilagen',     icon:'🍟', color:'rgba(40,35,10,.8)'  },
+  { id:'dessert',    label:'Dessert & Getränke',   icon:'🍦', color:'rgba(12,20,55,.8)'  },
+];
+
+var DISHES = {
+  vorspeisen:[
+    { nr:'01', name:'Samosa Gemüse',   desc:'Frittierte Teigtasche · Kartoffeln · Erbsen',        price:'2,50 / 4,99 €', img:null,                          emoji:'🥟', al:'a, j, h' },
+    { nr:'02', name:'Afghan Burger',   desc:'Lammhack · Pommes · Salat · Gurke · Ei',              price:'6,99 €',        img:'fotos_aa/afghan_burger.png',  emoji:'🍔', al:'a, e, g' },
+    { nr:'03', name:'Afghan Soup',     desc:'Hähnchensuppe · Kichererbsen · Ei · Mais',            price:'5,99 €',        img:null,                          emoji:'🍲', al:'c, g' },
+    { nr:'04', name:'Bolani Kachalo',  desc:'Fladenbrot · Kartoffeln · Koriander',                 price:'2,49 €',        img:null,                          emoji:'🫓', al:'a' },
+    { nr:'05', name:'Bolani Gandana',  desc:'Fladenbrot · Lauch · Zwiebeln · Koriander',           price:'2,49 €',        img:null,                          emoji:'🫓', al:'a' },
+  ],
+  doener:[
+    { nr:'06', name:'Durum Döner',      desc:'Fladenbrot · Dönerfleisch · Salat · Soße',           price:'8,99 €',        img:'fotos_aa/doener_kebap.jpg',   emoji:'🥙', al:'a, e, g, i', wb:true },
+    { nr:'07', name:'Döner Kebap',      desc:'Klassisches Dönerfleisch im Brot',                   price:'7,99 €',        img:'fotos_aa/doener_kebap.jpg',   emoji:'🥙', al:'a, e, g, i', wb:true },
+    { nr:'08', name:'Falafel Döner',    desc:'Dönerbrot · Knusprige Falafelbällchen',               price:'6,99 €',        img:null,                          emoji:'🥙', al:'a, c' },
+    { nr:'09', name:'Döner Box',        desc:'Dönerfleisch · Salat · Soße · Pommes frites',        price:'7,49 €',        img:'fotos_aa/doener_box.png',     emoji:'📦', al:'a, e, g' },
+    { nr:'10', name:'Durum Vegetarisch',desc:'Vegetarischer Durum · Frisches Gemüse',              price:'7,49 €',        img:null,                          emoji:'🥙', al:'a' },
+    { nr:'11', name:'Döner Teller',     desc:'Dönerfleisch · Salat · Soßen · Pommes o. Reis',      price:'11,49 €',       img:'fotos_aa/doener_box.png',     emoji:'🍽️', al:'a, e, g' },
+  ],
+  grill:[
+    { nr:'13', name:'Mix Grill 2 Pers.',desc:'4 Lamm-Kebab · 4 Hähnchen · 4 Flügel · 2 Koteletts',price:'34,99 €',       img:'fotos_aa/mix_grill_4.png',    emoji:'🔥', al:'g, j' },
+    { nr:'14', name:'Mix Grill 4 Pers.',desc:'Lamm · Hähnchen · Flügel · Koteletts · Koobideh',   price:'66,99 €',       img:'fotos_aa/mix_grill_4.png',    emoji:'🔥', al:'g, j' },
+    { nr:'15', name:'Hähnchenflügel',   desc:'Knusprig · Mit Salat · Pommes oder Reis',            price:'13,99 €',       img:'fotos_aa/haehnchen_vogel_grill.png', emoji:'🍗', al:'g' },
+    { nr:'16', name:'Lamm Tikka Kabab', desc:'Zartes Lammfleisch am Spieß · Pommes o. Reis',      price:'16,99 €',       img:null,                          emoji:'🍢', al:'g, j' },
+    { nr:'17', name:'Kubida Kabab',     desc:'Hackfleisch-Spieß · Pommes oder Reis',              price:'14,99 €',       img:null,                          emoji:'🍢', al:'g, j' },
+    { nr:'18', name:'Chicken Tikka',    desc:'Gegrillte Hähnchenbrust · Pommes oder Reis',        price:'14,99 €',       img:null,                          emoji:'🍗', al:'g' },
+    { nr:'19', name:'Lamm Kotelett',    desc:'Saftige Lammkoteletts · Pommes oder Reis',          price:'18,99 €',       img:null,                          emoji:'🥩', al:'g, j' },
+    { nr:'20', name:'Chopan Kabab',     desc:'Lammrücken · Knoblauchsoße · Reis o. Pommes',       price:'17,99 €',       img:null,                          emoji:'🥩', al:'g, j' },
+  ],
+  haupt:[
+    { nr:'21', name:'Kabuli Palau',     desc:'Afghani Reis · Kalbfleisch · Karotten · Rosinen',   price:'9,99 €',        img:'fotos_aa/kabuli_palau.png',   emoji:'🍛', al:'g' },
+    { nr:'22', name:'Afghan Chalau',    desc:'Basmatireis · Zartes Kalbfleisch',                  price:'9,49 €',        img:'fotos_aa/afghan_chalaw.png',  emoji:'🍛', al:'g' },
+    { nr:'23', name:'Molong Palau 2P',  desc:'Kalb · Karotten · Rosinen · Gewürze',              price:'28,50 €',       img:'fotos_aa/kabuli_palau.png',   emoji:'🍛', al:'g' },
+    { nr:'24', name:'Mahicha-Palau',    desc:'Festlicher Reis · Lammhaxe · Karotten · Rosinen',  price:'14,99 €',       img:'fotos_aa/kabuli_palau.png',   emoji:'🍛', al:'g' },
+    { nr:'25', name:'Biryani-Palau',    desc:'Würziger Biryani-Reis · Hähnchen · Gewürze',       price:'9,99 €',        img:'fotos_aa/biryani.png',        emoji:'🍛', al:'g' },
+    { nr:'26', name:'Mantu',            desc:'Gedämpfte Teigtaschen · Hackfleisch · Joghurt',    price:'10,99 €',       img:null,                          emoji:'🥟', al:'a, g' },
+    { nr:'27', name:'Ashak',            desc:'Lauch-Teigtaschen · Hackfleisch-Soße · Joghurt',   price:'10,00 €',       img:null,                          emoji:'🥟', al:'a, g' },
+    { nr:'29', name:'Dopiaza',          desc:'Kalbfleisch · Zwiebeln · Würzige Soße',            price:'9,99 €',        img:null,                          emoji:'🍲', al:'g' },
+    { nr:'30', name:'Qorma',            desc:'Kalbfleisch · Kartoffeln · Würzige Soße',          price:'9,99 €',        img:'fotos_aa/qorma.png',          emoji:'🍲', al:'g' },
+    { nr:'31', name:'Chapli Kabab',     desc:'Rind & Lamm-Patties · Zwiebeln · Tomaten',        price:'8,00 €',        img:null,                          emoji:'🥩', al:'g' },
+    { nr:'32', name:'Lubia',            desc:'Bohnen-Eintopf · Tomaten · Gewürze',              price:'6,99 €',        img:'fotos_aa/lubia.png',          emoji:'🫘', al:'' },
+    { nr:'34', name:'Lamm Karahi',      desc:'Zartes Lammfleisch · Tomatensoße · Gewürze',      price:'14,99 €',       img:null,                          emoji:'🍛', al:'g' },
+    { nr:'35', name:'Chicken Karahi',   desc:'Hähnchen · Tomatensoße · Gewürze',                price:'13,99 €',       img:null,                          emoji:'🍛', al:'g' },
+    { nr:'36', name:'Bamya',            desc:'Okraschoten · Tomaten · Afghani-Gewürze',         price:'8,99 €',        img:'fotos_aa/bamya.png',          emoji:'🫛', al:'' },
+    { nr:'37', name:'Sabzi Palak',      desc:'Blatt-Spinat · Gewürze · Kräuter',               price:'7,99 €',        img:'fotos_aa/sabzi_palak.png',    emoji:'🥬', al:'' },
+    { nr:'43', name:'Badanjan',         desc:'Auberginen · Tomaten · Knoblauch · Quark',       price:'7,99 €',        img:'fotos_aa/badendjan.png',      emoji:'🍆', al:'g' },
+    { nr:'45', name:'Bolani Badanjan',  desc:'Fladenbrot · Auberginen · Knoblauch · Koriander', price:'6,99 €',        img:null,                          emoji:'🫓', al:'a' },
+    { nr:'44', name:'Fisch Fry',        desc:'Gebratener Fisch · Salat · Chutney · Pommes/Reis',price:'14,99 €',       img:'fotos_aa/fisch_fry.png',      emoji:'🐟', al:'d' },
+    { nr:'33', name:'Pacha',            desc:'Zartes Schafsfußfleisch · Würzige Brühe',        price:'9,99 €',        img:'fotos_aa/pacha.png',          emoji:'🍲', al:'g' },
+  ],
+  extra:[
+    { nr:'12',  name:'Pommes Frites Klein', desc:'Knusprige goldene Pommes Frites',                     price:'4,00 €',  img:'fotos_aa/pommes_klein.png',         emoji:'🍟', al:'' },
+    { nr:'12+', name:'Pommes Frites Groß',  desc:'Knusprige goldene Pommes Frites',                     price:'5,99 €',  img:'fotos_aa/pommes_gross.png',         emoji:'🍟', al:'' },
+    { nr:'38',  name:'Naan',                desc:'Frisch gebackenes Afghani-Fladenbrot · Tandoor',      price:'1,99 €',  img:'fotos_aa/naan.png',                 emoji:'🫓', al:'a' },
+    { nr:'41',  name:'Chicken Nuggets (7)', desc:'Knusprige Hähnchen-Nuggets',                          price:'4,99 €',  img:null,                                emoji:'🍗', al:'a, g' },
+    { nr:'42',  name:'Chicken Wings (6)',   desc:'Knusprige würzige Hähnchen-Wings',                    price:'6,99 €',  img:'fotos_aa/chicken_wings.png',        emoji:'🍗', al:'g' },
+  ],
+  dessert:[
+    { nr:'D1', name:'Sheryakh Small',  desc:'Afghani Eis · Kardamom · Mandeln · Pistazien',  price:'5,50 €',  img:'fotos_aa/sheryakh.png',       emoji:'🍦', al:'h' },
+    { nr:'D2', name:'Sheryakh Medium', desc:'Afghani Eis · Kardamom · Mandeln · Pistazien',  price:'6,50 €',  img:'fotos_aa/sheryakh.png',       emoji:'🍧', al:'h' },
+    { nr:'D3', name:'Sheryakh Large',  desc:'Afghani Eis · Kardamom · Mandeln · Pistazien',  price:'7,90 €',  img:'fotos_aa/sheryakh.png',       emoji:'🍨', al:'h' },
+    { nr:'D4', name:'Firnee',          desc:'Afghani Milchpudding · Kardamom · Rosenwasser', price:'5,50 €',  img:'fotos_aa/firnee_weiss.png',   emoji:'🍮', al:'g, h' },
+    { nr:'G1', name:'Mango Lassi',     desc:'Joghurt · Mango · Frisch',                      price:'4,00 €',  img:'fotos_aa/lassi_smoothie.png', emoji:'🥭', al:'g' },
+    { nr:'G2', name:'Afghan Lassi',    desc:'Afghanisches Joghurtgetränk',                   price:'3,00 €',  img:null,                          emoji:'🥛', al:'g' },
+    { nr:'G3', name:'Erdbeersaft',     desc:'Frischer Erdbeer-Saft',                         price:'6,00 €',  img:null,                          emoji:'🍓', al:'' },
+    { nr:'G4', name:'Mangosaft',       desc:'Frischer Mango-Saft',                           price:'6,00 €',  img:'fotos_aa/saft_mango.png',     emoji:'🥭', al:'' },
+    { nr:'G5', name:'Coca-Cola',       desc:'0,33 l Flasche',                                price:'2,50 €',  img:null,                          emoji:'🥤', al:'' },
+    { nr:'G6', name:'Fanta',           desc:'0,33 l Flasche',                                price:'2,50 €',  img:null,                          emoji:'🍊', al:'' },
+    { nr:'G7', name:'Stilles Wasser',  desc:'0,25 l klein',                                  price:'2,00 €',  img:null,                          emoji:'💧', al:'' },
+    { nr:'G8', name:'Sheer Chai',      desc:'Afghani Milchtee · Pistazien',                  price:'2,50 €',  img:'fotos_aa/tee_mint_hibiskus.png', emoji:'☕', al:'h' },
+  ],
+};
+
+/* ═══════════════════════ HERO ═══════════════════════ */
+var FEATURED = [
+  { cat:'Grill Highlight',   d: DISHES.grill[0]     },
+  { cat:'Hauptgericht',      d: DISHES.haupt[0]     },
+  { cat:'Döner',             d: DISHES.doener[0]    },
+  { cat:'Dessert',           d: DISHES.dessert[0]   },
+  { cat:'Extra',             d: DISHES.extra[2]     },
+  { cat:'Hauptgericht',      d: DISHES.haupt[4]     },
+];
+var heroIdx = 0, HERO_DUR = 8000;
+
+function setHero(i){
+  var f = FEATURED[i]; var d = f.d;
+  document.getElementById('heroCat').textContent   = f.cat;
+  document.getElementById('heroName').textContent  = d.name;
+  document.getElementById('heroDesc').textContent  = d.desc;
+  document.getElementById('heroPrice').textContent = d.price;
+  var img = document.getElementById('heroImg');
+  if(d.img){ img.src=d.img; img.style.display='block'; img.style.mixBlendMode=d.wb?'multiply':'normal'; }
+  else { img.style.display='none'; }
+  document.getElementById('heroBg').style.backgroundImage = d.img ? 'url('+d.img+')' : 'none';
+  Array.from(document.getElementById('heroDots').children).forEach(function(el,j){ el.className='hdot'+(j===i?' on':''); });
+  startHeroPbar();
+}
+function startHeroPbar(){
+  var p=document.getElementById('hpbar');
+  p.style.transition='none'; p.style.width='0%';
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){
+    p.style.transition='width '+HERO_DUR+'ms linear'; p.style.width='100%';
+  }); });
+}
+function advanceHero(){
+  heroIdx=(heroIdx+1)%FEATURED.length; setHero(heroIdx); setTimeout(advanceHero,HERO_DUR);
+}
+
+/* build hero dots */
+var hd=document.getElementById('heroDots');
+FEATURED.forEach(function(f,i){ var d=document.createElement('div'); d.className='hdot'+(i===0?' on':''); hd.appendChild(d); });
+setHero(0);
+setTimeout(advanceHero, HERO_DUR);
+
+/* ═══════════════════════ CATEGORIES ═══════════════════════ */
+var curCat = 'vorspeisen';
+var catNav  = document.getElementById('catNav');
+
+CATS.forEach(function(c){
+  var btn = document.createElement('div');
+  btn.className = 'cat-btn' + (c.id===curCat?' active':'');
+  btn.innerHTML = '<span class="cat-icon">'+c.icon+'</span><span class="cat-label">'+c.label+'</span><span class="cat-count">('+DISHES[c.id].length+')</span>';
+  btn.addEventListener('click', function(){ selectCat(c.id); });
+  catNav.appendChild(btn);
+});
+
+function selectCat(id){
+  if(id===curCat) return;
+  curCat=id;
+  Array.from(catNav.children).forEach(function(btn,i){ btn.className='cat-btn'+(CATS[i].id===id?' active':''); });
+  buildGrid(id);
+}
+
+function buildGrid(id){
+  var grid = document.getElementById('grid');
+  grid.innerHTML='';
+  DISHES[id].forEach(function(d,i){
+    var el = document.createElement('div');
+    el.className='dc'; el.style.setProperty('--di', (i*0.042)+'s');
+    var imgHtml;
+    if(d.img){
+      imgHtml='<img class="dc-img'+(d.wb?' wb':'')+'" src="'+d.img+'" alt="'+d.name+'" loading="lazy">';
+    }else{
+      imgHtml='<div class="dc-emoji">'+d.emoji+'</div>';
+    }
+    el.innerHTML=
+      '<div class="dc-img-wrap"><div class="dc-nr">'+d.nr+'</div>'+imgHtml+'</div>'+
+      '<div class="dc-body"><div><div class="dc-name">'+d.name+'</div><div class="dc-desc">'+d.desc+'</div></div><div class="dc-price">'+d.price+'</div></div>';
+    el.addEventListener('click', function(){ openModal(d, id); });
+    grid.appendChild(el);
+  });
+  document.querySelector('.grid-wrap').scrollTop=0;
+}
+
+buildGrid(curCat);
+
+/* ═══════════════════════ MODAL ═══════════════════════ */
+var catLabels = {};
+CATS.forEach(function(c){ catLabels[c.id]=c.label; });
+
+function openModal(d, catId){
+  var modal=document.getElementById('modal');
+  var mImg=document.getElementById('mImg'), mEmoji=document.getElementById('mEmoji');
+  if(d.img){ mImg.src=d.img; mImg.style.display='block'; mImg.className='modal-img'+(d.wb?' wb':''); mEmoji.style.display='none'; }
+  else { mImg.style.display='none'; mEmoji.textContent=d.emoji; mEmoji.style.display='flex'; }
+  document.getElementById('mNr').textContent       = '№ '+d.nr;
+  document.getElementById('mName').textContent     = d.name;
+  document.getElementById('mCat').textContent      = catLabels[catId]||'';
+  document.getElementById('mDesc').textContent     = d.desc;
+  document.getElementById('mPrice').textContent    = d.price;
+  document.getElementById('mAllergen').textContent = d.al ? 'Allergene: '+d.al : '';
+  modal.className='modal open';
+  /* auto-close after 18s */
+  clearTimeout(modal._timer);
+  modal._timer = setTimeout(function(){ closeModal(); }, 18000);
+}
+function closeModal(e){
+  if(e && e.target !== document.getElementById('modal') && e.type==='click') return;
+  document.getElementById('modal').className='modal';
+  clearTimeout(document.getElementById('modal')._timer);
+}
+
+/* ═══════════════════════ CLOCK ═══════════════════════ */
+function updateClock(){
+  var now=new Date();
+  var h=String(now.getHours()).padStart(2,'0');
+  var m=String(now.getMinutes()).padStart(2,'0');
+  document.getElementById('clock').textContent=h+':'+m;
+}
+updateClock();
+setInterval(updateClock, 15000);
+
+/* ═══════════════════════ PARTICLES ═══════════════════════ */
+var cv=document.getElementById('fx'),ctx=cv.getContext('2d'),pts=[];
+function resize(){ cv.width=innerWidth; cv.height=innerHeight; }
+resize(); addEventListener('resize',resize);
+function mkPt(){
+  pts.push({ x:Math.random()*cv.width, y:cv.height+8, vx:(Math.random()-.5)*.6, vy:-(0.5+Math.random()*1.6),
+    r:.5+Math.random()*1.4, life:1, dc:.0025+Math.random()*.004,
+    col:Math.random()>.55?'#c9a84c':Math.random()>.5?'#e8c56a':'#ffe8a0', star:Math.random()>.78 });
+}
+(function loop(){
+  ctx.clearRect(0,0,cv.width,cv.height);
+  if(pts.length<60) mkPt();
+  if(Math.random()<.5) mkPt();
+  for(var i=pts.length-1;i>=0;i--){
+    var p=pts[i]; p.x+=p.vx; p.y+=p.vy; p.vx+=(Math.random()-.5)*.04; p.life-=p.dc;
+    if(p.life<=0){pts.splice(i,1);continue;}
+    ctx.globalAlpha=p.life*(p.star?.8:.38);
+    if(p.star){
+      ctx.save();ctx.translate(p.x,p.y);ctx.fillStyle=p.col;var s=p.r*p.life*1.6;
+      ctx.beginPath();ctx.moveTo(0,-s*2);ctx.lineTo(s*.35,-s*.35);ctx.lineTo(s*2,0);
+      ctx.lineTo(s*.35,s*.35);ctx.lineTo(0,s*2);ctx.lineTo(-s*.35,s*.35);ctx.lineTo(-s*2,0);ctx.lineTo(-s*.35,-s*.35);
+      ctx.closePath();ctx.fill();ctx.restore();
+    }else{ ctx.fillStyle=p.col; ctx.beginPath();ctx.arc(p.x,p.y,p.r*p.life,0,6.283);ctx.fill(); }
+  }
+  ctx.globalAlpha=1; requestAnimationFrame(loop);
+})();
+
+/* fullscreen on tap */
+(function(){ function fs(){ var e=document.documentElement; if(!document.fullscreenElement&&!document.webkitFullscreenElement){ if(e.requestFullscreen) e.requestFullscreen().catch(function(){}); else if(e.webkitRequestFullscreen) e.webkitRequestFullscreen(); } } fs(); addEventListener('keydown',fs,{once:true,passive:true}); })();
+</script>
+</body>
+</html>
