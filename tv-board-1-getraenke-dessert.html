@@ -101,54 +101,57 @@ canvas{position:fixed;inset:0;z-index:1;pointer-events:none}
 }
 .dessert-title{
   flex-shrink:0;
-  display:flex;align-items:center;gap:.5vw;
-  padding:.2vh 0 .4vh
+  display:flex;align-items:center;justify-content:center;gap:.8vw;
+  padding:.6vh 0;
 }
-.dt-line{flex:1;height:1px;background:linear-gradient(90deg,rgba(201,168,76,.4),transparent)}
+.dt-line{flex:1;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(201,168,76,.35) 60%)}
+.dt-line:last-child{
+  background:linear-gradient(270deg,transparent,rgba(201,168,76,.35) 60%)}
 .dt-name{
-  font-family:'Cormorant Garamond',serif;font-weight:700;
-  font-size:2.0vw;letter-spacing:.3em;text-transform:uppercase;
-  color:rgba(232,197,106,.85)
+  font-family:'Jost',sans-serif;font-weight:800;
+  font-size:1.45vw;letter-spacing:.25em;text-transform:uppercase;
+  color:rgba(232,197,106,.9);flex-shrink:0;
 }
 
 /* ── DRINK COLUMN ── */
 .col{
   display:flex;flex-direction:column;
-  background:linear-gradient(160deg,rgba(10,26,14,.92),rgba(5,13,8,.96));
-  border:1px solid rgba(201,168,76,.16);
-  border-radius:.7vw;overflow:hidden;position:relative
-}
-.col::before{
-  content:'';position:absolute;left:0;top:5%;bottom:5%;width:3px;border-radius:0 2px 2px 0;
-  background:linear-gradient(180deg,transparent,rgba(201,168,76,.55) 25%,rgba(255,240,160,.9) 50%,rgba(201,168,76,.55) 75%,transparent)
+  background:linear-gradient(160deg,rgba(10,26,14,.94),rgba(4,11,7,.97));
+  border:1px solid rgba(201,168,76,.18);
+  border-radius:.6vw;overflow:hidden;position:relative
 }
 .col::after{
-  content:'';position:absolute;top:0;left:5%;right:5%;height:1px;
-  background:linear-gradient(90deg,transparent,rgba(255,240,160,.4) 50%,transparent)
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,240,160,.35) 50%,transparent)
 }
 .col-hdr{
-  flex-shrink:0;display:flex;align-items:center;gap:.6vw;
-  padding:.7vh .8vw .7vh 1.2vw;
-  border-bottom:1px solid rgba(201,168,76,.18);
-  background:linear-gradient(90deg,rgba(201,168,76,.07),transparent)
+  flex-shrink:0;
+  display:flex;align-items:center;
+  padding:1.1vh 1.4vw;
+  border-bottom:1px solid rgba(201,168,76,.2);
+  background:linear-gradient(90deg,rgba(201,168,76,.12),rgba(201,168,76,.03) 70%,transparent);
+  position:relative;
 }
-.col-ib{
-  flex-shrink:0;width:5vh;height:5vh;border-radius:50%;
-  display:flex;align-items:center;justify-content:center;
-  background:linear-gradient(135deg,rgba(201,168,76,.24),rgba(201,168,76,.07));
-  border:1px solid rgba(201,168,76,.28)
+.col-hdr::before{
+  content:'';position:absolute;left:0;top:15%;bottom:15%;width:3px;border-radius:0 2px 2px 0;
+  background:linear-gradient(180deg,transparent,rgba(255,240,160,.85) 50%,transparent)
 }
-.col-icon{font-size:2.4vh}
+.col-hdr-top{display:none}
+.col-ib{display:none}
+.col-icon{display:none}
 .col-name{
-  font-family:'Cormorant Garamond',serif;font-weight:700;
-  font-size:1.55vw;letter-spacing:.18em;text-transform:uppercase;
-  color:rgba(232,197,106,.9);line-height:1
+  font-family:'Jost',sans-serif;font-weight:800;
+  font-size:1.45vw;letter-spacing:.12em;text-transform:uppercase;
+  color:rgba(232,197,106,.95);line-height:1;
+  padding-left:.4vw;
 }
-.col-sub{font-size:.6vw;letter-spacing:.14em;text-transform:uppercase;color:rgba(201,168,76,.3)}
+.col-sep{display:none}
+.col-sub{display:none}
 
 /* ── KATEGORIEFOTO ── */
 .col-photo{
-  flex-shrink:0;height:20vh;
+  flex-shrink:0;height:17vh;
   display:flex;align-items:center;justify-content:center;
   padding:.6vh .4vw;
   border-bottom:1px solid rgba(201,168,76,.1)
@@ -183,18 +186,19 @@ canvas{position:fixed;inset:0;z-index:1;pointer-events:none}
   animation:imgFloat 3.5s ease-in-out infinite;
   filter:drop-shadow(0 3px 14px rgba(0,0,0,.75)) drop-shadow(0 0 18px rgba(201,168,76,.4));}
 .dr-nr{display:none}
-.dr-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:.05vh}
+.dr-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:.18vh}
 .dr-name{font-family:'Cormorant Garamond',serif;font-weight:700;
-  font-size:1.9vw;color:rgba(255,252,240,.97);line-height:1.15;letter-spacing:.02em;
-  transition:color .4s}
-.dr.lit .dr-name{color:var(--gw);text-shadow:0 0 20px rgba(255,240,160,.4)}
-.dr-sub{display:none}
+  font-size:1.85vw;color:rgba(255,252,240,.97);line-height:1.1;letter-spacing:.02em;
+  transition:color .4s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dr.lit .dr-name{color:var(--gw);text-shadow:0 0 18px rgba(255,240,160,.35)}
+.dr-sub{font-size:.82vw;font-family:'Jost',sans-serif;font-weight:400;color:rgba(201,168,76,.78);letter-spacing:.05em;line-height:1.15}
+.dr-vol{display:none}
 .dr-fill{display:none}
-.dr-price{flex-shrink:0;font-family:'Jost',sans-serif;font-weight:800;font-size:1.75vw;
+.dr-price{flex-shrink:0;font-family:'Jost',sans-serif;font-weight:800;font-size:1.7vw;
   background:linear-gradient(135deg,var(--gl),var(--gw));
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
-  font-variant-numeric:tabular-nums;letter-spacing:.03em}
-.dr.lit .dr-price{filter:brightness(1.2)}
+  font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.dr.lit .dr-price{filter:brightness(1.25)}
 
 /* ── DESSERT CARDS ── */
 .dc{
@@ -225,6 +229,75 @@ canvas{position:fixed;inset:0;z-index:1;pointer-events:none}
 .dc-price{font-weight:800;font-size:2.6vw;margin-top:.6vh;
   background:linear-gradient(135deg,var(--gl),var(--gw));
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* ── SHERYAKH BLOCK ── */
+.sh-block{
+  flex:3;min-height:0;
+  display:flex;
+  background:rgba(5,12,7,1);border:1px solid rgba(201,168,76,.14);
+  border-radius:.7vw;overflow:hidden;
+  transition:border-color .4s
+}
+.sh-block.lit{border-color:rgba(201,168,76,.38)}
+.sh-img-wrap{
+  flex-shrink:0;width:42%;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(160deg,rgba(10,24,13,.8),rgba(4,10,6,.95));
+  border-right:1px solid rgba(201,168,76,.1);
+  position:relative;overflow:hidden;
+}
+.sh-img-wrap::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:30%;
+  background:linear-gradient(0deg,rgba(4,10,6,.7),transparent);pointer-events:none
+}
+.sh-img{
+  width:90%;height:90%;object-fit:contain;
+  filter:brightness(1.08) drop-shadow(0 10px 32px rgba(0,0,0,.9));
+  will-change:transform,opacity;transform-origin:center bottom
+}
+.sh-block.lit .sh-img{
+  animation:dcFloat 3.5s ease-in-out infinite;
+  filter:brightness(1.14) drop-shadow(0 10px 32px rgba(0,0,0,.9)) drop-shadow(0 0 24px rgba(201,168,76,.38));
+}
+.sh-info{
+  flex:1;display:flex;flex-direction:column;justify-content:center;
+  padding:1.5vh 1.6vw;gap:.5vh
+}
+.sh-title{
+  font-family:'Cormorant Garamond',serif;font-weight:700;
+  font-size:2.5vw;letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(232,197,106,.9);line-height:1;margin-bottom:.4vh
+}
+.sh-sub{
+  font-size:1.0vw;color:rgba(201,168,76,.42);font-style:italic;
+  margin-bottom:.8vh;letter-spacing:.04em
+}
+.sh-divider{height:1px;background:linear-gradient(90deg,rgba(201,168,76,.25),transparent);margin:.3vh 0 .7vh}
+.sh-row{
+  display:flex;align-items:baseline;gap:.6vw;
+  padding:.35vh 0;border-bottom:1px solid rgba(201,168,76,.07)
+}
+.sh-row:last-child{border-bottom:none}
+.sh-size{
+  font-family:'Cormorant Garamond',serif;font-weight:700;
+  font-size:1.75vw;color:rgba(237,232,220,.85);min-width:5.5vw;letter-spacing:.04em
+}
+.sh-sep{color:rgba(201,168,76,.35);font-size:1.2vw;padding:0 .2vw}
+.sh-price{
+  font-family:'Jost',sans-serif;font-weight:800;font-size:2.0vw;
+  background:linear-gradient(135deg,var(--gl),var(--gw));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  font-variant-numeric:tabular-nums;margin-left:auto
+}
+
+/* ── FIRNEE BILDWECHSEL ── */
+.firnee-wrap{position:relative}
+.firnee-wrap .dc-img{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  max-width:88%;max-height:88%;transition:opacity 1s ease}
+.firnee-a{opacity:1}
+.firnee-b{opacity:0}
+.firnee-wrap.show-b .firnee-a{opacity:0}
+.firnee-wrap.show-b .firnee-b{opacity:1}
 
 /* ── BOTTOM BAR ── */
 .btm{flex-shrink:0;height:4vh;display:flex;align-items:center;justify-content:center;gap:2vw;
@@ -260,8 +333,7 @@ canvas{position:fixed;inset:0;z-index:1;pointer-events:none}
       <!-- Säfte & Lassi -->
       <div class="col">
         <div class="col-hdr">
-          <div class="col-ib"><span class="col-icon">🍹</span></div>
-          <div><div class="col-name">Säfte &amp; Lassi</div><div class="col-sub">Frische Zubereitung</div></div>
+          <div class="col-name">Säfte &amp; Lassi</div>
         </div>
         <div class="col-photo"><img src="fotos_aa/erdbeer_saft.png" alt="Säfte"></div>
         <div class="dr"><div class="dr-img"><img src="fotos_aa/erdbeer_saft.png" alt=""></div><div class="dr-nr">54</div><div class="dr-info"><div class="dr-name">Erdbeersaft</div><div class="dr-sub">Frischer Erdbeer-Saft</div></div><div class="dr-fill"></div><div class="dr-price">6,00 €</div></div>
@@ -276,27 +348,24 @@ canvas{position:fixed;inset:0;z-index:1;pointer-events:none}
       <!-- Softdrinks -->
       <div class="col">
         <div class="col-hdr">
-          <div class="col-ib"><span class="col-icon">🥤</span></div>
-          <div><div class="col-name">Softdrinks</div><div class="col-sub">0,33 l · Flasche</div></div>
+          <div class="col-name">Softdrinks</div>
         </div>
-        <div class="col-photo"><img src="fotos_aa/cola_zero_flasche.webp" alt="Softdrinks"></div>
-        <div class="dr"><div class="dr-img"><img src="fotos_aa/cola_zero_flasche.webp" alt=""></div><div class="dr-nr">63</div><div class="dr-info"><div class="dr-name">Coca-Cola</div><div class="dr-sub">Classic</div></div><div class="dr-fill"></div><div class="dr-price">2,50 €</div></div>
-        <div class="dr"><div class="dr-img"><img src="fotos_aa/cola_zero_flasche.webp" alt=""></div><div class="dr-nr">64</div><div class="dr-info"><div class="dr-name">Cola Zero</div><div class="dr-sub">Zero Sugar</div></div><div class="dr-fill"></div><div class="dr-price">2,50 €</div></div>
-        <div class="dr"><div class="dr-img"><img src="fotos_aa/fanta_exotic_flasche.webp" alt=""></div><div class="dr-nr">65</div><div class="dr-info"><div class="dr-name">Fanta</div><div class="dr-sub">Exotic</div></div><div class="dr-fill"></div><div class="dr-price">2,50 €</div></div>
+        <div class="col-photo"><img src="fotos_aa/cola_zero_flasche_new.webp" alt="Softdrinks"></div>
+        <div class="dr"><div class="dr-img"><img src="fotos_aa/cola_zero_flasche_new.webp" alt=""></div><div class="dr-nr">63</div><div class="dr-info"><div class="dr-name">Coca-Cola</div><div class="dr-sub">Classic</div></div><div class="dr-fill"></div><div class="dr-price">2,50 €</div></div>
+        <div class="dr"><div class="dr-img"><img src="fotos_aa/cola_zero_flasche_new.webp" alt=""></div><div class="dr-nr">64</div><div class="dr-info"><div class="dr-name">Cola Zero</div><div class="dr-sub">Zero Sugar</div></div><div class="dr-fill"></div><div class="dr-price">2,50 €</div></div>
+        <div class="dr"><div class="dr-img"><img src="fotos_aa/fanta_exotic_flasche_new.webp" alt=""></div><div class="dr-nr">65</div><div class="dr-info"><div class="dr-name">Fanta</div><div class="dr-sub">Exotic</div></div><div class="dr-fill"></div><div class="dr-price">2,50 €</div></div>
         <div class="dr"><div class="dr-img"><img src="fotos_aa/softdrinks_fanta_sprite_nobg.png" alt=""></div><div class="dr-nr">66</div><div class="dr-info"><div class="dr-name">Sprite</div><div class="dr-sub">Lemon</div></div><div class="dr-fill"></div><div class="dr-price">2,50 €</div></div>
-        <div class="dr"><div class="dr-img"><img src="fotos_aa/mezzo_mix_flasche.webp" alt=""></div><div class="dr-nr">67</div><div class="dr-info"><div class="dr-name">Mezzo Mix</div><div class="dr-sub">Cola &amp; Orange</div></div><div class="dr-fill"></div><div class="dr-price">2,50 €</div></div>
-        <div class="dr"><div class="dr-img"><img src="fotos_aa/softdrinks_cola_mezzo_nobg.png" alt=""></div><div class="dr-nr">68</div><div class="dr-info"><div class="dr-name">Red Bull</div><div class="dr-sub">0,25 l · Energy</div></div><div class="dr-fill"></div><div class="dr-price">3,00 €</div></div>
+        <div class="dr"><div class="dr-img"><img src="fotos_aa/mezzo_mix_flasche_new.webp" alt=""></div><div class="dr-nr">67</div><div class="dr-info"><div class="dr-name">Mezzo Mix</div><div class="dr-sub">Cola &amp; Orange</div></div><div class="dr-fill"></div><div class="dr-price">2,50 €</div></div>
       </div>
 
       <!-- Wasser & Tee -->
       <div class="col">
         <div class="col-hdr">
-          <div class="col-ib"><span class="col-icon">💧</span></div>
-          <div><div class="col-name">Wasser &amp; Tee</div><div class="col-sub">Heiß &amp; Kalt</div></div>
+          <div class="col-name">Wasser &amp; Tee</div>
         </div>
         <div class="col-photo"><img src="fotos_aa/tee_mint_hibiskus.png" alt="Tee"></div>
-        <div class="dr"><div class="dr-img"><img src="fotos_aa/hassia_naturell_flasche.webp" alt=""></div><div class="dr-nr">69</div><div class="dr-info"><div class="dr-name">Stilles Wasser</div><div class="dr-sub">0,25 l · Klein</div></div><div class="dr-fill"></div><div class="dr-price">2,00 €</div></div>
-        <div class="dr"><div class="dr-img"><img src="fotos_aa/hassia_sprudel_flasche.webp" alt=""></div><div class="dr-nr">70</div><div class="dr-info"><div class="dr-name">Sprudelwasser</div><div class="dr-sub">0,25 l</div></div><div class="dr-fill"></div><div class="dr-price">2,00 €</div></div>
+        <div class="dr"><div class="dr-img"><img src="fotos_aa/hassia_naturell_flasche_new.webp" alt=""></div><div class="dr-nr">69</div><div class="dr-info"><div class="dr-name">Stilles Wasser</div><div class="dr-sub">0,25 l · Klein</div></div><div class="dr-fill"></div><div class="dr-price">2,00 €</div></div>
+        <div class="dr"><div class="dr-img"><img src="fotos_aa/hassia_sprudel_flasche_new.webp" alt=""></div><div class="dr-nr">70</div><div class="dr-info"><div class="dr-name">Sprudelwasser</div><div class="dr-sub">0,25 l</div></div><div class="dr-fill"></div><div class="dr-price">2,00 €</div></div>
         <div class="dr"><div class="dr-img"><img src="fotos_aa/tee_mint_hibiskus.png" alt=""></div><div class="dr-nr">71</div><div class="dr-info"><div class="dr-name">Grüner Tee</div><div class="dr-sub">Afghani · Frische Minze</div></div><div class="dr-fill"></div><div class="dr-price">1,50 €</div></div>
         <div class="dr"><div class="dr-img"><img src="fotos_aa/tee_cups.png" alt=""></div><div class="dr-nr">72</div><div class="dr-info"><div class="dr-name">Schwarzer Tee</div><div class="dr-sub">Afghani</div></div><div class="dr-fill"></div><div class="dr-price">1,50 €</div></div>
         <div class="dr"><div class="dr-img"><img src="fotos_aa/tee_cups.png" alt=""></div><div class="dr-nr">73</div><div class="dr-info"><div class="dr-name">Sheer Chai</div><div class="dr-sub">Afghani Milchtee · Pistazien</div></div><div class="dr-fill"></div><div class="dr-price">2,50 €</div></div>
@@ -311,41 +380,41 @@ canvas{position:fixed;inset:0;z-index:1;pointer-events:none}
     <div class="dessert-side">
       <div class="dessert-title">
         <div class="dt-line"></div>
-        <span style="font-size:1.8vh;margin:0 .5vw">🍦</span>
         <div class="dt-name">Dessert</div>
-        <span style="font-size:1.8vh;margin:0 .5vw">✨</span>
         <div class="dt-line" style="background:linear-gradient(270deg,rgba(201,168,76,.4),transparent)"></div>
       </div>
 
-      <div class="dc" id="dc1">
-        <div class="dc-img-wrap"><img class="dc-img" src="fotos_aa/sheryakh.png" alt="Sheryakh"></div>
-        <div class="dc-info">
-          <div class="dc-name">Sheryakh · Small</div>
-          <div class="dc-sub">Afghani Eis · Kardamom · Pistazien</div>
-          <div class="dc-price">5,50 €</div>
+      <div class="sh-block" id="dc1">
+        <div class="sh-img-wrap">
+          <img class="sh-img" src="fotos_aa/sheryakh.png" alt="Sheryakh">
         </div>
-      </div>
-
-      <div class="dc" id="dc2">
-        <div class="dc-img-wrap"><img class="dc-img" src="fotos_aa/sheryakh.png" alt="Sheryakh"></div>
-        <div class="dc-info">
-          <div class="dc-name">Sheryakh Mittel</div>
-          <div class="dc-sub">Afghani Eis · Kardamom · Pistazien</div>
-          <div class="dc-price">6,50 €</div>
-        </div>
-      </div>
-
-      <div class="dc" id="dc3">
-        <div class="dc-img-wrap"><img class="dc-img" src="fotos_aa/sheryakh.png" alt="Sheryakh"></div>
-        <div class="dc-info">
-          <div class="dc-name">Sheryakh Groß</div>
-          <div class="dc-sub">Afghani Eis · Kardamom · Pistazien</div>
-          <div class="dc-price">7,90 €</div>
+        <div class="sh-info">
+          <div class="sh-title">Sheryakh</div>
+          <div class="sh-sub">Afghani Eis · Kardamom · Pistazien</div>
+          <div class="sh-divider"></div>
+          <div class="sh-row">
+            <span class="sh-size">Small</span>
+            <span class="sh-sep">·</span>
+            <span class="sh-price">5,50 €</span>
+          </div>
+          <div class="sh-row">
+            <span class="sh-size">Mittel</span>
+            <span class="sh-sep">·</span>
+            <span class="sh-price">6,50 €</span>
+          </div>
+          <div class="sh-row">
+            <span class="sh-size">Groß</span>
+            <span class="sh-sep">·</span>
+            <span class="sh-price">7,90 €</span>
+          </div>
         </div>
       </div>
 
       <div class="dc" id="dc4">
-        <div class="dc-img-wrap"><img class="dc-img" src="fotos_aa/firnee_weiss.png" alt="Firnee"></div>
+        <div class="dc-img-wrap firnee-wrap">
+          <img class="dc-img firnee-a" src="fotos_aa/firnee_weiss.png" alt="Firnee weiß">
+          <img class="dc-img firnee-b" src="fotos_aa/firnee_gruen.png" alt="Firnee grün">
+        </div>
         <div class="dc-info">
           <div class="dc-name">Firnee</div>
           <div class="dc-sub">Afghani Milchpudding · Rosenwasser</div>
@@ -356,13 +425,7 @@ canvas{position:fixed;inset:0;z-index:1;pointer-events:none}
 
   </div><!-- /main -->
 
-  <!-- BOTTOM BAR -->
-  <div class="btm">
-    <span class="bt">Frisch zubereitet</span><span class="bs">✦</span>
-    <span class="bt">Afghani Spezialitäten</span><span class="bs">✦</span>
-    <span class="bt">Herzlich willkommen</span><span class="bs">✦</span>
-    <span class="bt">Seit 2020 in Frankfurt</span>
-  </div>
+
 
 </div><!-- /stage -->
 
@@ -385,7 +448,7 @@ document.querySelectorAll('.col').forEach(function(col, ci){
 
 /* ── SPOTLIGHT mit Foto-Wechsel ── */
 (function(){
-  var rows = Array.from(document.querySelectorAll('.dr,.dc')), idx = 0;
+  var rows = Array.from(document.querySelectorAll('.dr,.dc,.sh-block')), idx = 0;
 
   function swapPhoto(drRow){
     var col = drRow.closest('.col');
@@ -414,6 +477,15 @@ document.querySelectorAll('.col').forEach(function(col, ci){
     setTimeout(next, 2600);
   }
   setTimeout(next, 1200);
+})();
+
+/* ── FIRNEE BILDWECHSEL ── */
+(function(){
+  var wrap = document.querySelector('.firnee-wrap');
+  if(!wrap) return;
+  setInterval(function(){
+    wrap.classList.toggle('show-b');
+  }, 4000);
 })();
 
 /* ── UHR ── */
