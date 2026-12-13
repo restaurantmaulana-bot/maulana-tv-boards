@@ -337,8 +337,9 @@ var ALL_DISHES=[
   /* ── Slide 2: Gemüse & Besonderes (Reihe 2) ── */
   { nr:'37', name:'Sabzi Palak',    sub:'Blatt-Spinat · Gewürze · Kräuter',     price:'7,99 €',  img:'fotos_aa/sabzi_palak.webp'        },
   { nr:'43', name:'Badanjan',       sub:'Auberginen · Knoblauch · Quark',       price:'7,99 €',  img:'fotos_aa/badendjan.webp'          },
-  { nr:'33', name:'Pacha',          sub:'Schafsfuß · herzhafte Brühe',          price:'9,99 €',  img:'fotos_aa/pacha.webp'              },
-  { nr:'44', name:'Fisch Fry',      sub:'Knusprig gebratener Fisch · Chutney',  price:'14,99 €', img:'fotos_aa/fisch_fry.webp'          },
+  { nr:'33', name:'Pacha',           sub:'Schafsfuß · herzhafte Brühe',          price:'9,99 €',  img:'fotos_aa/pacha.webp'              },
+  { nr:'44', name:'Fisch Fry',       sub:'Knusprig gebratener Fisch · Chutney',  price:'14,99 €', img:'fotos_aa/fisch_fry.webp'          },
+  { nr:'45', name:'Bolani Badanjan', sub:'Fladenbrot · Auberginen · Koriander',  price:'6,99 €',  img:'fotos_aa/badendjan.webp'          },
 ];
 
 var MAIN_DUR = 30000; /* ms Hauptansicht sichtbar bleibt */
@@ -370,6 +371,14 @@ var SCENES=[
       { nr:'36', name:'Bamya',          sub:'Okraschoten · Tomaten · Afghani',     price:'8,99 €',  img:'fotos_aa/bamya.webp'          },
       { nr:'37', name:'Sabzi Palak',    sub:'Blatt-Spinat · Gewürze · Kräuter',    price:'7,99 €',  img:'fotos_aa/sabzi_palak.webp'    },
       { nr:'43', name:'Badanjan',       sub:'Auberginen · Knoblauch · Quark',      price:'7,99 €',  img:'fotos_aa/badendjan.webp'      },
+    ]
+  },
+  {
+    type:'quad', bgWord:'BESONDERES',
+    dishes:[
+      { nr:'33', name:'Pacha',           sub:'Schafsfuß · herzhafte Brühe',         price:'9,99 €',  img:'fotos_aa/pacha.webp'       },
+      { nr:'44', name:'Fisch Fry',       sub:'Knusprig gebratener Fisch · Chutney', price:'14,99 €', img:'fotos_aa/fisch_fry.webp'   },
+      { nr:'45', name:'Bolani Badanjan', sub:'Fladenbrot · Auberginen · Koriander', price:'6,99 €',  img:'fotos_aa/badendjan.webp'   },
     ]
   },
 ];
@@ -634,13 +643,16 @@ var quadSceneEls = {};  /* scene index → grid element */
 function prebuildQuadScenes(){
   SCENES.forEach(function(sc, si){
     if(sc.type !== 'quad') return;
+    var n = sc.dishes.length;
+    var cardW = n <= 4 ? 'calc('+(100/n).toFixed(2)+'% - .6vw)' : 'calc(25% - .6vw)';
+    var cardH = n <= 4 ? 'calc(100% - .8vh)' : 'calc(50% - .4vh)';
     var grid = document.createElement('div');
     grid.className = 'quad-grid-pre';
     grid.style.cssText = 'position:absolute;top:0;left:0;right:0;bottom:0;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;gap:.8vh .6vw;padding:1.0vh 1.4vw;opacity:0;pointer-events:none;-webkit-box-sizing:border-box;box-sizing:border-box';
     sc.dishes.forEach(function(d){
       var card = document.createElement('div');
       card.className = 'qc';
-      card.style.cssText='width:calc(25% - .6vw);height:calc(50% - .4vh);-webkit-box-sizing:border-box;box-sizing:border-box;';
+      card.style.cssText='width:'+cardW+';height:'+cardH+';-webkit-box-sizing:border-box;box-sizing:border-box;';
       var imgH = d.img
         ? '<img src="'+d.img+'" alt="'+d.name+'" style="width:100%;height:100%;object-fit:contain;display:block" loading="eager" decoding="async" onerror="this.style.display=\'none\'">'
         : '<div class="qc-emoji">🍽</div>';
