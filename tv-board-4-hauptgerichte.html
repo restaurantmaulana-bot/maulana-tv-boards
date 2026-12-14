@@ -110,7 +110,7 @@ body{font-family:'Jost',sans-serif;color:#f0ebe0;
   opacity:0!important;transform:translateY(-1.5vh)!important}
 .mv-grid{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;height:100%;gap:.8vh .6vw;align-content:flex-start;}
 .mv-grid .mv-card{width:calc(20% - .48vw);height:calc(50% - .4vh);-webkit-box-sizing:border-box;box-sizing:border-box;}
-.mv-grid-4 .mv-card{width:calc(25% - .45vw);}
+.mv-grid-3 .mv-card{width:calc(33.33% - .45vw);height:calc(33.33% - .4vh);}
 
 /* ── CARD ── */
 .mv-card{border:1px solid rgba(201,168,76,.22);border-radius:9px;
@@ -331,7 +331,7 @@ img[src*="Objekt%204%202"]{-webkit-transform:scaleX(-1);transform:scaleX(-1)}
   <div class="scene-area">
     <div class="main-view" id="mainView">
       <div class="mv-slide" id="mvSlide0"><div class="mv-grid" id="mvGrid0"></div></div>
-      <div class="mv-slide" id="mvSlide1"><div class="mv-grid mv-grid-4" id="mvGrid1"></div></div>
+      <div class="mv-slide" id="mvSlide1"><div class="mv-grid mv-grid-3" id="mvGrid1"></div></div>
     </div>
     <div class="intro-scene" id="intro">
       <img class="intro-logo" src="fotos_aa/logo.png" alt="Maulana Restaurant">
@@ -383,40 +383,8 @@ var MAIN_DUR = 30000; /* ms Hauptansicht sichtbar bleibt */
 /* ═══ DATA ═══ */
 var SCENES=[
   { type:'intro', bgWord:'KÜCHE' },
-  {
-    type:'quad', bgWord:'PALAU',
-    dishes:[
-      { nr:'21', name:'Kabuli Palau',   sub:'Kalbfleisch · Karotten · Rosinen',   price:'9,99 €',  img:'images/objekt_20.webp'   },
-      { nr:'22', name:'Afghan Chalau',  sub:'Basmatireis · zartes Kalb',           price:'9,49 €',  img:'images/palau_kishmish.webp'  },
-      { nr:'25', name:'Biryani Palau',  sub:'Hähnchen · Safran · Kardamom',        price:'9,99 €',  img:'images/biryani.webp'    },
-      { nr:'24', name:'Mahicha-Palau',  sub:'Haxe · Basmatireis · Karotten',       price:'14,99 €', img:'images/objekt_5.webp'     },
-      { nr:'23', name:'Molong Palau',   sub:'Basmatireis · für 2 Personen',        price:'28,50 €', img:'images/objekt_20.webp' },
-      { nr:'31', name:'Chapli Kabab',   sub:'Rind & Lamm · frische Tomaten',       price:'8,00 €',  img:'images/objekt_4_2.webp' },
-      { nr:'34', name:'Lamm Karahi',    sub:'Lammfleisch · Tomaten · Chili',       price:'14,99 €', img:'images/objekt_18.webp'    },
-      { nr:'35', name:'Chicken Karahi', sub:'Hähnchen · Tomaten · Ingwer',         price:'13,99 €', img:'images/objekt_19.webp'    },
-    ]
-  },
-  {
-    type:'quad', bgWord:'SPEZIALITÄTEN',
-    dishes:[
-      { nr:'29', name:'Dopiaza',        sub:'Zwiebeln · Kalbfleisch · Gewürze',    price:'9,99 €',  img:'images/objekt_21.webp'    },
-      { nr:'30', name:'Qorma',          sub:'Kalbfleisch · Kartoffeln · Soße',     price:'9,99 €',  img:'images/qorma.webp'          },
-      { nr:'26', name:'Mantu',          sub:'Gedämpfte Teigtaschen · Joghurt',     price:'10,99 €', img:'images/objekt_17.webp'    },
-      { nr:'27', name:'Ashak',          sub:'Lauch-Teigtaschen · Joghurt',         price:'10,00 €', img:'images/objekt_16.webp'    },
-      { nr:'32', name:'Lubia',          sub:'Bohnen · Tomaten · Gewürze',          price:'6,99 €',  img:'images/lubia.webp'          },
-      { nr:'36', name:'Bamya',          sub:'Okraschoten · Tomaten · Afghani',     price:'8,99 €',  img:'images/bamya.webp'          },
-      { nr:'37', name:'Sabzi Palak',    sub:'Blatt-Spinat · Gewürze · Kräuter',    price:'7,99 €',  img:'images/sabzi_palak.webp'    },
-      { nr:null, name:'Badanjan',       sub:'Auberginen · Knoblauch · Quark',      price:'7,99 €',  img:'images/badendjan.webp'      },
-    ]
-  },
-  {
-    type:'quad', bgWord:'BESONDERES',
-    dishes:[
-      { nr:'33', name:'Pacha',           sub:'Schafsfuß · herzhafte Brühe',         price:'9,99 €',  img:'images/pacha.webp'       },
-      { nr:'44', name:'Fisch Fry',       sub:'Knusprig gebratener Fisch · Chutney', price:'14,99 €', img:'images/fisch_fry.webp'   },
-      { nr:'43', name:'Bolani Badanjan', sub:'Fladenbrot · Auberginen · Koriander', price:'7,99 €',  img:'images/badendjan.webp'   },
-    ]
-  },
+  { type:'quad', bgWord:'GERICHTE',       cols:5, dishes:ALL_DISHES.slice(0,10) },
+  { type:'quad', bgWord:'SPEZIALITÄTEN',  cols:3, dishes:ALL_DISHES.slice(10)   },
 ];
 
 /* ═══ CHOREOGRAPHIES ═══
@@ -686,8 +654,10 @@ function prebuildQuadScenes(){
   SCENES.forEach(function(sc, si){
     if(sc.type !== 'quad') return;
     var n = sc.dishes.length;
-    var cardW = n <= 4 ? 'calc('+(100/n).toFixed(2)+'% - .6vw)' : 'calc(25% - .6vw)';
-    var cardH = n <= 4 ? 'calc(100% - .8vh)' : 'calc(50% - .4vh)';
+    var cols = sc.cols || (n <= 4 ? n : 4);
+    var rows = Math.ceil(n / cols);
+    var cardW = 'calc('+(100/cols).toFixed(2)+'% - .6vw)';
+    var cardH = rows <= 1 ? 'calc(100% - .8vh)' : 'calc('+(100/rows).toFixed(2)+'% - .4vh)';
     var grid = document.createElement('div');
     grid.className = 'quad-grid-pre';
     grid.style.cssText = 'position:absolute;top:0;left:0;right:0;bottom:0;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;gap:.8vh .6vw;padding:1.0vh 1.4vw;opacity:0;pointer-events:none;-webkit-box-sizing:border-box;box-sizing:border-box';
