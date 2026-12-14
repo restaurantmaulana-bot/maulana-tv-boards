@@ -28,9 +28,7 @@
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 html,body{width:100%;height:100%;overflow:hidden;position:relative;background:#070f08}
 body{font-family:'Jost',sans-serif;color:#f0ebe0;
-  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
-  text-rendering:optimizeLegibility;font-kerning:normal;
-  font-feature-settings:"kern" 1,"liga" 1,"calt" 1}
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale; }
 .vign{display:none}
 .rays{display:none}
 .flash{position:absolute;top:0;left:0;right:0;bottom:0;z-index:99;pointer-events:none;opacity:0}
@@ -60,7 +58,6 @@ body{font-family:'Jost',sans-serif;color:#f0ebe0;
   background:linear-gradient(110deg,#c8a44a 0%,#f2df82 45%,#e8cc6a 60%,#c8a44a 100%);
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;
   letter-spacing:.22em;text-transform:uppercase;
-  -webkit-filter:drop-shadow(0 0 24px rgba(201,168,76,.22));
   position:absolute;left:50%;-webkit-transform:translateX(-50%);transform:translateX(-50%);white-space:nowrap}
 .top-dots{display:flex;gap:.35vw;align-items:center;justify-content:flex-end}
 .dot{width:.38vw;height:.38vw;border-radius:50%;background:rgba(201,168,76,.18);transition:background .5s,transform .4s}
@@ -92,8 +89,8 @@ body{font-family:'Jost',sans-serif;color:#f0ebe0;
   background:radial-gradient(ellipse 78% 70% at 50% 48%,rgba(10,30,14,.85) 0%,rgba(3,7,4,1) 100%)}
 .mv-img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;object-position:center center;display:block;
   image-rendering:-webkit-optimize-contrast;image-rendering:high-quality;
-  -webkit-filter:brightness(1.01) saturate(1.08) drop-shadow(0 12px 30px rgba(0,0,0,.9));
-  filter:brightness(1.01) saturate(1.08) drop-shadow(0 12px 30px rgba(0,0,0,.9))}
+  -webkit-filter:brightness(0.95) saturate(1.05));
+  filter:brightness(0.95) saturate(1.05))}
 .mv-img-area::after{content:'';position:absolute;bottom:5%;left:20%;right:20%;height:10%;
   background:radial-gradient(ellipse,rgba(180,80,0,.22) 0%,transparent 70%);opacity:0;pointer-events:none}
 .mv-nr-badge{position:absolute;top:.7vh;left:.65vw;z-index:2;
@@ -135,11 +132,8 @@ body{font-family:'Jost',sans-serif;color:#f0ebe0;
   background:radial-gradient(ellipse 78% 70% at 50% 48%,rgba(10,30,14,.85) 0%,rgba(3,7,4,1) 100%)}
 .qc-img{width:100%;height:100%;object-fit:contain;
   image-rendering:-webkit-optimize-contrast;image-rendering:high-quality;
-  -webkit-filter:brightness(1.07) saturate(1.08) drop-shadow(0 10px 28px rgba(0,0,0,.9));
-  filter:brightness(1.07) saturate(1.08) drop-shadow(0 10px 28px rgba(0,0,0,.9))}
-.qc.landed .qc-img-wrap{will-change:transform;-webkit-animation:breatheWrap 5.5s ease-in-out 0.4s infinite;animation:breatheWrap 5.5s ease-in-out 0.4s infinite}
-.qc.landed .qc-emoji{-webkit-animation:breatheWrap 5.5s ease-in-out .4s infinite;animation:breatheWrap 5.5s ease-in-out .4s infinite}
-.qc.landed img{-webkit-animation:kenBurnsPro 18s cubic-bezier(.25,.46,.45,.94) 0.15s forwards;animation:kenBurnsPro 18s cubic-bezier(.25,.46,.45,.94) 0.15s forwards}
+  -webkit-filter:brightness(0.95) saturate(1.05));
+  filter:brightness(0.95) saturate(1.05))}
 .qc-emoji{font-size:9.5vh;-webkit-filter:drop-shadow(0 10px 24px rgba(0,0,0,.8))}
 .qc-nr{position:absolute;top:.7vh;left:.65vw;z-index:2;
   background:rgba(0,0,0,.88);border:1.5px solid rgba(201,168,76,.7);
@@ -179,132 +173,41 @@ body{font-family:'Jost',sans-serif;color:#f0ebe0;
   animation:tagReveal 1.2s cubic-bezier(.25,.46,.45,.94) 1.8s both}
 @keyframes tagReveal{from{opacity:0;transform:translateY(1.4vh)}to{opacity:1;transform:none}}
 
-/* ════════════════════════════════════════════════════════
-   PREMIUM ANIMATIONEN — nur transform + opacity
-   ════════════════════════════════════════════════════════ */
+/* ════ TV-OPTIMIERT: nur transform+opacity, kein Canvas ════ */
 
-/* ── Ambient-Atmen: langsame Lichtstimmung ── */
-@-webkit-keyframes ambBreath{0%,100%{opacity:0}50%{opacity:1}}
-@keyframes ambBreath{0%,100%{opacity:0}50%{opacity:1}}
-.amb-l1{position:fixed;inset:0;z-index:1;pointer-events:none;will-change:opacity;
-  background:radial-gradient(ellipse 65% 50% at 50% 100%,rgba(201,165,28,.042),transparent 65%);
-  -webkit-animation:ambBreath 11s ease-in-out infinite;animation:ambBreath 11s ease-in-out infinite}
-.amb-l2{position:fixed;inset:0;z-index:1;pointer-events:none;will-change:opacity;
-  background:radial-gradient(ellipse 40% 55% at 5% 55%,rgba(8,52,16,.08),transparent 60%),
-  radial-gradient(ellipse 40% 55% at 95% 45%,rgba(8,52,16,.08),transparent 60%);
-  -webkit-animation:ambBreath 16s ease-in-out 7s infinite;animation:ambBreath 16s ease-in-out 7s infinite}
-
-/* ── Statische Vignette (einmalig, kein Reflow) ── */
+/* Statische Vignette */
 .vign{display:block!important;position:fixed;inset:0;z-index:3;pointer-events:none;
   background:radial-gradient(ellipse 108% 108% at 50% 50%,
     transparent 26%,rgba(0,0,0,.14) 55%,rgba(0,0,0,.52) 100%)}
 
-/* ── Title Shimmer: Lichtstreifen ── */
-@-webkit-keyframes titleShimmer{
-  0%  {-webkit-transform:translate3d(-220%,0,0) skewX(-16deg);transform:translate3d(-220%,0,0) skewX(-16deg)}
-  100%{-webkit-transform:translate3d(430%,0,0) skewX(-16deg);transform:translate3d(430%,0,0) skewX(-16deg)}}
-@keyframes titleShimmer{
-  0%  {-webkit-transform:translate3d(-220%,0,0) skewX(-16deg);transform:translate3d(-220%,0,0) skewX(-16deg)}
-  100%{-webkit-transform:translate3d(430%,0,0) skewX(-16deg);transform:translate3d(430%,0,0) skewX(-16deg)}}
-.board-title{overflow:hidden!important}
-.title-shim{position:absolute;top:-12%;left:0;width:38%;height:124%;pointer-events:none;z-index:2;
-  background:linear-gradient(90deg,transparent 0%,rgba(255,245,185,.22) 50%,transparent 100%);
-  will-change:transform;
-  -webkit-transform:translate3d(-220%,0,0) skewX(-16deg);transform:translate3d(-220%,0,0) skewX(-16deg);
-  -webkit-animation:titleShimmer 9s ease-in-out 4s infinite;animation:titleShimmer 9s ease-in-out 4s infinite}
+/* Ambient: 1 statische Schicht, kein Animationsthread */
+.amb-l1{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.42;
+  background:radial-gradient(ellipse 65% 50% at 50% 100%,rgba(201,165,28,.045),transparent 65%)}
+.amb-l2{display:none}
 
-/* ── Topbar Gold-Sparkle ── */
-@-webkit-keyframes topSparkle{
-  0%  {-webkit-transform:translate3d(-100%,0,0);transform:translate3d(-100%,0,0)}
-  100%{-webkit-transform:translate3d(380%,0,0);transform:translate3d(380%,0,0)}}
-@keyframes topSparkle{
-  0%  {-webkit-transform:translate3d(-100%,0,0);transform:translate3d(-100%,0,0)}
-  100%{-webkit-transform:translate3d(380%,0,0);transform:translate3d(380%,0,0)}}
-.topbar-sparkle{position:absolute;bottom:0;left:0;width:30%;height:1.5px;pointer-events:none;
-  background:linear-gradient(90deg,transparent,rgba(255,238,140,.55),transparent);
-  will-change:transform;
-  -webkit-animation:topSparkle 7s ease-in-out 2s infinite;animation:topSparkle 7s ease-in-out 2s infinite}
-
-/* ── CSS Gold-Partikel (kein Canvas) ── */
-@-webkit-keyframes gp0{0%{opacity:0;-webkit-transform:translate3d(0,0,0)}10%{opacity:.58}88%{opacity:.25}100%{opacity:0;-webkit-transform:translate3d(-1.3vw,-38vh,0)}}
-@keyframes gp0{0%{opacity:0;transform:translate3d(0,0,0)}10%{opacity:.58}88%{opacity:.25}100%{opacity:0;transform:translate3d(-1.3vw,-38vh,0)}}
-@-webkit-keyframes gp1{0%{opacity:0;-webkit-transform:translate3d(0,0,0)}10%{opacity:.62}88%{opacity:.28}100%{opacity:0;-webkit-transform:translate3d(1.0vw,-51vh,0)}}
-@keyframes gp1{0%{opacity:0;transform:translate3d(0,0,0)}10%{opacity:.62}88%{opacity:.28}100%{opacity:0;transform:translate3d(1.0vw,-51vh,0)}}
-@-webkit-keyframes gp2{0%{opacity:0;-webkit-transform:translate3d(0,0,0)}10%{opacity:.50}88%{opacity:.20}100%{opacity:0;-webkit-transform:translate3d(-0.7vw,-45vh,0)}}
-@keyframes gp2{0%{opacity:0;transform:translate3d(0,0,0)}10%{opacity:.50}88%{opacity:.20}100%{opacity:0;transform:translate3d(-0.7vw,-45vh,0)}}
-@-webkit-keyframes gp3{0%{opacity:0;-webkit-transform:translate3d(0,0,0)}10%{opacity:.55}88%{opacity:.22}100%{opacity:0;-webkit-transform:translate3d(1.4vw,-57vh,0)}}
-@keyframes gp3{0%{opacity:0;transform:translate3d(0,0,0)}10%{opacity:.55}88%{opacity:.22}100%{opacity:0;transform:translate3d(1.4vw,-57vh,0)}}
-@-webkit-keyframes gp4{0%{opacity:0;-webkit-transform:translate3d(0,0,0)}10%{opacity:.52}88%{opacity:.22}100%{opacity:0;-webkit-transform:translate3d(-1.1vw,-36vh,0)}}
-@keyframes gp4{0%{opacity:0;transform:translate3d(0,0,0)}10%{opacity:.52}88%{opacity:.22}100%{opacity:0;transform:translate3d(-1.1vw,-36vh,0)}}
-@-webkit-keyframes gp5{0%{opacity:0;-webkit-transform:translate3d(0,0,0)}10%{opacity:.60}88%{opacity:.26}100%{opacity:0;-webkit-transform:translate3d(0.8vw,-49vh,0)}}
-@keyframes gp5{0%{opacity:0;transform:translate3d(0,0,0)}10%{opacity:.60}88%{opacity:.26}100%{opacity:0;transform:translate3d(0.8vw,-49vh,0)}}
-.gp{position:fixed;bottom:0;border-radius:50%;background:rgba(201,168,76,.70);pointer-events:none;will-change:transform,opacity}
-
-/* ── Ken Burns: cinematic pan + zoom ── */
+/* Ken Burns Slim: 2 Keyframes, scale max 1.07, 20s, forwards */
 @-webkit-keyframes kenBurns{
-  0%  {-webkit-transform:scale(1)    translate3d( 0,     0,    0);transform:scale(1)    translate3d( 0,     0,    0)}
-  40% {-webkit-transform:scale(1.04) translate3d(-0.4%,-0.6%,  0);transform:scale(1.04) translate3d(-0.4%,-0.6%,  0)}
-  100%{-webkit-transform:scale(1.08) translate3d( 0.6%,-1.4%,  0);transform:scale(1.08) translate3d( 0.6%,-1.4%,  0)}}
+  0%  {-webkit-transform:scale(1)    translate3d(0,    0,   0);transform:scale(1)    translate3d(0,    0,   0)}
+  100%{-webkit-transform:scale(1.07) translate3d(0.4%,-1.0%,0);transform:scale(1.07) translate3d(0.4%,-1.0%,0)}}
 @keyframes kenBurns{
-  0%  {-webkit-transform:scale(1)    translate3d( 0,     0,    0);transform:scale(1)    translate3d( 0,     0,    0)}
-  40% {-webkit-transform:scale(1.04) translate3d(-0.4%,-0.6%,  0);transform:scale(1.04) translate3d(-0.4%,-0.6%,  0)}
-  100%{-webkit-transform:scale(1.08) translate3d( 0.6%,-1.4%,  0);transform:scale(1.08) translate3d( 0.6%,-1.4%,  0)}}
+  0%  {transform:scale(1)    translate3d(0,    0,   0)}
+  100%{transform:scale(1.07) translate3d(0.4%,-1.0%,0)}}
 
-/* ── Land-Flash: kurzes Aufleuchten beim Landen ── */
-@-webkit-keyframes landFlash{0%{opacity:.18}100%{opacity:0}}
-@keyframes landFlash{0%{opacity:.18}100%{opacity:0}}
-.qc.landed::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:12;
-  background:rgba(255,248,190,.14);will-change:opacity;
-  -webkit-animation:landFlash .8s ease-out forwards;animation:landFlash .8s ease-out forwards}
+/* Nur auf gelandete Bilder, forwards (stoppt nach Ende) */
+.qc.landed img{will-change:transform;
+  -webkit-animation:kenBurns 20s cubic-bezier(.25,.46,.45,.94) 0.1s forwards;
+  animation:kenBurns 20s cubic-bezier(.25,.46,.45,.94) 0.1s forwards}
 
-/* ── Breathe (verbessert, 3D-achse) ── */
-@-webkit-keyframes breathe{
-  0%,100%{-webkit-transform:scale(1)   translate3d(0,  0,  0);transform:scale(1)   translate3d(0,  0,  0)}
-  50%    {-webkit-transform:scale(1.016)translate3d(0,-0.3%,0);transform:scale(1.016)translate3d(0,-0.3%,0)}}
-@keyframes breathe{
-  0%,100%{-webkit-transform:scale(1)   translate3d(0,  0,  0);transform:scale(1)   translate3d(0,  0,  0)}
-  50%    {-webkit-transform:scale(1.016)translate3d(0,-0.3%,0);transform:scale(1.016)translate3d(0,-0.3%,0)}}
-
-/* ── Intro Logo ── */
-@-webkit-keyframes logoReveal{0%{opacity:0;-webkit-transform:scale(.94)}100%{opacity:1;-webkit-transform:none}}
-@keyframes logoReveal{0%{opacity:0;transform:scale(.94)}100%{opacity:1;transform:none}}
-@-webkit-keyframes tagReveal{from{opacity:0;-webkit-transform:translateY(1.6vh)}to{opacity:1;-webkit-transform:none}}
-@keyframes tagReveal{from{opacity:0;transform:translateY(1.6vh)}to{opacity:1;transform:none}}
-
-/* ── kenBurnsPro: dramatisches cinematic Pan+Zoom (18s) ── */
-@-webkit-keyframes kenBurnsPro{
-  0%  {-webkit-transform:scale(1)     translate3d( 0%,    0%,   0);transform:scale(1)     translate3d( 0%,    0%,   0)}
-  20% {-webkit-transform:scale(1.04)  translate3d(-0.5%,-0.5%,  0);transform:scale(1.04)  translate3d(-0.5%,-0.5%,  0)}
-  50% {-webkit-transform:scale(1.08)  translate3d( 0.4%,-1.1%,  0);transform:scale(1.08)  translate3d( 0.4%,-1.1%,  0)}
-  80% {-webkit-transform:scale(1.11)  translate3d(-0.3%,-1.5%,  0);transform:scale(1.11)  translate3d(-0.3%,-1.5%,  0)}
-  100%{-webkit-transform:scale(1.13)  translate3d( 0.5%,-1.8%,  0);transform:scale(1.13)  translate3d( 0.5%,-1.8%,  0)}}
-@keyframes kenBurnsPro{
-  0%  {-webkit-transform:scale(1)     translate3d( 0%,    0%,   0);transform:scale(1)     translate3d( 0%,    0%,   0)}
-  20% {-webkit-transform:scale(1.04)  translate3d(-0.5%,-0.5%,  0);transform:scale(1.04)  translate3d(-0.5%,-0.5%,  0)}
-  50% {-webkit-transform:scale(1.08)  translate3d( 0.4%,-1.1%,  0);transform:scale(1.08)  translate3d( 0.4%,-1.1%,  0)}
-  80% {-webkit-transform:scale(1.11)  translate3d(-0.3%,-1.5%,  0);transform:scale(1.11)  translate3d(-0.3%,-1.5%,  0)}
-  100%{-webkit-transform:scale(1.13)  translate3d( 0.5%,-1.8%,  0);transform:scale(1.13)  translate3d( 0.5%,-1.8%,  0)}}
-
-/* ── breatheWrap: sanftes Pulsieren auf .qc-img-wrap ── */
-@-webkit-keyframes breatheWrap{
-  0%,100%{-webkit-transform:scale(1)   ;transform:scale(1)   }
-  50%    {-webkit-transform:scale(1.022);transform:scale(1.022)}}
-@keyframes breatheWrap{
-  0%,100%{-webkit-transform:scale(1)   ;transform:scale(1)   }
-  50%    {-webkit-transform:scale(1.022);transform:scale(1.022)}}
-
+/* Intro Logo */
+@-webkit-keyframes logoReveal{0%{opacity:0;-webkit-transform:scale(.96)}100%{opacity:1;-webkit-transform:none}}
+@keyframes logoReveal{0%{opacity:0;transform:scale(.96)}100%{opacity:1;transform:none}}
+@-webkit-keyframes tagReveal{from{opacity:0;-webkit-transform:translateY(1.4vh)}to{opacity:1;-webkit-transform:none}}
+@keyframes tagReveal{from{opacity:0;transform:translateY(1.4vh)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <!-- CSS Gold-Partikel -->
-<div class="gp" style="left:9%;width:2px;height:2px;-webkit-animation:gp0 11s ease-out 0s infinite;animation:gp0 11s ease-out 0s infinite"></div>
-<div class="gp" style="left:26%;width:3px;height:3px;-webkit-animation:gp1 9s ease-out 2.4s infinite;animation:gp1 9s ease-out 2.4s infinite"></div>
-<div class="gp" style="left:44%;width:2px;height:2px;-webkit-animation:gp2 13s ease-out 1.1s infinite;animation:gp2 13s ease-out 1.1s infinite"></div>
-<div class="gp" style="left:62%;width:3px;height:3px;-webkit-animation:gp3 8.5s ease-out 4.2s infinite;animation:gp3 8.5s ease-out 4.2s infinite"></div>
-<div class="gp" style="left:79%;width:2px;height:2px;-webkit-animation:gp4 12s ease-out 6.8s infinite;animation:gp4 12s ease-out 6.8s infinite"></div>
-<div class="gp" style="left:91%;width:2px;height:2px;-webkit-animation:gp5 10.5s ease-out 3.2s infinite;animation:gp5 10.5s ease-out 3.2s infinite"></div>
 <div class="amb-l1"></div>
-<div class="amb-l2"></div>
 
 <div class="rays"></div>
 <div class="vign"></div>
@@ -324,9 +227,8 @@ body{font-family:'Jost',sans-serif;color:#f0ebe0;
 <div class="stage">
   <div class="topbar">
     <div class="brand">M A U L A N A</div>
-    <div class="board-title">Grill Spezialitäten<span class="title-shim" aria-hidden="true"></span></div>
+    <div class="board-title">Grill Spezialitäten</div>
     <div class="scene-prog" id="scProg"></div>
-    <div class="topbar-sparkle"></div>
     <div class="tb-right">
       <div class="tb-clock" id="clock">--:--</div>
       <div class="tb-date" id="ddate">---</div>
@@ -533,7 +435,7 @@ function prebuildQuadScenes(){
       card.className='qc';
       card.style.cssText='width:'+cardW+';height:'+cardH+';-webkit-box-sizing:border-box;box-sizing:border-box;';
       var imgH=d.img
-        ?'<img src="'+d.img+'" alt="'+d.name+'" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;object-position:center center;display:block;-webkit-filter:brightness(1.01) saturate(1.08) drop-shadow(0 10px 28px rgba(0,0,0,.9));filter:brightness(1.01) saturate(1.08) drop-shadow(0 10px 28px rgba(0,0,0,.9))" loading="eager" decoding="async" onerror="this.style.display=\'none\'">'
+        ?'<img src="'+d.img+'" alt="'+d.name+'" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;object-position:center center;display:block;-webkit-filter:brightness(0.95) saturate(1.05));filter:brightness(0.95) saturate(1.05))" loading="eager" decoding="async" onerror="this.style.display=\'none\'">'
         :'<div class="qc-emoji">🔥</div>';
       card.innerHTML=
         '<div class="qc-img-wrap"><div class="qc-nr">'+d.nr+'</div>'+(d.label?'<div class="qc-label">'+d.label+'</div>':'')+imgH+'</div>'
