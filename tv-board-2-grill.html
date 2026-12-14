@@ -250,28 +250,23 @@ body{font-family:'Jost',sans-serif;color:#f0ebe0;
 </div>
 
 <script>
-var GRILLPLATTEN=[
+var ALL_DISHES=[
   { nr:'13', name:'Mix Grill',       sub:'4 Lamm · 4 Hähnchen · 4 Flügel · 2 Koteletts · Reis',   price:'34,99 €', img:'images/objekt_2.webp',            label:'2 Personen' },
   { nr:'14', name:'Mix Grill',       sub:'Lamm · Hähnchen · Flügel · Koteletts · Koobideh · Reis', price:'66,99 €', img:'images/mix_grill_4.webp',          label:'4 Personen' },
   { nr:'42', name:'Chicken Wings',   sub:'6 Stück · Knusprig · Würzig · Unwiderstehlich',           price:'6,99 €',  img:'images/chicken_wings.webp',        label:null },
   { nr:'15', name:'Hähnchenflügel',  sub:'Knusprig · Mit Salat · Pommes oder Reis',                 price:'13,99 €', img:'images/haehnchenfluegelx15.webp',  label:null },
   { nr:'18', name:'Hähnchen Tikka',  sub:'Zartes Hähnchen am Spieß · Mit Reis & Salat',             price:'14,99 €', img:'images/objekt_6.webp',             label:null },
-];
-var KABAB=[
   { nr:'16', name:'Lamm Tikka',      sub:'Zartes Lammfleisch am Spieß · Mit Reis & Salat',          price:'16,99 €', img:'images/objekt_4.webp',             label:null },
   { nr:'19', name:'Lammkoteletts',   sub:'Gegrillte Rippchen · Mit Reis & Salat',                   price:'18,99 €', img:'images/objekt_2_3.webp',           label:null },
   { nr:'20', name:'Chopan Kabab',    sub:'Lammrücken · Knoblauchsoße · Reis o. Pommes',             price:'17,99 €', img:'fotos_aa/Objekt_2_4_nobg.webp',    label:null },
   { nr:'17', name:'Kubida Kabab',    sub:'Hackfleisch-Spieß · Rind & Lamm · Pommes oder Reis',      price:'14,99 €', img:'images/objekt_7.webp',             label:null },
 ];
 
-var ALL_DISHES=GRILLPLATTEN.concat(KABAB);
-
 var MAIN_DUR = 20000;
 
 var SCENES=[
   { type:'intro' },
-  { type:'quad', dishes:GRILLPLATTEN },
-  { type:'quad', dishes:KABAB },
+  { type:'quad', dishes:ALL_DISHES }
 ];
 
 var RU='revealUp',RS='revealScale',FD='fadeDown',FS='fadeScale';
@@ -431,8 +426,10 @@ function prebuildQuadScenes(){
   SCENES.forEach(function(sc,si){
     if(sc.type!=='quad') return;
     var n=sc.dishes.length;
-    var cardW=n<=4?'calc('+(100/n).toFixed(2)+'% - .6vw)':n<=5?'calc(20% - .6vw)':'calc(25% - .6vw)';
-    var cardH=n<=5?'calc(100% - .8vh)':'calc(50% - .4vh)';
+    var cols=n<=4?n:n<=5?5:n<=8?4:3;
+    var rows=n<=5?1:n<=8?2:3;
+    var cardW='calc('+(100/cols).toFixed(2)+'% - .6vw)';
+    var cardH=rows===1?'calc(100% - .8vh)':rows===2?'calc(50% - .4vh)':'calc(33.33% - .54vh)';
     var grid=document.createElement('div');
     grid.className='quad-grid-pre';
     grid.style.cssText='position:absolute;top:0;left:0;right:0;bottom:0;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;gap:.8vh .6vw;padding:1.0vh 1.4vw;opacity:0;pointer-events:none;-webkit-box-sizing:border-box;box-sizing:border-box';
