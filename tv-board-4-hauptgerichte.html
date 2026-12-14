@@ -373,7 +373,7 @@ var ALL_DISHES=[
   /* ── Slide 2: Gemüse & Besonderes (Reihe 2) ── */
   { nr:'37', name:'Sabzi Palak',    sub:'Blatt-Spinat · Gewürze · Kräuter',     price:'7,99 €',  img:'images/sabzi_palak.webp'        },
   { nr:null, name:'Badanjan',       sub:'Auberginen · Knoblauch · Quark',       price:'7,99 €',  img:'images/badendjan.webp'          },
-  { nr:'33', name:'Pacha',           sub:'Schafsfuß · herzhafte Brühe',          price:'9,99 €',  img:'images/pacha.webp'              },
+  { nr:'33', name:'Pacha',           sub:'Schafsfuß · herzhafte Brühe',          price:'9,99 €',  img:'images/pacha.webp', imgFit:'cover' },
   { nr:'44', name:'Fisch Fry',       sub:'Knusprig gebratener Fisch · Chutney',  price:'14,99 €', img:'images/fisch_fry.webp'          },
   { nr:'43', name:'Bolani Badanjan', sub:'Fladenbrot · Auberginen · Koriander',  price:'7,99 €',  img:'images/badendjan.webp'          },
 ];
@@ -665,8 +665,9 @@ function prebuildQuadScenes(){
       var card = document.createElement('div');
       card.className = 'qc';
       card.style.cssText='width:'+cardW+';height:'+cardH+';-webkit-box-sizing:border-box;box-sizing:border-box;';
+      var fit = d.imgFit||'contain';
       var imgH = d.img
-        ? '<img src="'+d.img+'" alt="'+d.name+'" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;object-position:center center;display:block;-webkit-filter:brightness(0.95) saturate(1.05);filter:brightness(0.95) saturate(1.05)" loading="eager" decoding="async" onerror="this.style.display=\'none\'">'
+        ? '<img src="'+d.img+'" alt="'+d.name+'" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:'+fit+';object-position:center center;display:block;-webkit-filter:brightness(0.95) saturate(1.05);filter:brightness(0.95) saturate(1.05)" loading="eager" decoding="async" onerror="this.style.display=\'none\'">'
         : '<div class="qc-emoji">🍽</div>';
       card.innerHTML =
         '<div class="qc-img-wrap">'+(d.nr?'<div class="qc-nr">'+d.nr+'</div>':'')+imgH+'</div>'
