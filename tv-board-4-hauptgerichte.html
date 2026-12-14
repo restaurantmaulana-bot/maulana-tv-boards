@@ -204,8 +204,9 @@ img[src*="Objekt%204%202"]{-webkit-transform:scaleX(-1);transform:scaleX(-1)}
   image-rendering:-webkit-optimize-contrast;image-rendering:high-quality;
   -webkit-filter:brightness(1.07) saturate(1.08) drop-shadow(0 10px 28px rgba(0,0,0,.9));
   filter:brightness(1.07) saturate(1.08) drop-shadow(0 10px 28px rgba(0,0,0,.9))}
-.qc.landed .qc-img,.qc.landed .qc-emoji{-webkit-animation:breathe 4.4s ease-in-out .6s infinite;animation:breathe 4.4s ease-in-out .6s infinite}
-.qc.landed img{-webkit-animation:kenBurns 14s cubic-bezier(.25,.46,.45,.94) forwards;animation:kenBurns 14s cubic-bezier(.25,.46,.45,.94) forwards}
+.qc.landed .qc-img-wrap{will-change:transform;-webkit-animation:breatheWrap 5.5s ease-in-out 0.4s infinite;animation:breatheWrap 5.5s ease-in-out 0.4s infinite}
+.qc.landed .qc-emoji{-webkit-animation:breatheWrap 5.5s ease-in-out .4s infinite;animation:breatheWrap 5.5s ease-in-out .4s infinite}
+.qc.landed img{-webkit-animation:kenBurnsPro 18s cubic-bezier(.25,.46,.45,.94) 0.15s forwards;animation:kenBurnsPro 18s cubic-bezier(.25,.46,.45,.94) 0.15s forwards}
 .qc-emoji{font-size:9.5vh;-webkit-filter:drop-shadow(0 10px 24px rgba(0,0,0,.8))}
 /* Nr-Chip */
 .qc-nr{position:absolute;top:.8vh;left:.7vw;z-index:2;
@@ -354,6 +355,29 @@ img[src*="Objekt%204%202"]{-webkit-transform:scaleX(-1);transform:scaleX(-1)}
 @keyframes logoReveal{0%{opacity:0;transform:scale(.94)}100%{opacity:1;transform:none}}
 @-webkit-keyframes tagReveal{from{opacity:0;-webkit-transform:translateY(1.6vh)}to{opacity:1;-webkit-transform:none}}
 @keyframes tagReveal{from{opacity:0;transform:translateY(1.6vh)}to{opacity:1;transform:none}}
+
+/* ── kenBurnsPro: dramatisches cinematic Pan+Zoom (18s) ── */
+@-webkit-keyframes kenBurnsPro{
+  0%  {-webkit-transform:scale(1)     translate3d( 0%,    0%,   0);transform:scale(1)     translate3d( 0%,    0%,   0)}
+  20% {-webkit-transform:scale(1.04)  translate3d(-0.5%,-0.5%,  0);transform:scale(1.04)  translate3d(-0.5%,-0.5%,  0)}
+  50% {-webkit-transform:scale(1.08)  translate3d( 0.4%,-1.1%,  0);transform:scale(1.08)  translate3d( 0.4%,-1.1%,  0)}
+  80% {-webkit-transform:scale(1.11)  translate3d(-0.3%,-1.5%,  0);transform:scale(1.11)  translate3d(-0.3%,-1.5%,  0)}
+  100%{-webkit-transform:scale(1.13)  translate3d( 0.5%,-1.8%,  0);transform:scale(1.13)  translate3d( 0.5%,-1.8%,  0)}}
+@keyframes kenBurnsPro{
+  0%  {-webkit-transform:scale(1)     translate3d( 0%,    0%,   0);transform:scale(1)     translate3d( 0%,    0%,   0)}
+  20% {-webkit-transform:scale(1.04)  translate3d(-0.5%,-0.5%,  0);transform:scale(1.04)  translate3d(-0.5%,-0.5%,  0)}
+  50% {-webkit-transform:scale(1.08)  translate3d( 0.4%,-1.1%,  0);transform:scale(1.08)  translate3d( 0.4%,-1.1%,  0)}
+  80% {-webkit-transform:scale(1.11)  translate3d(-0.3%,-1.5%,  0);transform:scale(1.11)  translate3d(-0.3%,-1.5%,  0)}
+  100%{-webkit-transform:scale(1.13)  translate3d( 0.5%,-1.8%,  0);transform:scale(1.13)  translate3d( 0.5%,-1.8%,  0)}}
+
+/* ── breatheWrap: sanftes Pulsieren auf .qc-img-wrap ── */
+@-webkit-keyframes breatheWrap{
+  0%,100%{-webkit-transform:scale(1)   ;transform:scale(1)   }
+  50%    {-webkit-transform:scale(1.022);transform:scale(1.022)}}
+@keyframes breatheWrap{
+  0%,100%{-webkit-transform:scale(1)   ;transform:scale(1)   }
+  50%    {-webkit-transform:scale(1.022);transform:scale(1.022)}}
+
 </style>
 </head>
 <body>
@@ -790,7 +814,6 @@ function pickQC(){
 }
 
 function showQuadScene(sceneIdx){
-  /* hide all grids instantly */
   for(var k in quadSceneEls){
     if(!quadSceneEls.hasOwnProperty(k)) continue;
     var el = quadSceneEls[k];
@@ -799,24 +822,22 @@ function showQuadScene(sceneIdx){
   }
   var grid = quadSceneEls[sceneIdx];
   if(!grid) return;
-
   grid.style.webkitTransition = 'none'; grid.style.transition = 'none';
   grid.style.opacity = '1'; grid.style.pointerEvents = 'auto';
-
   var choreo = pickQC();
-  var cards  = [].slice.call(grid.children);
-
-  /* set start positions */
+  var _all  = [].slice.call(grid.children);
+  var seps  = _all.filter(function(el){return el.getAttribute('data-sep');});
+  var cards = _all.filter(function(el){return !el.getAttribute('data-sep');});
+  seps.forEach(function(s){s.style.webkitTransition='none';s.style.transition='none';s.style.opacity='0';s.style.webkitTransform='none';s.style.transform='none';});
   cards.forEach(function(card, i){
+    card.classList.remove('landed');
     var c = choreo.i[i] || {x:'0',y:'-4vh',r:'0',s:'.88',d:0};
     card.style.webkitTransition = 'none'; card.style.transition = 'none';
     card.style.opacity = '0';
     card.style.webkitTransform = 'translateX('+c.x+') translateY('+c.y+') scale('+c.s+') rotate('+c.r+')';
     card.style.transform       = 'translateX('+c.x+') translateY('+c.y+') scale('+c.s+') rotate('+c.r+')';
   });
-
   void grid.offsetWidth;
-
   cards.forEach(function(card, i){
     var c = choreo.i[i] || {d:i*55};
     var t = setTimeout(function(){
@@ -824,6 +845,7 @@ function showQuadScene(sceneIdx){
       card.style.transition       = 'opacity 580ms cubic-bezier(.16,1,.3,1),transform 580ms cubic-bezier(.16,1,.3,1)';
       card.style.opacity = '1';
       card.style.webkitTransform = 'none'; card.style.transform = 'none';
+      addLanded(card, c.d);
     }, c.d);
     pendingTimers.push(t);
   });
@@ -832,9 +854,11 @@ function showQuadScene(sceneIdx){
 function hideQuadScene(sceneIdx){
   var grid = quadSceneEls[sceneIdx];
   if(!grid) return;
-  var cards = [].slice.call(grid.children);
+  var _all2  = [].slice.call(grid.children);
+  var seps   = _all2.filter(function(el){return el.getAttribute('data-sep');});
+  var cards  = _all2.filter(function(el){return !el.getAttribute('data-sep');});
+  seps.forEach(function(s){s.style.webkitTransition='opacity 220ms ease';s.style.transition='opacity 220ms ease';s.style.opacity='0';});
   var n = cards.length;
-  /* exit: immer Rückrichtung je Reihe, reverse Stagger */
   cards.forEach(function(card, i){
     var row = Math.floor(i / 4);
     var toY = row === 0 ? '-3.5vh' : '3.5vh';
