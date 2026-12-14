@@ -70,7 +70,7 @@ body{font-family:'Jost',sans-serif;color:#f0ebe0;
 .mv-card.co-T,.mv-card.co-R,.mv-card.co-L,.mv-card.co-B,
 .mv-card.co-TR,.mv-card.co-TL,.mv-card.co-BR,.mv-card.co-BL,.mv-card.co-Z{opacity:0!important;transform:translateY(-1.5vh)!important}
 .mv-grid{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;height:100%;gap:.8vh .6vw;align-content:flex-start;}
-.mv-grid .mv-card{width:calc(20% - .48vw);height:calc(50% - .4vh);-webkit-box-sizing:border-box;box-sizing:border-box;}
+.mv-grid .mv-card{width:calc(16.67% - .48vw);height:calc(50% - .4vh);-webkit-box-sizing:border-box;box-sizing:border-box;}
 .mv-grid-4 .mv-card{width:calc(25% - .45vw);}
 .mv-card{border:1px solid rgba(201,168,76,.22);border-radius:9px;
   overflow:hidden;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;position:relative;
@@ -235,8 +235,7 @@ var ALL_DISHES=VORSPEISEN.concat(DOENER);
 var MAIN_DUR=25000;
 var SCENES=[
   { type:'intro' },
-  { type:'quad', dishes:VORSPEISEN },
-  { type:'quad', dishes:DOENER },
+  { type:'quad', dishes:ALL_DISHES },
 ];
 var RU='revealUp',RS='revealScale',FD='fadeDown',FS='fadeScale';
 var CHOREOS=[
@@ -358,7 +357,7 @@ function prebuildQuadScenes(){
   SCENES.forEach(function(sc,si){
     if(sc.type!=='quad') return;
     var n=sc.dishes.length;
-    var cardW=n<=6?'calc('+(100/n).toFixed(2)+'% - .6vw)':'calc(20% - .6vw)';
+    var cardW=n<=6?'calc('+(100/n).toFixed(2)+'% - .6vw)':'calc(16.67% - .6vw)';
     var cardH=n<=6?'calc(100% - .8vh)':'calc(50% - .4vh)';
     var grid=document.createElement('div');
     grid.style.cssText='position:absolute;top:0;left:0;right:0;bottom:0;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;gap:.8vh .6vw;padding:1.0vh 1.4vw;opacity:0;pointer-events:none;-webkit-box-sizing:border-box;box-sizing:border-box';
