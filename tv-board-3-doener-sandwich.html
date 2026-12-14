@@ -225,17 +225,18 @@ var VORSPEISEN=[
   { name:'Bolani Gandana', sub:'Fladenbrot · Lauch · Zwiebeln · Koriander',   price:'2,49 €',  img:'images/objekt_27.webp'         },
 ];
 var DOENER=[
-  { name:'Döner Kebap',   sub:'Klassisch · Im frischen Brot',          price:'7,99 €',  img:'images/doener_kebab.webp'   },
-  { name:'Durum Döner',   sub:'Fladenbrot · Fleisch · Frischer Salat', price:'8,99 €',  img:'images/objekt_30.webp'   },
-  { name:'Döner Box',     sub:'Fleisch · Salat · Soße · Pommes',       price:'7,49 €',  img:'images/doener_box.webp'     },
-  { name:'Falafel Döner', sub:'Knusprige Falafel · Hummus-Soße',       price:'6,99 €',  img:'images/objekt_31.webp' },
-  { name:'Döner Teller',  sub:'Fleisch · Salat · Soßen · Pommes/Reis', price:'11,49 €', img:'images/objekt_26.webp'  },
+  { name:'Döner Kebap',       sub:'Klassisch · Im frischen Brot',             price:'7,99 €',  img:'images/doener_kebab.webp'  },
+  { name:'Durum Döner',       sub:'Fladenbrot · Fleisch · Frischer Salat',    price:'8,99 €',  img:'images/objekt_30.webp'     },
+  { name:'Döner Box',         sub:'Fleisch · Salat · Soße · Pommes',          price:'7,49 €',  img:'images/doener_box.webp'    },
+  { name:'Durum Vegetarisch', sub:'Vegetarischer Durum · Frisches Gemüse',    price:'7,49 €',  img:'images/objekt_30.webp'     },
+  { name:'Falafel Döner',     sub:'Knusprige Falafel · Hummus-Soße',          price:'6,99 €',  img:'images/objekt_31.webp'     },
+  { name:'Döner Teller',      sub:'Fleisch · Salat · Soßen · Pommes/Reis',    price:'11,49 €', img:'images/objekt_26.webp'     },
 ];
-var ALL_DISHES=VORSPEISEN.concat(DOENER);
 var MAIN_DUR=25000;
 var SCENES=[
   { type:'intro' },
-  { type:'quad', dishes:ALL_DISHES },
+  { type:'quad', dishes:VORSPEISEN },
+  { type:'quad', dishes:DOENER },
 ];
 var RU='revealUp',RS='revealScale',FD='fadeDown',FS='fadeScale';
 var CHOREOS=[
@@ -357,8 +358,8 @@ function prebuildQuadScenes(){
   SCENES.forEach(function(sc,si){
     if(sc.type!=='quad') return;
     var n=sc.dishes.length;
-    var cardW=n<=4?'calc('+(100/n).toFixed(2)+'% - .6vw)':'calc(20% - .6vw)';
-    var cardH=n<=5?'calc(100% - .8vh)':'calc(50% - .4vh)';
+    var cardW=n<=6?'calc('+(100/n).toFixed(2)+'% - .6vw)':'calc(20% - .6vw)';
+    var cardH=n<=6?'calc(100% - .8vh)':'calc(50% - .4vh)';
     var grid=document.createElement('div');
     grid.style.cssText='position:absolute;top:0;left:0;right:0;bottom:0;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;gap:.8vh .6vw;padding:1.0vh 1.4vw;opacity:0;pointer-events:none;-webkit-box-sizing:border-box;box-sizing:border-box';
     sc.dishes.forEach(function(d){
