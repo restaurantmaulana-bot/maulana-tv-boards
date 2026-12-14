@@ -591,6 +591,11 @@ tick(); setInterval(tick, 60000);
     }
   }, 4000);
 })();
+(function(){
+  function fs(){var e=document.documentElement;if(!document.fullscreenElement&&!document.webkitFullscreenElement){if(e.requestFullscreen)e.requestFullscreen().catch(function(){});else if(e.webkitRequestFullscreen)e.webkitRequestFullscreen();}}
+  fs();setTimeout(fs,500);setTimeout(fs,2000);
+  ['click','keydown','touchstart'].forEach(function(ev){addEventListener(ev,fs,{passive:true});});
+}());
 </script>
 </body>
 </html>
