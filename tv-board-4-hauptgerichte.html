@@ -110,7 +110,7 @@ body{font-family:'Jost',sans-serif;color:#f0ebe0;
   opacity:0!important;transform:translateY(-1.5vh)!important}
 .mv-grid{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;height:100%;gap:.8vh .6vw;align-content:flex-start;}
 .mv-grid .mv-card{width:calc(20% - .48vw);height:calc(50% - .4vh);-webkit-box-sizing:border-box;box-sizing:border-box;}
-.mv-grid-3 .mv-card{width:calc(33.33% - .45vw);height:calc(33.33% - .4vh);}
+.mv-grid-4 .mv-card{width:calc(25% - .45vw);}
 
 /* ── CARD ── */
 .mv-card{border:1px solid rgba(201,168,76,.22);border-radius:9px;
@@ -331,7 +331,7 @@ img[src*="Objekt%204%202"]{-webkit-transform:scaleX(-1);transform:scaleX(-1)}
   <div class="scene-area">
     <div class="main-view" id="mainView">
       <div class="mv-slide" id="mvSlide0"><div class="mv-grid" id="mvGrid0"></div></div>
-      <div class="mv-slide" id="mvSlide1"><div class="mv-grid mv-grid-3" id="mvGrid1"></div></div>
+      <div class="mv-slide" id="mvSlide1"><div class="mv-grid mv-grid-4" id="mvGrid1"></div></div>
     </div>
     <div class="intro-scene" id="intro">
       <img class="intro-logo" src="fotos_aa/logo.png" alt="Maulana Restaurant">
@@ -372,7 +372,6 @@ var ALL_DISHES=[
   { nr:'36', name:'Bamya',          sub:'Okraschoten · Tomaten · Afghani',      price:'8,99 €',  img:'images/bamya.webp'              },
   /* ── Slide 2: Gemüse & Besonderes (Reihe 2) ── */
   { nr:'37', name:'Sabzi Palak',    sub:'Blatt-Spinat · Gewürze · Kräuter',     price:'7,99 €',  img:'images/sabzi_palak.webp'        },
-  { nr:null, name:'Badanjan',       sub:'Auberginen · Knoblauch · Quark',       price:'7,99 €',  img:'images/badendjan.webp'          },
   { nr:'33', name:'Pacha',           sub:'Schafsfuß · herzhafte Brühe',          price:'9,99 €',  img:'images/pacha.webp', imgFit:'cover' },
   { nr:'44', name:'Fisch Fry',       sub:'Knusprig gebratener Fisch · Chutney',  price:'14,99 €', img:'images/fisch_fry.webp'          },
   { nr:'43', name:'Bolani Badanjan', sub:'Fladenbrot · Auberginen · Koriander',  price:'7,99 €',  img:'images/badendjan.webp'          },
@@ -384,7 +383,7 @@ var MAIN_DUR = 30000; /* ms Hauptansicht sichtbar bleibt */
 var SCENES=[
   { type:'intro', bgWord:'KÜCHE' },
   { type:'quad', bgWord:'GERICHTE',       cols:5, dishes:ALL_DISHES.slice(0,10) },
-  { type:'quad', bgWord:'SPEZIALITÄTEN',  cols:3, dishes:ALL_DISHES.slice(10)   },
+  { type:'quad', bgWord:'SPEZIALITÄTEN',  cols:4, dishes:ALL_DISHES.slice(10)   },
 ];
 
 /* ═══ CHOREOGRAPHIES ═══
