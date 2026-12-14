@@ -371,10 +371,10 @@ var ALL_DISHES=[
   { nr:'36', name:'Bamya',          sub:'Okraschoten · Tomaten · Afghani',      price:'8,99 €',  img:'images/bamya.webp'              },
   /* ── Slide 2: Gemüse & Besonderes (Reihe 2) ── */
   { nr:'37', name:'Sabzi Palak',    sub:'Blatt-Spinat · Gewürze · Kräuter',     price:'7,99 €',  img:'images/sabzi_palak.webp'        },
-  { nr:'43', name:'Badanjan',       sub:'Auberginen · Knoblauch · Quark',       price:'7,99 €',  img:'images/badendjan.webp'          },
+  { nr:null, name:'Badanjan',       sub:'Auberginen · Knoblauch · Quark',       price:'7,99 €',  img:'images/badendjan.webp'          },
   { nr:'33', name:'Pacha',           sub:'Schafsfuß · herzhafte Brühe',          price:'9,99 €',  img:'images/pacha.webp'              },
   { nr:'44', name:'Fisch Fry',       sub:'Knusprig gebratener Fisch · Chutney',  price:'14,99 €', img:'images/fisch_fry.webp'          },
-  { nr:'45', name:'Bolani Badanjan', sub:'Fladenbrot · Auberginen · Koriander',  price:'7,99 €',  img:'images/badendjan.webp'          },
+  { nr:'43', name:'Bolani Badanjan', sub:'Fladenbrot · Auberginen · Koriander',  price:'7,99 €',  img:'images/badendjan.webp'          },
 ];
 
 var MAIN_DUR = 30000; /* ms Hauptansicht sichtbar bleibt */
@@ -405,7 +405,7 @@ var SCENES=[
       { nr:'32', name:'Lubia',          sub:'Bohnen · Tomaten · Gewürze',          price:'6,99 €',  img:'images/lubia.webp'          },
       { nr:'36', name:'Bamya',          sub:'Okraschoten · Tomaten · Afghani',     price:'8,99 €',  img:'images/bamya.webp'          },
       { nr:'37', name:'Sabzi Palak',    sub:'Blatt-Spinat · Gewürze · Kräuter',    price:'7,99 €',  img:'images/sabzi_palak.webp'    },
-      { nr:'43', name:'Badanjan',       sub:'Auberginen · Knoblauch · Quark',      price:'7,99 €',  img:'images/badendjan.webp'      },
+      { nr:null, name:'Badanjan',       sub:'Auberginen · Knoblauch · Quark',      price:'7,99 €',  img:'images/badendjan.webp'      },
     ]
   },
   {
@@ -413,7 +413,7 @@ var SCENES=[
     dishes:[
       { nr:'33', name:'Pacha',           sub:'Schafsfuß · herzhafte Brühe',         price:'9,99 €',  img:'images/pacha.webp'       },
       { nr:'44', name:'Fisch Fry',       sub:'Knusprig gebratener Fisch · Chutney', price:'14,99 €', img:'images/fisch_fry.webp'   },
-      { nr:'45', name:'Bolani Badanjan', sub:'Fladenbrot · Auberginen · Koriander', price:'7,99 €',  img:'images/badendjan.webp'   },
+      { nr:'43', name:'Bolani Badanjan', sub:'Fladenbrot · Auberginen · Koriander', price:'7,99 €',  img:'images/badendjan.webp'   },
     ]
   },
 ];
@@ -583,7 +583,7 @@ function buildMainView(){
         : '<div class="mv-no-img"><div class="mv-no-img-icon">🍽</div><div class="mv-no-img-label">Bald verfügbar</div></div>';
       c.innerHTML =
         '<div class="mv-img-area">'
-          +'<div class="mv-nr-badge">'+d.nr+'</div>'
+          +(d.nr?'<div class="mv-nr-badge">'+d.nr+'</div>':'')
           +imgContent
         +'</div>'
         +'<div class="mv-bar">'
@@ -699,7 +699,7 @@ function prebuildQuadScenes(){
         ? '<img src="'+d.img+'" alt="'+d.name+'" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;object-position:center center;display:block;-webkit-filter:brightness(0.95) saturate(1.05);filter:brightness(0.95) saturate(1.05)" loading="eager" decoding="async" onerror="this.style.display=\'none\'">'
         : '<div class="qc-emoji">🍽</div>';
       card.innerHTML =
-        '<div class="qc-img-wrap"><div class="qc-nr">'+d.nr+'</div>'+imgH+'</div>'
+        '<div class="qc-img-wrap">'+(d.nr?'<div class="qc-nr">'+d.nr+'</div>':'')+imgH+'</div>'
         +'<div class="qc-info"><div class="qc-top-row"><div class="qc-name">'+d.name+'</div><div class="qc-price">'+d.price+'</div></div><div class="qc-sub">'+d.sub+'</div></div>';
       grid.appendChild(card);
     });
