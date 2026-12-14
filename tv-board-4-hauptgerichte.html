@@ -56,15 +56,9 @@ body{font-family:'Jost',sans-serif;color:#f0ebe0;
   to{opacity:0;transform:scale(.96)}}
 
 /* ── BREATHE — subtle living pulse on landed cards ── */
-@keyframes breathe{
-  0%,100%{-webkit-transform:scale(1);transform:scale(1)}
-  50%    {-webkit-transform:scale(1.013);transform:scale(1.013)}}
-@-webkit-keyframes kenBurns{
-  from{-webkit-transform:scale(1) translate(0,0);transform:scale(1) translate(0,0)}
-  to  {-webkit-transform:scale(1.07) translate(0,-1%);transform:scale(1.07) translate(0,-1%)}}
-@keyframes kenBurns{
-  from{-webkit-transform:scale(1) translate(0,0);transform:scale(1) translate(0,0)}
-  to  {-webkit-transform:scale(1.07) translate(0,-1%);transform:scale(1.07) translate(0,-1%)}}
+
+
+
 
 /* headGlow entfernt — filter-Animation nicht GPU-composited */
 
@@ -268,9 +262,110 @@ img[src*="Objekt%204%202"]{-webkit-transform:scaleX(-1);transform:scaleX(-1)}
 
 
 
+
+/* ════════════════════════════════════════════════════════
+   PREMIUM ANIMATIONEN — nur transform + opacity
+   ════════════════════════════════════════════════════════ */
+
+/* ── Ambient-Atmen: langsame Lichtstimmung ── */
+@-webkit-keyframes ambBreath{0%,100%{opacity:0}50%{opacity:1}}
+@keyframes ambBreath{0%,100%{opacity:0}50%{opacity:1}}
+.amb-l1{position:fixed;inset:0;z-index:1;pointer-events:none;will-change:opacity;
+  background:radial-gradient(ellipse 65% 50% at 50% 100%,rgba(201,165,28,.042),transparent 65%);
+  -webkit-animation:ambBreath 11s ease-in-out infinite;animation:ambBreath 11s ease-in-out infinite}
+.amb-l2{position:fixed;inset:0;z-index:1;pointer-events:none;will-change:opacity;
+  background:radial-gradient(ellipse 40% 55% at 5% 55%,rgba(8,52,16,.08),transparent 60%),
+  radial-gradient(ellipse 40% 55% at 95% 45%,rgba(8,52,16,.08),transparent 60%);
+  -webkit-animation:ambBreath 16s ease-in-out 7s infinite;animation:ambBreath 16s ease-in-out 7s infinite}
+
+/* ── Statische Vignette (einmalig, kein Reflow) ── */
+.vign{display:block!important;position:fixed;inset:0;z-index:3;pointer-events:none;
+  background:radial-gradient(ellipse 108% 108% at 50% 50%,
+    transparent 26%,rgba(0,0,0,.14) 55%,rgba(0,0,0,.52) 100%)}
+
+/* ── Title Shimmer: Lichtstreifen ── */
+@-webkit-keyframes titleShimmer{
+  0%  {-webkit-transform:translate3d(-220%,0,0) skewX(-16deg);transform:translate3d(-220%,0,0) skewX(-16deg)}
+  100%{-webkit-transform:translate3d(430%,0,0) skewX(-16deg);transform:translate3d(430%,0,0) skewX(-16deg)}}
+@keyframes titleShimmer{
+  0%  {-webkit-transform:translate3d(-220%,0,0) skewX(-16deg);transform:translate3d(-220%,0,0) skewX(-16deg)}
+  100%{-webkit-transform:translate3d(430%,0,0) skewX(-16deg);transform:translate3d(430%,0,0) skewX(-16deg)}}
+.board-title{overflow:hidden!important}
+.title-shim{position:absolute;top:-12%;left:0;width:38%;height:124%;pointer-events:none;z-index:2;
+  background:linear-gradient(90deg,transparent 0%,rgba(255,245,185,.22) 50%,transparent 100%);
+  will-change:transform;
+  -webkit-transform:translate3d(-220%,0,0) skewX(-16deg);transform:translate3d(-220%,0,0) skewX(-16deg);
+  -webkit-animation:titleShimmer 9s ease-in-out 4s infinite;animation:titleShimmer 9s ease-in-out 4s infinite}
+
+/* ── Topbar Gold-Sparkle ── */
+@-webkit-keyframes topSparkle{
+  0%  {-webkit-transform:translate3d(-100%,0,0);transform:translate3d(-100%,0,0)}
+  100%{-webkit-transform:translate3d(380%,0,0);transform:translate3d(380%,0,0)}}
+@keyframes topSparkle{
+  0%  {-webkit-transform:translate3d(-100%,0,0);transform:translate3d(-100%,0,0)}
+  100%{-webkit-transform:translate3d(380%,0,0);transform:translate3d(380%,0,0)}}
+.topbar-sparkle{position:absolute;bottom:0;left:0;width:30%;height:1.5px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(255,238,140,.55),transparent);
+  will-change:transform;
+  -webkit-animation:topSparkle 7s ease-in-out 2s infinite;animation:topSparkle 7s ease-in-out 2s infinite}
+
+/* ── CSS Gold-Partikel (kein Canvas) ── */
+@-webkit-keyframes gp0{0%{opacity:0;-webkit-transform:translate3d(0,0,0)}10%{opacity:.58}88%{opacity:.25}100%{opacity:0;-webkit-transform:translate3d(-1.3vw,-38vh,0)}}
+@keyframes gp0{0%{opacity:0;transform:translate3d(0,0,0)}10%{opacity:.58}88%{opacity:.25}100%{opacity:0;transform:translate3d(-1.3vw,-38vh,0)}}
+@-webkit-keyframes gp1{0%{opacity:0;-webkit-transform:translate3d(0,0,0)}10%{opacity:.62}88%{opacity:.28}100%{opacity:0;-webkit-transform:translate3d(1.0vw,-51vh,0)}}
+@keyframes gp1{0%{opacity:0;transform:translate3d(0,0,0)}10%{opacity:.62}88%{opacity:.28}100%{opacity:0;transform:translate3d(1.0vw,-51vh,0)}}
+@-webkit-keyframes gp2{0%{opacity:0;-webkit-transform:translate3d(0,0,0)}10%{opacity:.50}88%{opacity:.20}100%{opacity:0;-webkit-transform:translate3d(-0.7vw,-45vh,0)}}
+@keyframes gp2{0%{opacity:0;transform:translate3d(0,0,0)}10%{opacity:.50}88%{opacity:.20}100%{opacity:0;transform:translate3d(-0.7vw,-45vh,0)}}
+@-webkit-keyframes gp3{0%{opacity:0;-webkit-transform:translate3d(0,0,0)}10%{opacity:.55}88%{opacity:.22}100%{opacity:0;-webkit-transform:translate3d(1.4vw,-57vh,0)}}
+@keyframes gp3{0%{opacity:0;transform:translate3d(0,0,0)}10%{opacity:.55}88%{opacity:.22}100%{opacity:0;transform:translate3d(1.4vw,-57vh,0)}}
+@-webkit-keyframes gp4{0%{opacity:0;-webkit-transform:translate3d(0,0,0)}10%{opacity:.52}88%{opacity:.22}100%{opacity:0;-webkit-transform:translate3d(-1.1vw,-36vh,0)}}
+@keyframes gp4{0%{opacity:0;transform:translate3d(0,0,0)}10%{opacity:.52}88%{opacity:.22}100%{opacity:0;transform:translate3d(-1.1vw,-36vh,0)}}
+@-webkit-keyframes gp5{0%{opacity:0;-webkit-transform:translate3d(0,0,0)}10%{opacity:.60}88%{opacity:.26}100%{opacity:0;-webkit-transform:translate3d(0.8vw,-49vh,0)}}
+@keyframes gp5{0%{opacity:0;transform:translate3d(0,0,0)}10%{opacity:.60}88%{opacity:.26}100%{opacity:0;transform:translate3d(0.8vw,-49vh,0)}}
+.gp{position:fixed;bottom:0;border-radius:50%;background:rgba(201,168,76,.70);pointer-events:none;will-change:transform,opacity}
+
+/* ── Ken Burns: cinematic pan + zoom ── */
+@-webkit-keyframes kenBurns{
+  0%  {-webkit-transform:scale(1)    translate3d( 0,     0,    0);transform:scale(1)    translate3d( 0,     0,    0)}
+  40% {-webkit-transform:scale(1.04) translate3d(-0.4%,-0.6%,  0);transform:scale(1.04) translate3d(-0.4%,-0.6%,  0)}
+  100%{-webkit-transform:scale(1.08) translate3d( 0.6%,-1.4%,  0);transform:scale(1.08) translate3d( 0.6%,-1.4%,  0)}}
+@keyframes kenBurns{
+  0%  {-webkit-transform:scale(1)    translate3d( 0,     0,    0);transform:scale(1)    translate3d( 0,     0,    0)}
+  40% {-webkit-transform:scale(1.04) translate3d(-0.4%,-0.6%,  0);transform:scale(1.04) translate3d(-0.4%,-0.6%,  0)}
+  100%{-webkit-transform:scale(1.08) translate3d( 0.6%,-1.4%,  0);transform:scale(1.08) translate3d( 0.6%,-1.4%,  0)}}
+
+/* ── Land-Flash: kurzes Aufleuchten beim Landen ── */
+@-webkit-keyframes landFlash{0%{opacity:.18}100%{opacity:0}}
+@keyframes landFlash{0%{opacity:.18}100%{opacity:0}}
+.qc.landed::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:12;
+  background:rgba(255,248,190,.14);will-change:opacity;
+  -webkit-animation:landFlash .8s ease-out forwards;animation:landFlash .8s ease-out forwards}
+
+/* ── Breathe (verbessert, 3D-achse) ── */
+@-webkit-keyframes breathe{
+  0%,100%{-webkit-transform:scale(1)   translate3d(0,  0,  0);transform:scale(1)   translate3d(0,  0,  0)}
+  50%    {-webkit-transform:scale(1.016)translate3d(0,-0.3%,0);transform:scale(1.016)translate3d(0,-0.3%,0)}}
+@keyframes breathe{
+  0%,100%{-webkit-transform:scale(1)   translate3d(0,  0,  0);transform:scale(1)   translate3d(0,  0,  0)}
+  50%    {-webkit-transform:scale(1.016)translate3d(0,-0.3%,0);transform:scale(1.016)translate3d(0,-0.3%,0)}}
+
+/* ── Intro Logo ── */
+@-webkit-keyframes logoReveal{0%{opacity:0;-webkit-transform:scale(.94)}100%{opacity:1;-webkit-transform:none}}
+@keyframes logoReveal{0%{opacity:0;transform:scale(.94)}100%{opacity:1;transform:none}}
+@-webkit-keyframes tagReveal{from{opacity:0;-webkit-transform:translateY(1.6vh)}to{opacity:1;-webkit-transform:none}}
+@keyframes tagReveal{from{opacity:0;transform:translateY(1.6vh)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<!-- CSS Gold-Partikel -->
+<div class="gp" style="left:9%;width:2px;height:2px;-webkit-animation:gp0 11s ease-out 0s infinite;animation:gp0 11s ease-out 0s infinite"></div>
+<div class="gp" style="left:26%;width:3px;height:3px;-webkit-animation:gp1 9s ease-out 2.4s infinite;animation:gp1 9s ease-out 2.4s infinite"></div>
+<div class="gp" style="left:44%;width:2px;height:2px;-webkit-animation:gp2 13s ease-out 1.1s infinite;animation:gp2 13s ease-out 1.1s infinite"></div>
+<div class="gp" style="left:62%;width:3px;height:3px;-webkit-animation:gp3 8.5s ease-out 4.2s infinite;animation:gp3 8.5s ease-out 4.2s infinite"></div>
+<div class="gp" style="left:79%;width:2px;height:2px;-webkit-animation:gp4 12s ease-out 6.8s infinite;animation:gp4 12s ease-out 6.8s infinite"></div>
+<div class="gp" style="left:91%;width:2px;height:2px;-webkit-animation:gp5 10.5s ease-out 3.2s infinite;animation:gp5 10.5s ease-out 3.2s infinite"></div>
+<div class="amb-l1"></div>
+<div class="amb-l2"></div>
 
 <div class="rays"><div class="lr lr1"></div><div class="lr lr2"></div><div class="lr lr3"></div></div>
 <div class="vign"></div>
@@ -299,8 +394,9 @@ img[src*="Objekt%204%202"]{-webkit-transform:scaleX(-1);transform:scaleX(-1)}
 <div class="stage">
   <div class="topbar">
     <div class="brand">M A U L A N A</div>
-    <div class="board-title">Hauptgerichte</div>
+    <div class="board-title">Hauptgerichte<span class="title-shim" aria-hidden="true"></span></div>
     <div class="scene-prog" id="scProg"></div>
+    <div class="topbar-sparkle"></div>
     <div class="tb-right">
       <div class="tb-clock" id="clock">--:--</div>
       <div class="tb-date" id="ddate">---</div>
@@ -510,6 +606,13 @@ function shuffle(arr){
   return a;
 }
 function clearPending(){ pendingTimers.forEach(clearTimeout); pendingTimers=[]; }
+
+/* ── .landed Klasse für Ken Burns + Land-Flash ── */
+function addLanded(card, delay){
+  var t = setTimeout(function(){ card.classList.add('landed'); }, delay + 620);
+  pendingTimers.push(t);
+}
+
 
 /* progress bar that sweeps across topbar bottom */
 var progEl = document.getElementById('scProg');
