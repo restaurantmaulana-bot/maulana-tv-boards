@@ -89,8 +89,8 @@ body{font-family:'Jost',sans-serif;color:#f0ebe0;
   background:radial-gradient(ellipse 78% 70% at 50% 48%,rgba(10,30,14,.85) 0%,rgba(3,7,4,1) 100%)}
 .mv-img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;object-position:center center;display:block;
   image-rendering:-webkit-optimize-contrast;image-rendering:high-quality;
-  -webkit-filter:brightness(0.95) saturate(1.05));
-  filter:brightness(0.95) saturate(1.05))}
+  -webkit-filter:brightness(0.95) saturate(1.05);
+  filter:brightness(0.95) saturate(1.05)}
 .mv-img-area::after{content:'';position:absolute;bottom:5%;left:20%;right:20%;height:10%;
   background:radial-gradient(ellipse,rgba(180,80,0,.22) 0%,transparent 70%);opacity:0;pointer-events:none}
 .mv-nr-badge{position:absolute;top:.7vh;left:.65vw;z-index:2;
@@ -132,8 +132,8 @@ body{font-family:'Jost',sans-serif;color:#f0ebe0;
   background:radial-gradient(ellipse 78% 70% at 50% 48%,rgba(10,30,14,.85) 0%,rgba(3,7,4,1) 100%)}
 .qc-img{width:100%;height:100%;object-fit:contain;
   image-rendering:-webkit-optimize-contrast;image-rendering:high-quality;
-  -webkit-filter:brightness(0.95) saturate(1.05));
-  filter:brightness(0.95) saturate(1.05))}
+  -webkit-filter:brightness(0.95) saturate(1.05);
+  filter:brightness(0.95) saturate(1.05)}
 .qc-emoji{font-size:9.5vh;-webkit-filter:drop-shadow(0 10px 24px rgba(0,0,0,.8))}
 .qc-nr{position:absolute;top:.7vh;left:.65vw;z-index:2;
   background:rgba(0,0,0,.88);border:1.5px solid rgba(201,168,76,.7);
@@ -206,7 +206,7 @@ body{font-family:'Jost',sans-serif;color:#f0ebe0;
 </style>
 </head>
 <body>
-<!-- CSS Gold-Partikel -->
+<!-- Ambient -->
 <div class="amb-l1"></div>
 
 <div class="rays"></div>
@@ -435,7 +435,7 @@ function prebuildQuadScenes(){
       card.className='qc';
       card.style.cssText='width:'+cardW+';height:'+cardH+';-webkit-box-sizing:border-box;box-sizing:border-box;';
       var imgH=d.img
-        ?'<img src="'+d.img+'" alt="'+d.name+'" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;object-position:center center;display:block;-webkit-filter:brightness(0.95) saturate(1.05));filter:brightness(0.95) saturate(1.05))" loading="eager" decoding="async" onerror="this.style.display=\'none\'">'
+        ?'<img src="'+d.img+'" alt="'+d.name+'" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;object-position:center center;display:block;-webkit-filter:brightness(0.95) saturate(1.05);filter:brightness(0.95) saturate(1.05)" loading="eager" decoding="async" onerror="this.style.display=\'none\'">'
         :'<div class="qc-emoji">🔥</div>';
       card.innerHTML=
         '<div class="qc-img-wrap"><div class="qc-nr">'+d.nr+'</div>'+(d.label?'<div class="qc-label">'+d.label+'</div>':'')+imgH+'</div>'
@@ -640,7 +640,7 @@ function tick(){
   var M=['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
   document.getElementById('ddate').textContent=D[n.getDay()]+'  '+n.getDate()+'. '+M[n.getMonth()];
 }
-tick(); setInterval(tick,10000);
+tick(); setInterval(tick,60000);
 </script>
 </body>
 </html>
