@@ -174,7 +174,7 @@ canvas{position:fixed;inset:0;z-index:1;pointer-events:none}
 .col-icon{display:none}
 .col-name{
   font-family:'Jost',sans-serif;font-weight:800;
-  font-size:1.45vw;letter-spacing:.12em;text-transform:uppercase;
+  font-size:1.75vw;letter-spacing:.12em;text-transform:uppercase;
   color:rgba(232,197,106,.95);line-height:1;
   padding-left:.4vw;
 }
@@ -324,8 +324,9 @@ canvas{position:fixed;inset:0;z-index:1;pointer-events:none}
 
 /* ── FIRNEE BILDWECHSEL ── */
 .firnee-wrap{position:relative}
-.firnee-wrap .dc-img{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
-  max-width:88%;max-height:88%;transition:opacity 1s ease}
+.firnee-wrap .dc-img{position:absolute;top:0;left:0;width:100%;height:100%;
+  object-fit:contain;max-width:none;max-height:none;transform:none;
+  transition:opacity 1s ease}
 .firnee-a{opacity:1}
 .firnee-b{opacity:0}
 .firnee-wrap.show-b .firnee-a{opacity:0}
