@@ -42,7 +42,8 @@
   animation:tagReveal 1.2s cubic-bezier(.25,.46,.45,.94) 1.8s both}
 
 /* ── PROGRESS BAR ── */
-.scene-prog{position:absolute;bottom:0;left:0;height:1.5px;width:0%;pointer-events:none;
+.scene-prog{position:absolute;bottom:0;left:0;height:1.5px;width:100%;pointer-events:none;
+  -webkit-transform:scaleX(0);transform:scaleX(0);-webkit-transform-origin:left center;transform-origin:left center;
   background:linear-gradient(90deg,transparent,#c9a84c 35%,#f2df82 65%,transparent)}
 
 /* ── WILL-CHANGE für GPU ── */
@@ -583,11 +584,10 @@ tick(); setInterval(tick, 60000);
     intro.classList.add('hide');
     if(prog){
       prog.style.webkitTransition='none'; prog.style.transition='none';
-      prog.style.width='0%';
+      prog.style.webkitTransform='scaleX(0)'; prog.style.transform='scaleX(0)';
       requestAnimationFrame(function(){ requestAnimationFrame(function(){
-        prog.style.webkitTransition='width 999999ms linear';
-        prog.style.transition='width 999999ms linear';
-        prog.style.width='100%';
+        prog.style.webkitTransition='-webkit-transform 999999ms linear'; prog.style.transition='transform 999999ms linear';
+        prog.style.webkitTransform='scaleX(1)'; prog.style.transform='scaleX(1)';
       }); });
     }
   }, 4000);

@@ -75,7 +75,8 @@ body{font-family:'Jost',sans-serif;color:#f0ebe0;
 .topbar::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;
   background:linear-gradient(90deg,transparent,rgba(201,168,76,.4) 30%,rgba(237,216,122,.6) 50%,rgba(201,168,76,.4) 70%,transparent)}
 /* progress line */
-.scene-prog{position:absolute;bottom:0;left:0;height:1.5px;width:0%;pointer-events:none;
+.scene-prog{position:absolute;bottom:0;left:0;height:1.5px;width:100%;pointer-events:none;
+  -webkit-transform:scaleX(0);transform:scaleX(0);-webkit-transform-origin:left center;transform-origin:left center;
   background:linear-gradient(90deg,transparent,#c9a84c 35%,#f2df82 65%,transparent)}
 .brand{font-family:'Cormorant Garamond',serif;font-size:1.0vw;letter-spacing:.55em;
   text-transform:uppercase;color:rgba(201,168,76,.45);font-weight:600;font-style:italic}
@@ -541,12 +542,11 @@ function addLanded(card, delay){
 /* progress bar that sweeps across topbar bottom */
 var progEl = document.getElementById('scProg');
 function startProgress(ms){
-  progEl.style.webkitTransition = 'none'; progEl.style.transition='none';
-  progEl.style.width = '0%';
+  progEl.style.webkitTransition='none'; progEl.style.transition='none';
+  progEl.style.webkitTransform='scaleX(0)'; progEl.style.transform='scaleX(0)';
   requestAnimationFrame(function(){ requestAnimationFrame(function(){
-    progEl.style.webkitTransition = 'width '+ms+'ms linear';
-    progEl.style.transition = 'width '+ms+'ms linear';
-    progEl.style.width = '100%';
+    progEl.style.webkitTransition='-webkit-transform '+ms+'ms linear'; progEl.style.transition='transform '+ms+'ms linear';
+    progEl.style.webkitTransform='scaleX(1)'; progEl.style.transform='scaleX(1)';
   }); });
 }
 
