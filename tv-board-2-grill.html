@@ -192,25 +192,39 @@ body{font-family:'Jost',sans-serif;color:#f0ebe0;
 .mv-grid-4 .mv-bar{padding:.7vh 1.1vw .9vh}
 .mv-grid-4 .mv-sub{font-size:.95vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-/* Gerichte bewegen sich leicht an ihrem Platz (Endlosschleife) */
-@-webkit-keyframes dishDrift{
-  0%  {-webkit-transform:scale(1)    translate3d(0,0,0)        rotate(0deg)}
-  50% {-webkit-transform:scale(1.045) translate3d(.6%,-1.2%,0) rotate(.6deg)}
-  100%{-webkit-transform:scale(1)    translate3d(0,0,0)        rotate(0deg)}}
-@keyframes dishDrift{
-  0%  {transform:scale(1)     translate3d(0,0,0)       rotate(0deg)}
-  50% {transform:scale(1.045) translate3d(.6%,-1.2%,0) rotate(.6deg)}
-  100%{transform:scale(1)     translate3d(0,0,0)       rotate(0deg)}}
-.mv-card .mv-img{will-change:transform;
-  -webkit-animation:dishDrift 9s ease-in-out infinite;animation:dishDrift 9s ease-in-out infinite}
-.mv-card:nth-child(2) .mv-img{-webkit-animation-delay:-1s;animation-delay:-1s;-webkit-animation-direction:reverse;animation-direction:reverse}
-.mv-card:nth-child(3) .mv-img{-webkit-animation-delay:-2s;animation-delay:-2s}
-.mv-card:nth-child(4) .mv-img{-webkit-animation-delay:-3s;animation-delay:-3s;-webkit-animation-direction:reverse;animation-direction:reverse}
-.mv-card:nth-child(5) .mv-img{-webkit-animation-delay:-4s;animation-delay:-4s}
-.mv-card:nth-child(6) .mv-img{-webkit-animation-delay:-5s;animation-delay:-5s;-webkit-animation-direction:reverse;animation-direction:reverse}
-.mv-card:nth-child(7) .mv-img{-webkit-animation-delay:-6s;animation-delay:-6s}
-.mv-card:nth-child(8) .mv-img{-webkit-animation-delay:-7s;animation-delay:-7s;-webkit-animation-direction:reverse;animation-direction:reverse}
-.mv-card:nth-child(9) .mv-img{-webkit-animation-delay:-8s;animation-delay:-8s}
+/* ── Animation wie Board 1: gestaffelter Einstieg + Spotlight, das durch die Gerichte wandert ── */
+@-webkit-keyframes imgFloat{
+  0%  {-webkit-transform:translate3d(0,0,0) scale(1.08);transform:translate3d(0,0,0) scale(1.08)}
+  50% {-webkit-transform:translate3d(0,-5px,0) scale(1.09);transform:translate3d(0,-5px,0) scale(1.09)}
+  100%{-webkit-transform:translate3d(0,0,0) scale(1.08);transform:translate3d(0,0,0) scale(1.08)}}
+@keyframes imgFloat{
+  0%  {transform:translate3d(0,0,0) scale(1.08)}
+  50% {transform:translate3d(0,-5px,0) scale(1.09)}
+  100%{transform:translate3d(0,0,0) scale(1.08)}}
+@-webkit-keyframes namePulse{0%,100%{-webkit-transform:translateX(0)}50%{-webkit-transform:translateX(4px)}}
+@keyframes namePulse{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+.mv-card{
+  -webkit-transition:opacity .6s cubic-bezier(.22,1,.36,1),-webkit-transform .6s cubic-bezier(.22,1,.36,1),border-color .4s,box-shadow .4s;
+  transition:opacity .6s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1),border-color .4s,box-shadow .4s}
+.mv-bar{-webkit-transition:background .4s,box-shadow .4s;transition:background .4s,box-shadow .4s}
+.mv-name,.mv-sub{-webkit-transition:color .4s,text-shadow .4s;transition:color .4s,text-shadow .4s}
+.mv-nr-badge{-webkit-transition:background .4s,color .4s,border-color .4s,box-shadow .4s;transition:background .4s,color .4s,border-color .4s,box-shadow .4s}
+.mv-img{-webkit-transition:-webkit-filter .4s;transition:filter .4s}
+/* Highlight (wie Board 1 Getränke) */
+.mv-card.lit{border-color:rgba(255,225,130,.9);
+  box-shadow:0 6px 24px rgba(0,0,0,.75),0 0 0 1px rgba(232,197,106,.45),0 0 1.6vw rgba(255,225,130,.3)}
+.mv-card.lit .mv-bar{
+  background:linear-gradient(90deg,rgba(201,168,76,.30),rgba(201,168,76,.12) 55%,rgba(201,168,76,.04)),linear-gradient(180deg,rgba(3,8,4,1),rgba(2,6,3,1));
+  box-shadow:inset .3vw 0 0 rgba(255,225,130,.95)}
+.mv-card.lit .mv-nr-badge{background:linear-gradient(135deg,#e8c56a,#ffe8a0);color:#0a1a0e;
+  border-color:rgba(255,240,160,.9);box-shadow:0 0 1vw rgba(255,225,130,.55)}
+.mv-card.lit .mv-name{color:#fff6d6;text-shadow:0 0 1.2vw rgba(255,225,130,.6);
+  -webkit-animation:namePulse 2.8s ease-in-out infinite;animation:namePulse 2.8s ease-in-out infinite}
+.mv-card.lit .mv-sub{color:rgba(232,197,106,.95)}
+.mv-card.lit .mv-price{-webkit-filter:brightness(1.4) drop-shadow(0 0 .6vw rgba(255,225,130,.5));filter:brightness(1.4) drop-shadow(0 0 .6vw rgba(255,225,130,.5))}
+.mv-card.lit .mv-img{will-change:transform;
+  -webkit-filter:brightness(1.05) saturate(1.1);filter:brightness(1.05) saturate(1.1);
+  -webkit-animation:imgFloat 3.5s ease-in-out infinite;animation:imgFloat 3.5s ease-in-out infinite}
 
 /* Ken Burns Slim: 2 Keyframes, scale max 1.07, 20s, forwards */
 @-webkit-keyframes kenBurns{
@@ -429,7 +443,8 @@ function buildMainView(){
     var c=document.createElement('div');
     c.className='mv-card';
     c.style.opacity='0';
-    c.style.transform='translateY(1.5vh)';
+    c.style.webkitTransform='translateX(-18px)';
+    c.style.transform='translateX(-18px)';
     var imgContent=d.img
       ? '<img class="mv-img" src="'+d.img+'" alt="" loading="eager" onerror="var ph=document.createElement(\'div\');ph.className=\'mv-no-img\';ph.innerHTML=\'<div class=\\\'mv-no-img-icon\\\'>🔥</div><div class=\\\'mv-no-img-label\\\'>Bald verfügbar</div>\';this.replaceWith(ph)">'
       : '<div class="mv-no-img"><div class="mv-no-img-icon">🔥</div><div class="mv-no-img-label">Bald verfügbar</div></div>';
@@ -604,11 +619,30 @@ function triggerCardEntry(slideIdx){
   var grid=document.getElementById('mvGrid'+slideIdx);
   if(!grid) return;
   var cards=[].slice.call(grid.children);
+  /* gestaffelt wie Board 1 (350 ms + 90 ms pro Spalte + 55 ms pro Reihe) */
   cards.forEach(function(card,i){
-    card.style.webkitTransitionDelay=(i*40)+'ms'; card.style.transitionDelay=(i*40)+'ms';
+    var d=350+(i%3)*90+Math.floor(i/3)*55;
+    card.style.webkitTransitionDelay=d+'ms'; card.style.transitionDelay=d+'ms';
     card.style.opacity='1';
-    card.style.transform='none';
+    card.style.webkitTransform='none'; card.style.transform='none';
   });
+  /* Verzögerung danach entfernen, damit das Spotlight sofort reagiert */
+  pendingTimers.push(setTimeout(function(){
+    cards.forEach(function(card){ card.style.webkitTransitionDelay=''; card.style.transitionDelay=''; });
+  },1600));
+}
+
+/* ── SPOTLIGHT wie Board 1: alle 2,6 s wird das nächste Gericht hervorgehoben ── */
+function startSpotlight(){
+  var cards=[].slice.call(document.querySelectorAll('#mvGrid0 .mv-card')), idx=0;
+  if(!cards.length) return;
+  function next(){
+    cards.forEach(function(c){ c.classList.remove('lit'); });
+    cards[idx].classList.add('lit');
+    idx=(idx+1)%cards.length;
+    setTimeout(next,2600);
+  }
+  setTimeout(next,1800);
 }
 
 function triggerCardExit(slideIdx){
@@ -637,16 +671,11 @@ function showMainView(){
   introEl.className='intro-scene';
   mainViewEl.className='main-view show';
   updDots(-1);
-  startProgress(SLIDE_DUR);
+  /* wie Board 1: Fortschrittsbalken läuft ganz langsam, kein 20-s-Neuaufbau mehr */
+  startProgress(999999);
 
   activateSlide(0);
-
-  var tLastExit=setTimeout(function(){ triggerCardExit(0); },MAIN_DUR-580);
-  pendingTimers.push(tLastExit);
-
-  /* Zweite Slide (Quad-Szene) entfernt — Hauptansicht läuft in Schleife */
-  var t2=setTimeout(showMainView,MAIN_DUR);
-  pendingTimers.push(t2);
+  startSpotlight();
 }
 
 (function(){
