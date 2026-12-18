@@ -425,29 +425,29 @@ var quadSceneEls={};
 function prebuildQuadScenes(){
   SCENES.forEach(function(sc,si){
     if(sc.type!=='quad') return;
-    var n=sc.dishes.length;
-    var cols=n<=4?n:n<=5?5:n<=8?4:3;
-    var rows=n<=5?1:n<=8?2:3;
-    var cardW='calc('+(100/cols).toFixed(2)+'% - .6vw)';
-    var cardH=rows===1?'calc(100% - .8vh)':rows===2?'calc(50% - .4vh)':'calc(33.33% - .54vh)';
     var grid=document.createElement('div');
     grid.className='quad-grid-pre';
-    grid.style.cssText='position:absolute;top:0;left:0;right:0;bottom:0;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;gap:.8vh .6vw;padding:1.0vh 1.4vw;opacity:0;pointer-events:none;-webkit-box-sizing:border-box;box-sizing:border-box';
-    sc.dishes.forEach(function(d){
-      var card=document.createElement('div');
-      card.className='qc';
-      card.style.cssText='width:'+cardW+';height:'+cardH+';-webkit-box-sizing:border-box;box-sizing:border-box;';
-      var fit=d.imgFit||'contain';
-      var sc=d.imgScale||'100%';
-      var pad=sc==='100%'?'0':'calc((100% - '+sc+') / 2)';
-      var imgH=d.img
-        ?'<img src="'+d.img+'" alt="'+d.name+'" style="position:absolute;top:'+pad+';left:'+pad+';width:'+sc+';height:'+sc+';object-fit:'+fit+';object-position:center center;display:block;-webkit-filter:brightness(0.95) saturate(1.05);filter:brightness(0.95) saturate(1.05)" loading="eager" decoding="async" onerror="this.style.display=\'none\'">'
-        :'<div class="qc-emoji">🔥</div>';
-      card.innerHTML=
-        '<div class="qc-img-wrap"><div class="qc-nr">'+d.nr+'</div>'+(d.label?'<div class="qc-label">'+d.label+'</div>':'')+imgH+'</div>'
-        +'<div class="qc-info"><div class="qc-top-row"><div class="qc-name">'+d.name+'</div><div class="qc-price">'+d.price+'</div></div><div class="qc-sub">'+d.sub+'</div></div>';
-      grid.appendChild(card);
-    });
+    grid.style.cssText='position:absolute;top:0;left:0;right:0;bottom:0;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;gap:.35vh;padding:.7vh 1.4vw .7vh;opacity:0;pointer-events:none;-webkit-box-sizing:border-box;box-sizing:border-box';
+    function mkRow(dishes){
+      var row=document.createElement('div');
+      row.style.cssText='-webkit-flex:1;flex:1;min-height:0;display:-webkit-flex;display:flex;gap:.6vw;-webkit-justify-content:center;justify-content:center';
+      dishes.forEach(function(d){
+        var card=document.createElement('div');
+        card.className='qc';
+        card.style.cssText='-webkit-flex:0 0 calc((100% - 1.8vw) / 4);flex:0 0 calc((100% - 1.8vw) / 4);min-width:0;height:100%;-webkit-box-sizing:border-box;box-sizing:border-box;';
+        var imgSc=d.imgScale||'100%';
+        var pad=imgSc==='100%'?'0':'calc((100% - '+imgSc+') / 2)';
+        var imgH=d.img
+          ?'<img src="'+d.img+'" alt="'+d.name+'" style="position:absolute;top:'+pad+';left:'+pad+';width:'+imgSc+';height:'+imgSc+';object-fit:contain;object-position:center center;display:block;-webkit-filter:brightness(0.95) saturate(1.05);filter:brightness(0.95) saturate(1.05)" loading="eager" decoding="async" onerror="this.style.display=\'none\'">'
+          :'<div class="qc-emoji">🔥</div>';
+        card.innerHTML='<div class="qc-img-wrap"><div class="qc-nr">'+d.nr+'</div>'+(d.label?'<div class="qc-label">'+d.label+'</div>':'')+imgH+'</div>'
+          +'<div class="qc-info"><div class="qc-top-row"><div class="qc-name">'+d.name+'</div><div class="qc-price">'+d.price+'</div></div><div class="qc-sub">'+d.sub+'</div></div>';
+        row.appendChild(card);
+      });
+      return row;
+    }
+    grid.appendChild(mkRow(sc.dishes.slice(0,4)));
+    grid.appendChild(mkRow(sc.dishes.slice(4)));
     document.getElementById('quadArea').appendChild(grid);
     quadSceneEls[si]=grid;
   });
@@ -461,9 +461,8 @@ function showQuadScene(sceneIdx){
   grid.style.webkitTransition='none'; grid.style.transition='none';
   grid.style.opacity='1'; grid.style.pointerEvents='auto';
   var choreo=pickQC();
-  var _all=[].slice.call(grid.children);
-  var seps=_all.filter(function(el){return el.getAttribute('data-sep');});
-  var cards=_all.filter(function(el){return !el.getAttribute('data-sep');});
+  var seps=[].slice.call(grid.querySelectorAll('[data-sep]'));
+  var cards=[].slice.call(grid.querySelectorAll('.qc'));
   seps.forEach(function(s){s.style.webkitTransition='none';s.style.transition='none';s.style.opacity='0';s.style.webkitTransform='none';s.style.transform='none';});
   cards.forEach(function(card,i){
     card.classList.remove('landed');
@@ -497,9 +496,8 @@ function showQuadScene(sceneIdx){
 
 function hideQuadScene(sceneIdx){
   var grid=quadSceneEls[sceneIdx]; if(!grid) return;
-  var _all2=[].slice.call(grid.children);
-  var seps=_all2.filter(function(el){return el.getAttribute('data-sep');});
-  var cards=_all2.filter(function(el){return !el.getAttribute('data-sep');});
+  var seps=[].slice.call(grid.querySelectorAll('[data-sep]'));
+  var cards=[].slice.call(grid.querySelectorAll('.qc'));
   seps.forEach(function(s){s.style.webkitTransition='opacity 220ms ease';s.style.transition='opacity 220ms ease';s.style.opacity='0';});
   var n=cards.length;
   cards.forEach(function(card,i){
