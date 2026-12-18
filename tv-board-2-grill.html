@@ -220,6 +220,7 @@ body{font-family:'Jost',sans-serif;color:#f0ebe0;
 
 <div id="preloader" style="position:fixed;z-index:-1;overflow:hidden;width:1px;height:1px">
 <img src="images/objekt_2.webp" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" loading="eager" decoding="async" fetchpriority="high" alt="">
+<img src="images/mix_grill_4.webp" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" loading="eager" decoding="async" fetchpriority="high" alt="">
 <img src="fotos_aa/Objekt_4_4_nobg.webp" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" loading="eager" decoding="async" fetchpriority="high" alt="">
 <img src="images/chicken_wings.webp" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" loading="eager" decoding="async" fetchpriority="high" alt="">
 <img src="images/haehnchenfluegelx15.webp" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" loading="eager" decoding="async" fetchpriority="high" alt="">
@@ -258,6 +259,7 @@ body{font-family:'Jost',sans-serif;color:#f0ebe0;
 var ALL_DISHES=[
   /* Reihenfolge wie Speisekarte-PDF (aufsteigende Nummern) */
   { nr:'13', name:'Mix Grill',       sub:'4 Lamm · 4 Hähnchen · 4 Flügel · 2 Koteletts · Reis',   price:'34,99 €', img:'images/objekt_2.webp',            label:'2 Personen', imgScale:'118%' },
+  { nr:'14', name:'Mix Grill',       sub:'8 Lamm · 8 Hähnchen · 8 Flügel · 4 Koteletts · Reis',   price:'66,99 €', img:'images/mix_grill_4.webp',         label:'4 Personen' },
   { nr:'15', name:'Hähnchenflügel',  sub:'Knusprig · Mit Salat · Pommes oder Reis',                 price:'13,99 €', img:'images/haehnchenfluegelx15.webp',  label:null },
   { nr:'16', name:'Lamm Tikka',      sub:'Zartes Lammfleisch am Spieß · Mit Reis & Salat',          price:'16,99 €', img:'images/objekt_4.webp',             label:null },
   { nr:'17', name:'Kubida Kabab',    sub:'Hackfleisch-Spieß · Rind & Lamm · Pommes oder Reis',      price:'14,99 €', img:'images/objekt_7.webp',             label:null },
@@ -432,13 +434,17 @@ function prebuildQuadScenes(){
     var grid=document.createElement('div');
     grid.className='quad-grid-pre';
     grid.style.cssText='position:absolute;top:0;left:0;right:0;bottom:0;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;gap:.35vh;padding:.7vh 1.4vw .7vh;opacity:0;pointer-events:none;-webkit-box-sizing:border-box;box-sizing:border-box';
+    var total=sc.dishes.length;
+    var cols=total<=4?total:total<=6?3:total<=8?4:3;
+    var colGapVw=(cols-1)*0.6;
+    var cardW='calc((100% - '+colGapVw.toFixed(1)+'vw) / '+cols+')';
     function mkRow(dishes){
       var row=document.createElement('div');
       row.style.cssText='-webkit-flex:1;flex:1;min-height:0;display:-webkit-flex;display:flex;gap:.6vw;-webkit-justify-content:center;justify-content:center';
       dishes.forEach(function(d){
         var card=document.createElement('div');
         card.className='qc';
-        card.style.cssText='-webkit-flex:0 0 calc((100% - 1.8vw) / 4);flex:0 0 calc((100% - 1.8vw) / 4);min-width:0;height:100%;-webkit-box-sizing:border-box;box-sizing:border-box;';
+        card.style.cssText='-webkit-flex:0 0 '+cardW+';flex:0 0 '+cardW+';min-width:0;height:100%;-webkit-box-sizing:border-box;box-sizing:border-box;';
         var imgSc=d.imgScale||'100%';
         var pad=imgSc==='100%'?'0':'calc((100% - '+imgSc+') / 2)';
         var imgH=d.img
@@ -450,8 +456,8 @@ function prebuildQuadScenes(){
       });
       return row;
     }
-    grid.appendChild(mkRow(sc.dishes.slice(0,4)));
-    grid.appendChild(mkRow(sc.dishes.slice(4)));
+    var rows=Math.ceil(total/cols);
+    for(var r=0;r<rows;r++) grid.appendChild(mkRow(sc.dishes.slice(r*cols,(r+1)*cols)));
     document.getElementById('quadArea').appendChild(grid);
     quadSceneEls[si]=grid;
   });
