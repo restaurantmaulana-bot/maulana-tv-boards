@@ -380,6 +380,24 @@ canvas{position:fixed;inset:0;z-index:1;pointer-events:none}
 .sh-title{font-size:2.0vw;letter-spacing:.12em}
 .sh-size{font-size:1.55vw;min-width:4.8vw}
 .sh-price{font-size:1.8vw}
+/* Nummern wie Speisekarte-PDF (49–52) */
+.sh-row{align-items:center}
+.sh-nr{width:2vw;height:2vw;font-size:.9vw}
+.dc-head{display:flex;align-items:center;gap:.7vw}
+/* Getränke: Schrift minimal größer */
+.dr-name{font-size:1.62vw}
+.dr-sub{font-size:1.0vw}
+.dr-price{font-size:1.42vw}
+/* Getränke: Highlight beim Bildwechsel deutlich sichtbar */
+.dr{position:relative;transition:background .4s,box-shadow .4s}
+.dr.lit{
+  background:linear-gradient(90deg,rgba(201,168,76,.30),rgba(201,168,76,.12) 55%,rgba(201,168,76,.04));
+  box-shadow:inset .3vw 0 0 rgba(255,225,130,.95),inset 0 0 0 1px rgba(232,197,106,.45)}
+.dr.lit .dr-nr{background:linear-gradient(135deg,var(--gl),var(--gw));color:#0a1a0e;
+  border-color:rgba(255,240,160,.9);box-shadow:0 0 1vw rgba(255,225,130,.55)}
+.dr.lit .dr-name{color:#fff6d6;text-shadow:0 0 1.2vw rgba(255,225,130,.6)}
+.dr.lit .dr-sub{color:rgba(232,197,106,.95)}
+.dr.lit .dr-price{filter:brightness(1.4) drop-shadow(0 0 .6vw rgba(255,225,130,.5))}
 </style>
 </head>
 <body>
@@ -475,16 +493,19 @@ canvas{position:fixed;inset:0;z-index:1;pointer-events:none}
           <div class="sh-sub">Afghani Eis · Kardamom · Pistazien</div>
           <div class="sh-divider"></div>
           <div class="sh-row">
+            <span class="dr-nr sh-nr">49</span>
             <span class="sh-size">Small</span>
             <span class="sh-sep">·</span>
             <span class="sh-price">5,50 €</span>
           </div>
           <div class="sh-row">
+            <span class="dr-nr sh-nr">50</span>
             <span class="sh-size">Mittel</span>
             <span class="sh-sep">·</span>
             <span class="sh-price">6,50 €</span>
           </div>
           <div class="sh-row">
+            <span class="dr-nr sh-nr">51</span>
             <span class="sh-size">Groß</span>
             <span class="sh-sep">·</span>
             <span class="sh-price">7,90 €</span>
@@ -498,7 +519,7 @@ canvas{position:fixed;inset:0;z-index:1;pointer-events:none}
           <img class="dc-img firnee-b" src="fotos_aa/firnee_gruen.webp" alt="Firnee grün" loading="eager">
         </div>
         <div class="dc-info">
-          <div class="dc-name">Firnee</div>
+          <div class="dc-head"><span class="dr-nr">52</span><div class="dc-name">Firnee</div></div>
           <div class="dc-sub">Afghani Milchpudding · Rosenwasser</div>
           <div class="dc-price">5,50 €</div>
         </div>
