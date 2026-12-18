@@ -187,6 +187,31 @@ body{font-family:'Jost',sans-serif;color:#f0ebe0;
   background:radial-gradient(ellipse 65% 50% at 50% 100%,rgba(201,165,28,.045),transparent 65%)}
 .amb-l2{display:none}
 
+/* Hauptansicht: 3×3 für alle 9 Gerichte (zweite Slide entfernt) */
+.mv-grid-4 .mv-card{width:calc(33.333% - .4vw);height:calc(33.333% - .54vh)}
+.mv-grid-4 .mv-bar{padding:.7vh 1.1vw .9vh}
+.mv-grid-4 .mv-sub{font-size:.95vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Gerichte bewegen sich leicht an ihrem Platz (Endlosschleife) */
+@-webkit-keyframes dishDrift{
+  0%  {-webkit-transform:scale(1)    translate3d(0,0,0)        rotate(0deg)}
+  50% {-webkit-transform:scale(1.045) translate3d(.6%,-1.2%,0) rotate(.6deg)}
+  100%{-webkit-transform:scale(1)    translate3d(0,0,0)        rotate(0deg)}}
+@keyframes dishDrift{
+  0%  {transform:scale(1)     translate3d(0,0,0)       rotate(0deg)}
+  50% {transform:scale(1.045) translate3d(.6%,-1.2%,0) rotate(.6deg)}
+  100%{transform:scale(1)     translate3d(0,0,0)       rotate(0deg)}}
+.mv-card .mv-img{will-change:transform;
+  -webkit-animation:dishDrift 9s ease-in-out infinite;animation:dishDrift 9s ease-in-out infinite}
+.mv-card:nth-child(2) .mv-img{-webkit-animation-delay:-1s;animation-delay:-1s;-webkit-animation-direction:reverse;animation-direction:reverse}
+.mv-card:nth-child(3) .mv-img{-webkit-animation-delay:-2s;animation-delay:-2s}
+.mv-card:nth-child(4) .mv-img{-webkit-animation-delay:-3s;animation-delay:-3s;-webkit-animation-direction:reverse;animation-direction:reverse}
+.mv-card:nth-child(5) .mv-img{-webkit-animation-delay:-4s;animation-delay:-4s}
+.mv-card:nth-child(6) .mv-img{-webkit-animation-delay:-5s;animation-delay:-5s;-webkit-animation-direction:reverse;animation-direction:reverse}
+.mv-card:nth-child(7) .mv-img{-webkit-animation-delay:-6s;animation-delay:-6s}
+.mv-card:nth-child(8) .mv-img{-webkit-animation-delay:-7s;animation-delay:-7s;-webkit-animation-direction:reverse;animation-direction:reverse}
+.mv-card:nth-child(9) .mv-img{-webkit-animation-delay:-8s;animation-delay:-8s}
+
 /* Ken Burns Slim: 2 Keyframes, scale max 1.07, 20s, forwards */
 @-webkit-keyframes kenBurns{
   0%  {-webkit-transform:scale(1)    translate3d(0,    0,   0);transform:scale(1)    translate3d(0,    0,   0)}
@@ -619,17 +644,8 @@ function showMainView(){
   var tLastExit=setTimeout(function(){ triggerCardExit(0); },MAIN_DUR-580);
   pendingTimers.push(tLastExit);
 
-  var t2=setTimeout(function(){
-    mainViewEl.className='main-view';
-    var el=document.getElementById('mvSlide0');
-    if(el) el.className='mv-slide';
-    setTimeout(function(){
-      cur=0;
-      showScene(cur);
-      var next=(SCENES[cur].type==='intro')?INTRO_DUR:QUAD_DUR;
-      setTimeout(exitAndAdvance,next);
-    },200);
-  },MAIN_DUR);
+  /* Zweite Slide (Quad-Szene) entfernt — Hauptansicht läuft in Schleife */
+  var t2=setTimeout(showMainView,MAIN_DUR);
   pendingTimers.push(t2);
 }
 
@@ -664,8 +680,11 @@ function tick(){
 tick(); setInterval(tick,60000);
 </script>
 <!-- ═══ LOGO-SYNC (Boards 1–4) ═══
-     Uhrzeit-gesteuert: die Boards zeigen das Logo nacheinander, nie gleichzeitig.
-     Alle 2,5 Min. erscheint das Logo auf genau EINEM Board → jedes Board alle 10 Min. -->
+     Uhrzeit-gesteuert, an die Öffnungszeiten (täglich 11:00–00:00) angepasst.
+     Die Boards zeigen das Logo nacheinander, nie gleichzeitig.
+     Stoßzeiten (12–14, 18–22 Uhr): Logo alle 5 Min. an der Wand → jedes Board alle 20 Min.
+     Ruhige Zeiten (11–12, 14–18, 22–24 Uhr): alle 2,5 Min. → jedes Board alle 10 Min.
+     Geschlossen (00–11 Uhr): alle 1 Min. → jedes Board alle 4 Min. (Schaufenster-Modus) -->
 <style>
 .lsync{position:fixed;top:0;left:0;right:0;bottom:0;z-index:9999;pointer-events:none;
   display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;
@@ -716,33 +735,34 @@ tick(); setInterval(tick,60000);
 </div>
 <script>
 (function(){
-  var BOARD   = 2;     /* dieses Board: 1–4 */
-  var BOARDS  = 4;
-  var SLOT    = 150000;        /* 2,5 Min. zwischen zwei Logo-Auftritten an der Wand */
-  var SHOW    = 7000;          /* Logo sichtbar (ms) */
-  var CYCLE   = SLOT * BOARDS; /* 10 Min. – jedes Board einmal */
-  var OFFSET  = (BOARD - 1) * SLOT;
+  var BOARD  = 2;   /* dieses Board: 1–4 */
+  var BOARDS = 4;
+  var SHOW   = 7000;    /* Logo sichtbar (ms) */
+  /* Abstand zwischen zwei Logo-Auftritten an der Wand, je nach Uhrzeit */
+  function slotFor(h){
+    if((h>=12 && h<14) || (h>=18 && h<22)) return 300000; /* Stoßzeit: 5 Min.   */
+    if(h>=11)                              return 150000; /* ruhig:    2,5 Min. */
+    return 60000;                                         /* geschlossen: 1 Min. */
+  }
   var el = document.getElementById('lsync');
   if(!el) return;
-  function msToNext(){
-    var pos = (Date.now() - OFFSET) % CYCLE;
-    if(pos < 0) pos += CYCLE;
-    return pos === 0 ? 0 : CYCLE - pos;
-  }
-  function show(){
+  var lastKey = '';
+  function tick(){
+    var n = new Date();
+    var t = ((n.getHours()*60 + n.getMinutes())*60 + n.getSeconds())*1000 + n.getMilliseconds();
+    var slot = slotFor(n.getHours());
+    var idx  = Math.floor(t / slot);
+    if(idx % BOARDS !== BOARD - 1) return;
+    if(t - idx*slot > 1500) return;           /* nur zu Beginn des eigenen Slots starten */
+    var key = n.toDateString() + '|' + slot + '|' + idx;
+    if(key === lastKey) return;
+    lastKey = key;
     el.className = 'lsync';
-    void el.offsetWidth;            /* Animationen neu starten */
+    void el.offsetWidth;                      /* Animationen neu starten */
     el.className = 'lsync on';
     setTimeout(function(){ el.className = 'lsync'; }, SHOW);
-    setTimeout(schedule, SHOW + 2000);
   }
-  function schedule(){
-    var wait = msToNext();
-    /* kurze Abstände neu prüfen, damit TV-Timer nicht driften */
-    if(wait > 60000){ setTimeout(schedule, wait - 30000); return; }
-    setTimeout(show, wait);
-  }
-  schedule();
+  setInterval(tick, 500);
 })();
 </script>
 </body>
