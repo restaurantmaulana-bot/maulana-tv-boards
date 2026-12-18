@@ -372,7 +372,7 @@ var ALL_DISHES=[
   { nr:'36', name:'Bamya',          sub:'Okraschoten · Tomaten · Afghani',      price:'8,99 €',  img:'images/bamya.webp'              },
   /* ── Slide 2: Gemüse & Besonderes (Reihe 2) ── */
   { nr:'37', name:'Sabzi Palak',    sub:'Blatt-Spinat · Gewürze · Kräuter',     price:'7,99 €',  img:'images/sabzi_palak.webp'        },
-  { nr:'33', name:'Pacha',           sub:'Schafsfuß · herzhafte Brühe',          price:'9,99 €',  img:'images/pacha.webp', imgFit:'cover' },
+  { nr:'33', name:'Pacha',           sub:'Schafsfuß · herzhafte Brühe',          price:'9,99 €',  img:'images/pacha.webp', imgFit:'contain', imgScale:'82%' },
   { nr:'44', name:'Fisch Fry',       sub:'Knusprig gebratener Fisch · Chutney',  price:'14,99 €', img:'images/fisch_fry.webp'          },
   { nr:'43', name:'Bolani Badanjan', sub:'Fladenbrot · Auberginen · Koriander',  price:'7,99 €',  img:'images/badendjan.webp'          },
 ];
@@ -665,8 +665,10 @@ function prebuildQuadScenes(){
       card.className = 'qc';
       card.style.cssText='width:'+cardW+';height:'+cardH+';-webkit-box-sizing:border-box;box-sizing:border-box;';
       var fit = d.imgFit||'contain';
+      var sc  = d.imgScale||'100%';
+      var pad = sc==='100%' ? '0' : 'calc((100% - '+sc+') / 2)';
       var imgH = d.img
-        ? '<img src="'+d.img+'" alt="'+d.name+'" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:'+fit+';object-position:center center;display:block;-webkit-filter:brightness(0.95) saturate(1.05);filter:brightness(0.95) saturate(1.05)" loading="eager" decoding="async" onerror="this.style.display=\'none\'">'
+        ? '<img src="'+d.img+'" alt="'+d.name+'" style="position:absolute;top:'+pad+';left:'+pad+';width:'+sc+';height:'+sc+';object-fit:'+fit+';object-position:center center;display:block;-webkit-filter:brightness(0.95) saturate(1.05);filter:brightness(0.95) saturate(1.05)" loading="eager" decoding="async" onerror="this.style.display=\'none\'">'
         : '<div class="qc-emoji">🍽</div>';
       card.innerHTML =
         '<div class="qc-img-wrap">'+(d.nr?'<div class="qc-nr">'+d.nr+'</div>':'')+imgH+'</div>'
