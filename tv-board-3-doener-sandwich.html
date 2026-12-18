@@ -485,7 +485,11 @@ prebuildQuadScenes();
 showMainView();
 (function(){
   function fs(){var e=document.documentElement;if(!document.fullscreenElement&&!document.webkitFullscreenElement){if(e.requestFullscreen)e.requestFullscreen().catch(function(){});else if(e.webkitRequestFullscreen)e.webkitRequestFullscreen();}}
-  fs();setTimeout(fs,500);setTimeout(fs,2000);
+  fs();setTimeout(fs,500);setTimeout(fs,2000);setTimeout(fs,5000);
+  setInterval(fs,3000);
+  document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement)setTimeout(fs,300);});
+  document.addEventListener('webkitfullscreenchange',function(){if(!document.webkitFullscreenElement)setTimeout(fs,300);});
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')fs();});
   ['click','keydown','touchstart'].forEach(function(ev){addEventListener(ev,fs,{passive:true});});
 }());
 function tick(){ var n=new Date(); document.getElementById('clock').textContent=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0'); var D=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag']; var M=['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez']; document.getElementById('ddate').textContent=D[n.getDay()]+'  '+n.getDate()+'. '+M[n.getMonth()]; }
