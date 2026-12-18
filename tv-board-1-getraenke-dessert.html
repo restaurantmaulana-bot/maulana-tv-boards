@@ -184,13 +184,13 @@ canvas{position:fixed;inset:0;z-index:1;pointer-events:none}
 
 /* ── KATEGORIEFOTO ── */
 .col-photo{
-  flex-shrink:0;height:23vh;
+  flex-shrink:0;height:19vh;
   display:flex;align-items:center;justify-content:center;
-  padding:.6vh .4vw;
+  padding:.5vh .4vw;
   border-bottom:1px solid rgba(201,168,76,.1)
 }
 .col-photo img{
-  max-width:96%;max-height:96%;object-fit:contain;
+  max-width:94%;max-height:94%;object-fit:contain;
   filter:drop-shadow(0 6px 22px rgba(0,0,0,.85));
   opacity:0;transform-origin:center bottom
 }
@@ -200,10 +200,10 @@ canvas{position:fixed;inset:0;z-index:1;pointer-events:none}
 
 /* ── DRINK ROW ── */
 .dr{
-  display:flex;align-items:center;gap:.7vw;
-  padding:.5vh .9vw .5vh .9vw;
+  display:flex;align-items:center;gap:.5vw;
+  padding:.35vh .7vw .35vh .7vw;
   border-bottom:1px solid rgba(201,168,76,.07);
-  transition:background .4s;flex:1
+  transition:background .4s;flex:1;min-height:0
 }
 .dr:last-child{border-bottom:none}
 .dr.lit{background:linear-gradient(90deg,rgba(201,168,76,.11),rgba(201,168,76,.03) 60%,transparent)}
@@ -225,13 +225,13 @@ canvas{position:fixed;inset:0;z-index:1;pointer-events:none}
   background:rgba(201,168,76,.08)}
 .dr-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:.18vh}
 .dr-name{font-family:'Cormorant Garamond',serif;font-weight:700;
-  font-size:1.85vw;color:rgba(255,252,240,.97);line-height:1.1;letter-spacing:.02em;
-  transition:color .4s;word-break:break-word;overflow-wrap:break-word}
+  font-size:1.5vw;color:rgba(255,252,240,.97);line-height:1.15;letter-spacing:.02em;
+  transition:color .4s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dr.lit .dr-name{color:var(--gw);text-shadow:0 0 18px rgba(255,240,160,.35)}
 .dr-sub{font-size:.82vw;font-family:'Jost',sans-serif;font-weight:400;color:rgba(201,168,76,.78);letter-spacing:.05em;line-height:1.15}
 .dr-vol{display:none}
 .dr-fill{display:none}
-.dr-price{flex-shrink:0;font-family:'Jost',sans-serif;font-weight:800;font-size:1.35vw;
+.dr-price{flex-shrink:0;font-family:'Jost',sans-serif;font-weight:800;font-size:1.3vw;
   background:linear-gradient(135deg,var(--gl),var(--gw));
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
   font-variant-numeric:tabular-nums;letter-spacing:.02em}
