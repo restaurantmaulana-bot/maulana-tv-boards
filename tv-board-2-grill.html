@@ -217,7 +217,7 @@ body{font-family:'Jost',sans-serif;color:#f0ebe0;
 
 <div id="preloader" style="position:fixed;z-index:-1;overflow:hidden;width:1px;height:1px">
 <img src="images/objekt_2.webp" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" loading="eager" decoding="async" fetchpriority="high" alt="">
-<img src="images/mix_grill_4.webp" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" loading="eager" decoding="async" fetchpriority="high" alt="">
+<img src="fotos_aa/Objekt_3_4_nobg.webp" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" loading="eager" decoding="async" fetchpriority="high" alt="">
 <img src="images/chicken_wings.webp" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" loading="eager" decoding="async" fetchpriority="high" alt="">
 <img src="images/haehnchenfluegelx15.webp" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" loading="eager" decoding="async" fetchpriority="high" alt="">
 <img src="images/objekt_6.webp" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" loading="eager" decoding="async" fetchpriority="high" alt="">
@@ -253,14 +253,13 @@ body{font-family:'Jost',sans-serif;color:#f0ebe0;
 
 <script>
 var ALL_DISHES=[
-  { nr:'13', name:'Mix Grill',       sub:'4 Lamm · 4 Hähnchen · 4 Flügel · 2 Koteletts · Reis',   price:'34,99 €', img:'images/objekt_2.webp',            label:'2 Personen' },
-  { nr:'14', name:'Mix Grill',       sub:'Lamm · Hähnchen · Flügel · Koteletts · Koobideh · Reis', price:'66,99 €', img:'images/mix_grill_4.webp',          label:'4 Personen' },
+  { nr:'13', name:'Mix Grill',       sub:'4 Lamm · 4 Hähnchen · 4 Flügel · 2 Koteletts · Reis',   price:'34,99 €', img:'images/objekt_2.webp',            label:'2 Personen', imgScale:'118%' },
   { nr:'42', name:'Chicken Wings',   sub:'6 Stück · Knusprig · Würzig · Unwiderstehlich',           price:'6,99 €',  img:'images/chicken_wings.webp',        label:null },
   { nr:'15', name:'Hähnchenflügel',  sub:'Knusprig · Mit Salat · Pommes oder Reis',                 price:'13,99 €', img:'images/haehnchenfluegelx15.webp',  label:null },
   { nr:'18', name:'Hähnchen Tikka',  sub:'Zartes Hähnchen am Spieß · Mit Reis & Salat',             price:'14,99 €', img:'images/objekt_6.webp',             label:null },
   { nr:'16', name:'Lamm Tikka',      sub:'Zartes Lammfleisch am Spieß · Mit Reis & Salat',          price:'16,99 €', img:'images/objekt_4.webp',             label:null },
   { nr:'19', name:'Lammkoteletts',   sub:'Gegrillte Rippchen · Mit Reis & Salat',                   price:'18,99 €', img:'images/objekt_2_3.webp',           label:null },
-  { nr:'20', name:'Chopan Kabab',    sub:'Lammrücken · Knoblauchsoße · Reis o. Pommes',             price:'17,99 €', img:'fotos_aa/Objekt_2_4_nobg.webp',    label:null },
+  { nr:'20', name:'Chopan Kabab',    sub:'Lammrücken · Knoblauchsoße · Reis o. Pommes',             price:'17,99 €', img:'fotos_aa/Objekt_3_4_nobg.webp',    label:null },
   { nr:'17', name:'Kubida Kabab',    sub:'Hackfleisch-Spieß · Rind & Lamm · Pommes oder Reis',      price:'14,99 €', img:'images/objekt_7.webp',             label:null },
 ];
 
@@ -438,8 +437,11 @@ function prebuildQuadScenes(){
       var card=document.createElement('div');
       card.className='qc';
       card.style.cssText='width:'+cardW+';height:'+cardH+';-webkit-box-sizing:border-box;box-sizing:border-box;';
+      var fit=d.imgFit||'contain';
+      var sc=d.imgScale||'100%';
+      var pad=sc==='100%'?'0':'calc((100% - '+sc+') / 2)';
       var imgH=d.img
-        ?'<img src="'+d.img+'" alt="'+d.name+'" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;object-position:center center;display:block;-webkit-filter:brightness(0.95) saturate(1.05);filter:brightness(0.95) saturate(1.05)" loading="eager" decoding="async" onerror="this.style.display=\'none\'">'
+        ?'<img src="'+d.img+'" alt="'+d.name+'" style="position:absolute;top:'+pad+';left:'+pad+';width:'+sc+';height:'+sc+';object-fit:'+fit+';object-position:center center;display:block;-webkit-filter:brightness(0.95) saturate(1.05);filter:brightness(0.95) saturate(1.05)" loading="eager" decoding="async" onerror="this.style.display=\'none\'">'
         :'<div class="qc-emoji">🔥</div>';
       card.innerHTML=
         '<div class="qc-img-wrap"><div class="qc-nr">'+d.nr+'</div>'+(d.label?'<div class="qc-label">'+d.label+'</div>':'')+imgH+'</div>'
