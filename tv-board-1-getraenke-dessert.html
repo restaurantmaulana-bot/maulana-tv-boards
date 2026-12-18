@@ -374,6 +374,12 @@ canvas{position:fixed;inset:0;z-index:1;pointer-events:none}
   0%  {transform:translate3d(0,0,0)}
   50% {transform:translate3d(0,-4px,0)}
   100%{transform:translate3d(0,0,0)}}
+/* Sheryakh: alles passt in die Box (Titel + Preise nicht abgeschnitten) */
+.sh-img-wrap{width:38%}
+.sh-info{min-width:0;padding:1.5vh 1.2vw}
+.sh-title{font-size:2.0vw;letter-spacing:.12em}
+.sh-size{font-size:1.55vw;min-width:4.8vw}
+.sh-price{font-size:1.8vw}
 </style>
 </head>
 <body>
@@ -412,7 +418,7 @@ canvas{position:fixed;inset:0;z-index:1;pointer-events:none}
           <div class="col-name">Säfte &amp; Lassi</div>
         </div>
         <div class="col-photo"><img src="fotos_aa/erdbeer_saft.webp" alt="Säfte" loading="eager"></div>
-        <div class="dr"><div class="dr-img"><img src="fotos_aa/erdbeer_saft.webp" alt="" loading="eager"></div><div class="dr-nr">54</div><div class="dr-info"><div class="dr-name">Erdbeersaft</div><div class="dr-sub">Frischer Erdbeer-Saft</div></div><div class="dr-fill"></div><div class="dr-price">6,00 €</div></div>
+        <div class="dr"><div class="dr-img"><img src="fotos_aa/saft_limo.webp" alt="" loading="eager"></div><div class="dr-nr">54</div><div class="dr-info"><div class="dr-name">Ananassaft</div><div class="dr-sub">Frischer Ananas-Saft</div></div><div class="dr-fill"></div><div class="dr-price">6,00 €</div></div>
         <div class="dr"><div class="dr-img"><img src="fotos_aa/saft_mango.webp" alt="" loading="eager"></div><div class="dr-nr">55</div><div class="dr-info"><div class="dr-name">Mangosaft</div><div class="dr-sub">Frischer Mango-Saft</div></div><div class="dr-fill"></div><div class="dr-price">6,00 €</div></div>
         <div class="dr"><div class="dr-img"><img src="fotos_aa/saft_limo.webp" alt="" loading="eager"></div><div class="dr-nr">56</div><div class="dr-info"><div class="dr-name">Bananensaft</div><div class="dr-sub">Frischer Bananen-Saft</div></div><div class="dr-fill"></div><div class="dr-price">6,00 €</div></div>
         <div class="dr"><div class="dr-img"><img src="fotos_aa/saft_limo_mango_nobg.webp" alt="" loading="eager"></div><div class="dr-nr">57</div><div class="dr-info"><div class="dr-name">Mix Saft</div><div class="dr-sub">Gemischter Fruchtsaft</div></div><div class="dr-fill"></div><div class="dr-price">6,00 €</div></div>
@@ -440,11 +446,11 @@ canvas{position:fixed;inset:0;z-index:1;pointer-events:none}
           <div class="col-name">Wasser &amp; Tee</div>
         </div>
         <div class="col-photo"><img src="fotos_aa/tee_mint_hibiskus.webp" alt="Tee" loading="eager"></div>
-        <div class="dr"><div class="dr-img"><img src="fotos_aa/hassia_naturell_flasche_new.webp" alt="" loading="eager"></div><div class="dr-nr">69</div><div class="dr-info"><div class="dr-name">Stilles Wasser</div><div class="dr-sub">0,25 l · Klein</div></div><div class="dr-fill"></div><div class="dr-price">2,00 €</div></div>
+        <div class="dr"><div class="dr-img"><img src="fotos_aa/hassia_naturell_flasche_new.webp" alt="" loading="eager"></div><div class="dr-nr">69</div><div class="dr-info"><div class="dr-name">Stilles Wasser</div><div class="dr-sub">0,25 l · Klein</div></div><div class="dr-fill"></div><div class="dr-price">1,50 €</div></div>
         <div class="dr"><div class="dr-img"><img src="fotos_aa/hassia_sprudel_flasche_new.webp" alt="" loading="eager"></div><div class="dr-nr">70</div><div class="dr-info"><div class="dr-name">Sprudelwasser</div><div class="dr-sub">0,25 l</div></div><div class="dr-fill"></div><div class="dr-price">2,00 €</div></div>
         <div class="dr"><div class="dr-img"><img src="fotos_aa/tee_mint_hibiskus.webp" alt="" loading="eager"></div><div class="dr-nr">71</div><div class="dr-info"><div class="dr-name">Grüner Tee</div><div class="dr-sub">Afghani · Frische Minze</div></div><div class="dr-fill"></div><div class="dr-price">1,50 €</div></div>
         <div class="dr"><div class="dr-img"><img src="fotos_aa/tee_cups.webp" alt="" loading="eager"></div><div class="dr-nr">72</div><div class="dr-info"><div class="dr-name">Schwarzer Tee</div><div class="dr-sub">Afghani</div></div><div class="dr-fill"></div><div class="dr-price">1,50 €</div></div>
-        <div class="dr"><div class="dr-img"><img src="fotos_aa/tee_cups.webp" alt="" loading="eager"></div><div class="dr-nr">73</div><div class="dr-info"><div class="dr-name">Sheer Chai</div><div class="dr-sub">Afghani Milchtee · Pistazien</div></div><div class="dr-fill"></div><div class="dr-price">2,50 €</div></div>
+        <div class="dr"><div class="dr-img"><img src="fotos_aa/tee_cups.webp" alt="" loading="eager"></div><div class="dr-nr">73</div><div class="dr-info"><div class="dr-name">Sheer Chai</div><div class="dr-sub">Afghani Milchtee · Pistazien</div></div><div class="dr-fill"></div><div class="dr-price">2,00 €</div></div>
       </div>
 
     </div><!-- /drinks-side -->
@@ -494,7 +500,7 @@ canvas{position:fixed;inset:0;z-index:1;pointer-events:none}
         <div class="dc-info">
           <div class="dc-name">Firnee</div>
           <div class="dc-sub">Afghani Milchpudding · Rosenwasser</div>
-          <div class="dc-price">2,99 €</div>
+          <div class="dc-price">5,50 €</div>
         </div>
       </div>
     </div><!-- /dessert-side -->
