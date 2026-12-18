@@ -242,7 +242,7 @@ body{font-family:'Jost',sans-serif;color:#f0ebe0;
   -webkit-filter:drop-shadow(0 0 10px rgba(201,168,76,.3));filter:drop-shadow(0 0 10px rgba(201,168,76,.3))}
 .mv-sec{height:3.4vh}
 /* Überschriften größer, klarer, übersichtlicher */
-.sec-label{font-size:2.3vw!important;font-weight:700!important;letter-spacing:.28em!important;padding-left:.28em!important;
+.sec-label{font-size:1.9vw!important;font-weight:700!important;letter-spacing:.28em!important;padding-left:.28em!important;
   background:none!important;-webkit-text-fill-color:#f0d36e!important;color:#f0d36e!important;
   -webkit-filter:none!important;filter:none!important;text-shadow:0 0 18px rgba(201,168,76,.45),0 2px 6px rgba(0,0,0,.9)}
 .sec-dia{width:.75vw!important;height:.75vw!important}
@@ -250,6 +250,9 @@ body{font-family:'Jost',sans-serif;color:#f0ebe0;
 .mv-sec{height:5vh!important}
 .sec-hdr{min-height:5vh;padding:0!important}
 .mv-grid .mv-card{height:calc(50% - 5.9vh)!important}
+/* Mehr Abstand zwischen Überschrift und den Karten darunter */
+.mv-sec,.sec-hdr{margin-bottom:1.3vh}
+.mv-grid .mv-card{height:calc(50% - 7.2vh)!important}
 </style>
 </head>
 <body>
@@ -294,19 +297,19 @@ body{font-family:'Jost',sans-serif;color:#f0ebe0;
 </div>
 <script>
 var VORSPEISEN=[
-  { nr:'1',  name:'Samosa Gemüse',  sub:'Frittierte Teigtasche · Kartoffeln · Erbsen',  price:'4,99 €',  img:'fotos_hq/01_Samosa_trim.png'        },
-  { nr:'2',  name:'Afghan Burger',  sub:'Lammhack · Pommes · Salat · Gurke · Ei',      price:'6,99 €',  img:'fotos_hq/02_Afghan_Burger_nobg.png'  },
-  { nr:'3',  name:'Afghan Soup',    sub:'Hähnchensuppe · Kichererbsen · Ei · Mais',    price:'5,99 €',  img:'fotos_hq/03_Afghan_Soup_nobg.png'    },
-  { nr:'4',  name:'Bolani Kachalo', sub:'Fladenbrot · Kartoffeln · Koriander',         price:'2,49 €',  img:'fotos_hq/04_Bolani_trim.png'         },
-  { nr:'5',  name:'Bolani Gandana', sub:'Fladenbrot · Lauch · Zwiebeln · Koriander',   price:'2,49 €',  img:'fotos_hq/04_Bolani_trim.png'         },
+  { nr:'01',  name:'Samosa Gemüse',  sub:'Frittierte Teigtasche · Kartoffeln · Erbsen',  price:'4,99 €',  img:'fotos_hq/01_Samosa_trim.png'        },
+  { nr:'02',  name:'Afghan Burger',  sub:'Lammhack · Pommes · Salat · Gurke · Ei',      price:'6,99 €',  img:'fotos_hq/02_Afghan_Burger_nobg.png'  },
+  { nr:'03',  name:'Afghan Soup',    sub:'Hähnchensuppe · Kichererbsen · Ei · Mais',    price:'5,99 €',  img:'fotos_hq/03_Afghan_Soup_nobg.png'    },
+  { nr:'04',  name:'Bolani Kachalo', sub:'Fladenbrot · Kartoffeln · Koriander',         price:'2,49 €',  img:'images/objekt_27.webp'         },
+  { nr:'05',  name:'Bolani Gandana', sub:'Fladenbrot · Lauch · Zwiebeln · Koriander',   price:'2,49 €',  img:'images/objekt_27.webp'         },
 ];
 var DOENER=[
-  { nr:'45', name:'Döner Kebap',       sub:'Klassisch · Im frischen Brot',             price:'7,99 €',  img:'images/doener_kebab.webp'  },
-  { nr:'46', name:'Durum Döner',       sub:'Fladenbrot · Fleisch · Frischer Salat',    price:'8,99 €',  img:'images/objekt_30.webp'     },
-  { nr:'47', name:'Döner Box',         sub:'Fleisch · Salat · Soße · Pommes',          price:'7,49 €',  img:'images/doener_box.webp'    },
-  { nr:'48', name:'Durum Vege\u00ADtarisch', sub:'Vegetarischer Durum · Frisches Gemüse',    price:'7,49 €',  img:'images/objekt_30.webp'     },
-  { nr:'49', name:'Falafel Döner',     sub:'Knusprige Falafel · Hummus-Soße',          price:'6,99 €',  img:'images/objekt_31.webp'     },
-  { nr:'50', name:'Döner Teller',      sub:'Fleisch · Salat · Soßen · Pommes/Reis',    price:'11,49 €', img:'images/objekt_26.webp'     },
+  { nr:'06', name:'Durum Döner',       sub:'Fladenbrot · Fleisch · Frischer Salat',    price:'8,99 €',  img:'images/objekt_30.webp'     },
+  { nr:'07', name:'Döner Kebap',       sub:'Klassisch · Im frischen Brot',             price:'7,99 €',  img:'images/doener_kebab.webp'  },
+  { nr:'08', name:'Falafel Döner',     sub:'Knusprige Falafel · Hummus-Soße',          price:'6,99 €',  img:'images/objekt_31.webp'     },
+  { nr:'09', name:'Döner Box',         sub:'Fleisch · Salat · Soße · Pommes',          price:'7,49 €',  img:'images/doener_box.webp'    },
+  { nr:'10', name:'Durum Vege\u00ADtarisch', sub:'Vegetarischer Durum · Frisches Gemüse',    price:'7,49 €',  img:'images/objekt_30.webp'     },
+  { nr:'11', name:'Döner Teller',      sub:'Fleisch · Salat · Soßen · Pommes/Reis',    price:'11,49 €', img:'images/objekt_26.webp'     },
 ];
 var ALL_DISHES=VORSPEISEN.concat(DOENER);
 /* Professionelle Abschnitts-Überschrift: Linie ◇ TITEL ◇ Linie */
@@ -429,7 +432,8 @@ function buildMainView(){
   ALL_DISHES.forEach(function(d, di){
     var c=document.createElement('div'); c.className='mv-card'; c.style.opacity='0'; c.style.transform='translateY(1.5vh)';
     /* Proportionale Breite: Vorspeisen 5-spaltig, Döner 6-spaltig */
-    c.style.width = 'calc(16.66% - .5vw)';
+    /* Vorspeisen-Karten minimal größer als Döner-Karten */
+    c.style.width = di < VORSPEISEN.length ? 'calc(18.2% - .5vw)' : 'calc(16.66% - .5vw)';
     if(di===0||di===VORSPEISEN.length){ var hd=document.createElement('div'); hd.className='mv-sec'; hd.innerHTML=secHTML(di===0?'Vorspeisen':'Döner'); grid.appendChild(hd); }
     var imgContent=d.img
       ?'<img class="mv-img" src="'+d.img+'" alt="" loading="eager" onerror="var ph=document.createElement(\'div\');ph.className=\'mv-no-img\';ph.innerHTML=\'<div class=\\\'mv-no-img-icon\\\'>🥙</div><div class=\\\'mv-no-img-label\\\'>Bald verfügbar</div>\';this.replaceWith(ph)">'
@@ -456,13 +460,13 @@ function prebuildQuadScenes(){
       return h;
     }
 
-    function mkRow(dishes){
+    function mkRow(dishes, basis){
       var row=document.createElement('div');
       row.style.cssText='-webkit-flex:1;flex:1;min-height:0;display:-webkit-flex;display:flex;gap:.6vw;-webkit-justify-content:center;justify-content:center';
       dishes.forEach(function(d){
         var card=document.createElement('div');
         card.className='qc';
-        card.style.cssText='-webkit-flex:0 0 calc((100% - 3vw) / 6);flex:0 0 calc((100% - 3vw) / 6);min-width:0;height:100%;-webkit-box-sizing:border-box;box-sizing:border-box;';
+        card.style.cssText='-webkit-flex:0 0 '+basis+';flex:0 0 '+basis+';min-width:0;height:100%;-webkit-box-sizing:border-box;box-sizing:border-box;';
         var imgH=d.img
           ?'<img src="'+d.img+'" alt="'+d.name+'" style="'+imgStyle+'" loading="eager" decoding="async" onerror="this.style.display=\'none\'">'
           :'<div class="qc-emoji">🥙</div>';
@@ -474,9 +478,9 @@ function prebuildQuadScenes(){
     }
 
     grid.appendChild(mkHdr('Vorspeisen'));
-    grid.appendChild(mkRow(VORSPEISEN));
+    grid.appendChild(mkRow(VORSPEISEN,'calc(18.2% - .5vw)'));
     grid.appendChild(mkHdr('Döner'));
-    grid.appendChild(mkRow(DOENER));
+    grid.appendChild(mkRow(DOENER,'calc((100% - 3vw) / 6)'));
 
     document.getElementById('quadArea').appendChild(grid);
     quadSceneEls[si]=grid;
