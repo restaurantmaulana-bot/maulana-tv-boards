@@ -191,6 +191,12 @@ body{font-family:'Jost',sans-serif;color:#f0ebe0;
 .mv-grid-4 .mv-card{width:calc(33.333% - .4vw);height:calc(33.333% - .54vh)}
 .mv-grid-4 .mv-bar{padding:.7vh 1.1vw .9vh}
 .mv-grid-4 .mv-sub{font-size:.95vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Mix Grill (13, 14): Karten minimal größer, Bild komplett sichtbar */
+.mv-grid-4 .mv-card:nth-child(-n+3){height:calc(37% - .54vh)}
+.mv-grid-4 .mv-card:nth-child(n+4){height:calc(31.5% - .54vh)}
+.mv-grid-4 .mv-card:nth-child(1),.mv-grid-4 .mv-card:nth-child(2){width:calc(36% - .4vw)}
+.mv-grid-4 .mv-card:nth-child(3){width:calc(28% - .4vw)}
+.mv-grid-4 .mv-card:nth-child(-n+2) .mv-img{object-fit:contain;top:2%;left:2%;width:96%;height:96%}
 
 /* ── Animation wie Board 1: gestaffelter Einstieg + Spotlight, das durch die Gerichte wandert ── */
 @-webkit-keyframes imgFloat{
@@ -297,8 +303,8 @@ body{font-family:'Jost',sans-serif;color:#f0ebe0;
 <script>
 var ALL_DISHES=[
   /* Reihenfolge wie Speisekarte-PDF (aufsteigende Nummern) */
-  { nr:'13', name:'Mix Grill',       sub:'4 Lamm · 4 Hähnchen · 4 Flügel · 2 Koteletts · Reis',   price:'34,99 €', img:'images/objekt_2.webp',            label:'2 Personen', imgScale:'125%' },
-  { nr:'14', name:'Mix Grill',       sub:'8 Lamm · 8 Hähnchen · 8 Flügel · 4 Koteletts · Reis',   price:'66,99 €', img:'images/mix_grill_4.webp',         label:'4 Personen', imgScale:'125%' },
+  { nr:'13', name:'Mix Grill',       sub:'4 Lamm · 4 Hähnchen · 4 Flügel · 2 Koteletts · Reis',   price:'34,99 €', img:'images/objekt_2.webp',            label:'2 Personen' },
+  { nr:'14', name:'Mix Grill',       sub:'8 Lamm · 8 Hähnchen · 8 Flügel · 4 Koteletts · Reis',   price:'66,99 €', img:'images/mix_grill_4.webp',         label:'4 Personen' },
   { nr:'15', name:'Hähnchenflügel',  sub:'Knusprig · Mit Salat · Pommes oder Reis',                 price:'13,99 €', img:'images/haehnchenfluegelx15.webp',  label:null },
   { nr:'16', name:'Lamm Tikka',      sub:'Zartes Lammfleisch am Spieß · Mit Reis & Salat',          price:'16,99 €', img:'images/objekt_4.webp',             label:null },
   { nr:'17', name:'Kubida Kabab',    sub:'Hackfleisch-Spieß · Rind & Lamm · Pommes oder Reis',      price:'14,99 €', img:'images/objekt_7.webp',             label:null },
