@@ -195,6 +195,9 @@ body{font-family:'Jost',sans-serif;color:#f0ebe0;
   0%  {transform:scale(1)    translate3d(0,    0,   0)}
   100%{transform:scale(1.07) translate3d(0.4%,-1.0%,0)}}
 
+/* Bilder füllen Karte komplett — wie Board 3 */
+.qc-img-wrap img{object-fit:cover!important;object-position:center center!important}
+
 /* Nur auf gelandete Bilder, forwards (stoppt nach Ende) */
 .qc.landed img{will-change:transform;
   -webkit-animation:kenBurns 20s cubic-bezier(.25,.46,.45,.94) 0.1s forwards;
