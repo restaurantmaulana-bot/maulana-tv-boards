@@ -70,7 +70,10 @@ body{font-family:'Jost',sans-serif;color:#f0ebe0;
 .mv-card.ci-TR,.mv-card.ci-TL,.mv-card.ci-BR,.mv-card.ci-BL,.mv-card.ci-Z{opacity:1!important;transform:none!important}
 .mv-card.co-T,.mv-card.co-R,.mv-card.co-L,.mv-card.co-B,
 .mv-card.co-TR,.mv-card.co-TL,.mv-card.co-BR,.mv-card.co-BL,.mv-card.co-Z{opacity:0!important;transform:translateY(-1.5vh)!important}
-.mv-grid{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;height:100%;gap:.8vh .6vw;align-content:flex-start;}
+.mv-grid{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;height:100%;gap:.8vh .6vw;align-content:flex-start;-webkit-justify-content:center;justify-content:center;}
+.mv-break{-webkit-flex-basis:100%;flex-basis:100%;height:0;margin-bottom:-.8vh}
+/* Alle Bilder komplett sichtbar, mit etwas Abstand zum Kartenrand */
+.qc-img-wrap img,.mv-img{top:5%!important;left:5%!important;width:90%!important;height:90%!important;object-fit:contain!important}
 .mv-grid .mv-card{width:calc(16.67% - .48vw);height:calc(50% - .4vh);-webkit-box-sizing:border-box;box-sizing:border-box;}
 .mv-grid-4 .mv-card{width:calc(25% - .45vw);}
 .mv-card{border:1px solid rgba(201,168,76,.22);border-radius:9px;
@@ -95,7 +98,7 @@ body{font-family:'Jost',sans-serif;color:#f0ebe0;
 .mv-top-row{display:flex;justify-content:space-between;align-items:flex-start;gap:.6vw}
 .mv-name{font-size:1.55vw;font-weight:700;color:#f8f4ee;line-height:1.22;
   flex:1;letter-spacing:.03em;text-shadow:0 1px 10px rgba(0,0,0,.85);
-  word-break:break-word;overflow-wrap:break-word}
+  -webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}
 .mv-nr-badge{position:absolute;top:.7vh;left:.65vw;z-index:2;
   background:rgba(0,0,0,.94);border:2px solid rgba(201,168,76,.92);
   color:#f5e070;font-size:1.28vw;font-weight:800;
@@ -120,10 +123,6 @@ body{font-family:'Jost',sans-serif;color:#f0ebe0;
   -webkit-filter:brightness(0.95) saturate(1.05);
   filter:brightness(0.95) saturate(1.05)}
 .qc-emoji{font-size:9.5vh;-webkit-filter:drop-shadow(0 10px 24px rgba(0,0,0,.8))}
-/* Alle Gerichtsbilder füllen ihre Bildfläche komplett aus */
-.qc-img-wrap img,.mv-img{object-fit:cover!important;object-position:center center!important}
-/* Döner Box ist ein Hochformat-Becher: ganz zeigen statt abschneiden */
-img[src*="doener_box"]{object-fit:contain!important}
 .qc-img-wrap::after{content:'';position:absolute;bottom:4%;left:16%;right:16%;height:10%;
   background:radial-gradient(ellipse,rgba(180,80,0,.2) 0%,transparent 70%);opacity:0;pointer-events:none}
 .qc-nr{position:absolute;top:.8vh;left:.7vw;z-index:2;
@@ -138,8 +137,8 @@ img[src*="doener_box"]{object-fit:contain!important}
 .qc-top-row{display:flex;justify-content:space-between;align-items:flex-start;gap:.8vw}
 .qc-name{font-weight:700;font-size:1.75vw;color:#f8f4ee;line-height:1.18;
   letter-spacing:.03em;flex:1;text-shadow:0 1px 10px rgba(0,0,0,.85);
-  word-break:break-word;overflow-wrap:break-word}
-.qc-sub{font-size:1.15vw;color:rgba(242,232,210,.88);letter-spacing:.05em;font-weight:400;font-style:normal;line-height:1.38;word-break:break-word;overflow-wrap:break-word}
+  -webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}
+.qc-sub{font-size:1.15vw;color:rgba(242,232,210,.88);letter-spacing:.05em;font-weight:400;font-style:normal;line-height:1.38;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}
 .qc-price{font-weight:700;font-size:2.20vw;white-space:nowrap;
   background:linear-gradient(135deg,#c8a44a,#f0d978,#c8a44a);
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;
@@ -187,6 +186,70 @@ img[src*="doener_box"]{object-fit:contain!important}
 @keyframes logoReveal{0%{opacity:0;transform:scale(.96)}100%{opacity:1;transform:none}}
 @-webkit-keyframes tagReveal{from{opacity:0;-webkit-transform:translateY(1.4vh)}to{opacity:1;-webkit-transform:none}}
 @keyframes tagReveal{from{opacity:0;transform:translateY(1.4vh)}to{opacity:1;transform:none}}
+/* Einheitlich: alle Karten gleich hohe Textleiste → alle Bildflächen gleich groß; Namen nicht zerhacken */
+.mv-bar,.qc-info{height:18vh;-webkit-box-sizing:border-box;box-sizing:border-box;overflow:hidden;padding:1.0vh 1.1vw 1.2vh;gap:.3vh}
+.qc-top-row{gap:.6vw}
+.qc-name{font-size:1.55vw;line-height:1.22}
+.qc-price{font-size:1.90vw}
+.qc-sub{font-size:1.0vw}
+.mv-name,.qc-name,.mv-sub,.qc-sub{-webkit-hyphens:manual;hyphens:manual;overflow-wrap:normal;word-break:normal}
+
+/* Bild-Animation: sanftes Schweben an der eigenen Position (nur transform → TV-flüssig, nichts wird abgeschnitten) */
+@-webkit-keyframes dishFloat{
+  0%  {-webkit-transform:translate3d(0,0,0) scale(1)}
+  50% {-webkit-transform:translate3d(0,-2.2%,0) scale(1.035)}
+  100%{-webkit-transform:translate3d(0,0,0) scale(1)}}
+@keyframes dishFloat{
+  0%  {transform:translate3d(0,0,0) scale(1)}
+  50% {transform:translate3d(0,-2.2%,0) scale(1.035)}
+  100%{transform:translate3d(0,0,0) scale(1)}}
+.mv-img,.qc.landed img{will-change:transform;
+  -webkit-animation:dishFloat 7s ease-in-out infinite;animation:dishFloat 7s ease-in-out infinite}
+/* versetzt starten, damit nicht alle gleichzeitig schweben */
+.mv-card:nth-child(3n+1) .mv-img,.qc:nth-child(3n+1) img{-webkit-animation-delay:0s;animation-delay:0s}
+.mv-card:nth-child(3n+2) .mv-img,.qc:nth-child(3n+2) img{-webkit-animation-delay:-2.3s;animation-delay:-2.3s}
+.mv-card:nth-child(3n)   .mv-img,.qc:nth-child(3n)   img{-webkit-animation-delay:-4.6s;animation-delay:-4.6s}
+/* Alles auf einer Linie: Bilder stehen unten auf gleicher Höhe; Name / Beschreibung / Preis haben feste Plätze */
+.qc-img-wrap img,.mv-img{object-position:center bottom!important;-webkit-transform-origin:center bottom;transform-origin:center bottom}
+.mv-bar,.qc-info{height:18.5vh;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;gap:.3vh}
+.mv-name,.qc-name{-webkit-flex:none;flex:none;font-size:1.45vw;line-height:1.22;height:2.44em;overflow:hidden;
+  display:-webkit-flex;display:flex;-webkit-align-items:flex-end;align-items:flex-end}
+.mv-sub,.qc-sub{-webkit-flex:none;flex:none;font-size:1.0vw;line-height:1.38;height:2.76em;overflow:hidden}
+.mv-price,.qc-price{margin-top:auto;font-size:1.75vw;line-height:1.2}
+/* Abschnitts-Überschriften Vorspeisen / Döner in der Hauptansicht */
+.mv-sec{-webkit-flex-basis:100%;flex-basis:100%;height:3.2vh;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;gap:.8vw}
+.mv-sec-line{-webkit-flex:1;flex:1;height:1px}
+.mv-sec-line.l{background:linear-gradient(270deg,rgba(201,168,76,.45),rgba(201,168,76,.06))}
+.mv-sec-line.r{background:linear-gradient(90deg,rgba(201,168,76,.45),rgba(201,168,76,.06))}
+.mv-sec-label{font-family:'Cormorant Garamond',serif;font-size:1.5vw;letter-spacing:.32em;text-transform:uppercase;
+  color:rgba(232,197,106,.92);font-weight:700;white-space:nowrap;text-shadow:0 0 20px rgba(201,168,76,.3)}
+.mv-grid .mv-card{height:calc(50% - 4.4vh)!important}
+.mv-grid{gap:.6vh .6vw}
+/* Abschnitts-Überschriften (beide Ansichten): Linie ◇ TITEL ◇ Linie */
+.mv-sec,.sec-hdr{-webkit-justify-content:center;justify-content:center;gap:1.1vw!important}
+.sec-line{-webkit-flex:0 1 22vw;flex:0 1 22vw;height:3px;position:relative}
+.sec-line::before,.sec-line::after{content:'';position:absolute;left:0;right:0;height:1px}
+.sec-line::before{top:0}
+.sec-line::after{bottom:0;opacity:.45}
+.sec-line.l::before,.sec-line.l::after{background:linear-gradient(90deg,rgba(201,168,76,0),rgba(232,197,106,.85))}
+.sec-line.r::before,.sec-line.r::after{background:linear-gradient(270deg,rgba(201,168,76,0),rgba(232,197,106,.85))}
+.sec-dia{width:.55vw;height:.55vw;-webkit-flex-shrink:0;flex-shrink:0;border:1px solid rgba(232,197,106,.9);
+  -webkit-transform:rotate(45deg);transform:rotate(45deg);position:relative;box-shadow:0 0 8px rgba(201,168,76,.35)}
+.sec-dia::after{content:'';position:absolute;top:28%;left:28%;width:44%;height:44%;background:rgba(240,217,120,.95)}
+.sec-label{font-family:'Cormorant Garamond',serif;font-size:1.6vw;font-weight:600;letter-spacing:.42em;padding-left:.42em;
+  text-transform:uppercase;white-space:nowrap;line-height:1;
+  background:linear-gradient(135deg,#c8a44a,#f3dc86 50%,#c8a44a);-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  -webkit-filter:drop-shadow(0 0 10px rgba(201,168,76,.3));filter:drop-shadow(0 0 10px rgba(201,168,76,.3))}
+.mv-sec{height:3.4vh}
+/* Überschriften größer, klarer, übersichtlicher */
+.sec-label{font-size:2.3vw!important;font-weight:700!important;letter-spacing:.28em!important;padding-left:.28em!important;
+  background:none!important;-webkit-text-fill-color:#f0d36e!important;color:#f0d36e!important;
+  -webkit-filter:none!important;filter:none!important;text-shadow:0 0 18px rgba(201,168,76,.45),0 2px 6px rgba(0,0,0,.9)}
+.sec-dia{width:.75vw!important;height:.75vw!important}
+.sec-line{-webkit-flex:0 1 26vw!important;flex:0 1 26vw!important}
+.mv-sec{height:5vh!important}
+.sec-hdr{min-height:5vh;padding:0!important}
+.mv-grid .mv-card{height:calc(50% - 5.9vh)!important}
 </style>
 </head>
 <body>
@@ -241,11 +304,17 @@ var DOENER=[
   { nr:'45', name:'Döner Kebap',       sub:'Klassisch · Im frischen Brot',             price:'7,99 €',  img:'images/doener_kebab.webp'  },
   { nr:'46', name:'Durum Döner',       sub:'Fladenbrot · Fleisch · Frischer Salat',    price:'8,99 €',  img:'images/objekt_30.webp'     },
   { nr:'47', name:'Döner Box',         sub:'Fleisch · Salat · Soße · Pommes',          price:'7,49 €',  img:'images/doener_box.webp'    },
-  { nr:'48', name:'Durum Vegetarisch', sub:'Vegetarischer Durum · Frisches Gemüse',    price:'7,49 €',  img:'images/objekt_30.webp'     },
+  { nr:'48', name:'Durum Vege\u00ADtarisch', sub:'Vegetarischer Durum · Frisches Gemüse',    price:'7,49 €',  img:'images/objekt_30.webp'     },
   { nr:'49', name:'Falafel Döner',     sub:'Knusprige Falafel · Hummus-Soße',          price:'6,99 €',  img:'images/objekt_31.webp'     },
   { nr:'50', name:'Döner Teller',      sub:'Fleisch · Salat · Soßen · Pommes/Reis',    price:'11,49 €', img:'images/objekt_26.webp'     },
 ];
 var ALL_DISHES=VORSPEISEN.concat(DOENER);
+/* Professionelle Abschnitts-Überschrift: Linie ◇ TITEL ◇ Linie */
+function secHTML(label){
+  return '<span class="sec-line l"></span><span class="sec-dia"></span>'
+    +'<span class="sec-label">'+label+'</span>'
+    +'<span class="sec-dia"></span><span class="sec-line r"></span>';
+}
 var MAIN_DUR=25000;
 var SCENES=[
   { type:'intro' },
@@ -360,12 +429,13 @@ function buildMainView(){
   ALL_DISHES.forEach(function(d, di){
     var c=document.createElement('div'); c.className='mv-card'; c.style.opacity='0'; c.style.transform='translateY(1.5vh)';
     /* Proportionale Breite: Vorspeisen 5-spaltig, Döner 6-spaltig */
-    c.style.width = di < VORSPEISEN.length ? 'calc(20.00% - .48vw)' : 'calc(16.67% - .48vw)';
+    c.style.width = 'calc(16.66% - .5vw)';
+    if(di===0||di===VORSPEISEN.length){ var hd=document.createElement('div'); hd.className='mv-sec'; hd.innerHTML=secHTML(di===0?'Vorspeisen':'Döner'); grid.appendChild(hd); }
     var imgContent=d.img
       ?'<img class="mv-img" src="'+d.img+'" alt="" loading="eager" onerror="var ph=document.createElement(\'div\');ph.className=\'mv-no-img\';ph.innerHTML=\'<div class=\\\'mv-no-img-icon\\\'>🥙</div><div class=\\\'mv-no-img-label\\\'>Bald verfügbar</div>\';this.replaceWith(ph)">'
       :'<div class="mv-no-img"><div class="mv-no-img-icon">🥙</div><div class="mv-no-img-label">Bald verfügbar</div></div>';
     c.innerHTML='<div class="mv-img-area">'+(d.nr?'<div class="mv-nr-badge">'+d.nr+'</div>':'')+imgContent+'</div>'
-      +'<div class="mv-bar"><div class="mv-top-row"><div class="mv-name">'+d.name+'</div><div class="mv-price">'+d.price+'</div></div><div class="mv-sub">'+d.sub+'</div></div>';
+      +'<div class="mv-bar"><div class="mv-name">'+d.name+'</div><div class="mv-sub">'+d.sub+'</div><div class="mv-price">'+d.price+'</div></div>';
     grid.appendChild(c);
   });
 }
@@ -382,24 +452,22 @@ function prebuildQuadScenes(){
       var h=document.createElement('div');
       h.setAttribute('data-sep','1');
       h.style.cssText='-webkit-flex-shrink:0;flex-shrink:0;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;gap:.8vw;padding:.3vh 0;opacity:0';
-      h.innerHTML='<div style="-webkit-flex:1;flex:1;height:1px;background:linear-gradient(270deg,rgba(201,168,76,.4),rgba(201,168,76,.08))"></div>'
-        +'<span style="font-family:\'Cormorant Garamond\',serif;font-size:1.15vw;letter-spacing:.32em;text-transform:uppercase;color:rgba(232,197,106,.85);font-weight:700;white-space:nowrap;-webkit-flex-shrink:0;flex-shrink:0;text-shadow:0 0 20px rgba(201,168,76,.3)">'+label+'</span>'
-        +'<div style="-webkit-flex:1;flex:1;height:1px;background:linear-gradient(90deg,rgba(201,168,76,.4),rgba(201,168,76,.08))"></div>';
+      h.className='sec-hdr'; h.innerHTML=secHTML(label);
       return h;
     }
 
     function mkRow(dishes){
       var row=document.createElement('div');
-      row.style.cssText='-webkit-flex:1;flex:1;min-height:0;display:-webkit-flex;display:flex;gap:.6vw';
+      row.style.cssText='-webkit-flex:1;flex:1;min-height:0;display:-webkit-flex;display:flex;gap:.6vw;-webkit-justify-content:center;justify-content:center';
       dishes.forEach(function(d){
         var card=document.createElement('div');
         card.className='qc';
-        card.style.cssText='-webkit-flex:1;flex:1;min-width:0;height:100%;-webkit-box-sizing:border-box;box-sizing:border-box;';
+        card.style.cssText='-webkit-flex:0 0 calc((100% - 3vw) / 6);flex:0 0 calc((100% - 3vw) / 6);min-width:0;height:100%;-webkit-box-sizing:border-box;box-sizing:border-box;';
         var imgH=d.img
           ?'<img src="'+d.img+'" alt="'+d.name+'" style="'+imgStyle+'" loading="eager" decoding="async" onerror="this.style.display=\'none\'">'
           :'<div class="qc-emoji">🥙</div>';
         card.innerHTML='<div class="qc-img-wrap">'+(d.nr?'<div class="qc-nr">'+d.nr+'</div>':'')+imgH+'</div>'
-          +'<div class="qc-info"><div class="qc-top-row"><div class="qc-name">'+d.name+'</div><div class="qc-price">'+d.price+'</div></div><div class="qc-sub">'+d.sub+'</div></div>';
+          +'<div class="qc-info"><div class="qc-name">'+d.name+'</div><div class="qc-sub">'+d.sub+'</div><div class="qc-price">'+d.price+'</div></div>';
         row.appendChild(card);
       });
       return row;
