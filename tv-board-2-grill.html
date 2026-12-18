@@ -297,8 +297,8 @@ body{font-family:'Jost',sans-serif;color:#f0ebe0;
 <script>
 var ALL_DISHES=[
   /* Reihenfolge wie Speisekarte-PDF (aufsteigende Nummern) */
-  { nr:'13', name:'Mix Grill',       sub:'4 Lamm · 4 Hähnchen · 4 Flügel · 2 Koteletts · Reis',   price:'34,99 €', img:'images/objekt_2.webp',            label:'2 Personen', imgScale:'118%' },
-  { nr:'14', name:'Mix Grill',       sub:'8 Lamm · 8 Hähnchen · 8 Flügel · 4 Koteletts · Reis',   price:'66,99 €', img:'images/mix_grill_4.webp',         label:'4 Personen' },
+  { nr:'13', name:'Mix Grill',       sub:'4 Lamm · 4 Hähnchen · 4 Flügel · 2 Koteletts · Reis',   price:'34,99 €', img:'images/objekt_2.webp',            label:'2 Personen', imgScale:'125%' },
+  { nr:'14', name:'Mix Grill',       sub:'8 Lamm · 8 Hähnchen · 8 Flügel · 4 Koteletts · Reis',   price:'66,99 €', img:'images/mix_grill_4.webp',         label:'4 Personen', imgScale:'125%' },
   { nr:'15', name:'Hähnchenflügel',  sub:'Knusprig · Mit Salat · Pommes oder Reis',                 price:'13,99 €', img:'images/haehnchenfluegelx15.webp',  label:null },
   { nr:'16', name:'Lamm Tikka',      sub:'Zartes Lammfleisch am Spieß · Mit Reis & Salat',          price:'16,99 €', img:'images/objekt_4.webp',             label:null },
   { nr:'17', name:'Kubida Kabab',    sub:'Hackfleisch-Spieß · Rind & Lamm · Pommes oder Reis',      price:'14,99 €', img:'images/objekt_7.webp',             label:null },
@@ -446,7 +446,7 @@ function buildMainView(){
     c.style.webkitTransform='translateX(-18px)';
     c.style.transform='translateX(-18px)';
     var imgContent=d.img
-      ? '<img class="mv-img" src="'+d.img+'" alt="" loading="eager" onerror="var ph=document.createElement(\'div\');ph.className=\'mv-no-img\';ph.innerHTML=\'<div class=\\\'mv-no-img-icon\\\'>🔥</div><div class=\\\'mv-no-img-label\\\'>Bald verfügbar</div>\';this.replaceWith(ph)">'
+      ? '<img class="mv-img"'+(d.imgScale?' style="width:'+d.imgScale+';height:'+d.imgScale+';top:calc((100% - '+d.imgScale+') / 2);left:calc((100% - '+d.imgScale+') / 2)"':'')+' src="'+d.img+'" alt="" loading="eager" onerror="var ph=document.createElement(\'div\');ph.className=\'mv-no-img\';ph.innerHTML=\'<div class=\\\'mv-no-img-icon\\\'>🔥</div><div class=\\\'mv-no-img-label\\\'>Bald verfügbar</div>\';this.replaceWith(ph)">'
       : '<div class="mv-no-img"><div class="mv-no-img-icon">🔥</div><div class="mv-no-img-label">Bald verfügbar</div></div>';
     c.innerHTML=
       '<div class="mv-img-area">'
@@ -675,7 +675,7 @@ function showMainView(){
   startProgress(999999);
 
   activateSlide(0);
-  startSpotlight();
+  /* kein Highlight auf Board 2 */
 }
 
 (function(){
