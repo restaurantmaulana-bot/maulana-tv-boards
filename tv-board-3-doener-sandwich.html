@@ -96,7 +96,12 @@ body{font-family:'Jost',sans-serif;color:#f0ebe0;
 .mv-name{font-size:1.55vw;font-weight:700;color:#f8f4ee;line-height:1.22;
   flex:1;letter-spacing:.03em;text-shadow:0 1px 10px rgba(0,0,0,.85);
   word-break:break-word;overflow-wrap:break-word}
-.mv-sub{font-size:.90vw;color:rgba(242,232,210,.88);font-style:normal;letter-spacing:.05em;font-weight:400;line-height:1.38}
+.mv-nr-badge{position:absolute;top:.7vh;left:.65vw;z-index:2;
+  background:rgba(0,0,0,.94);border:2px solid rgba(201,168,76,.92);
+  color:#f5e070;font-size:1.28vw;font-weight:800;
+  padding:.4vh .95vw;border-radius:10vw;letter-spacing:.12em;
+  box-shadow:0 2px 12px rgba(0,0,0,.85),0 0 0 1px rgba(201,168,76,.18)}
+.mv-sub{font-size:1.0vw;color:rgba(242,232,210,.88);font-style:normal;letter-spacing:.05em;font-weight:400;line-height:1.38}
 .mv-price{font-size:1.90vw;font-weight:700;-webkit-flex-shrink:0;flex-shrink:0;white-space:nowrap;
   background:linear-gradient(135deg,#c8a44a,#f0d978,#c8a44a);
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;
@@ -118,6 +123,11 @@ body{font-family:'Jost',sans-serif;color:#f0ebe0;
 img[src*="doener_box"]{transform:scale(0.78);transform-origin:center}
 .qc-img-wrap::after{content:'';position:absolute;bottom:4%;left:16%;right:16%;height:10%;
   background:radial-gradient(ellipse,rgba(180,80,0,.2) 0%,transparent 70%);opacity:0;pointer-events:none}
+.qc-nr{position:absolute;top:.8vh;left:.7vw;z-index:2;
+  background:rgba(0,0,0,.94);border:2px solid rgba(201,168,76,.92);
+  color:#f5e070;padding:.45vh 1.0vw;font-size:1.32vw;
+  font-weight:800;border-radius:10vw;letter-spacing:.12em;
+  box-shadow:0 2px 12px rgba(0,0,0,.85),0 0 0 1px rgba(201,168,76,.18)}
 .qc-info{-webkit-flex-shrink:0;flex-shrink:0;padding:1.4vh 1.5vw 1.6vh;
   border-top:1px solid rgba(201,168,76,.22);
   background:linear-gradient(180deg,rgba(3,8,4,1) 0%,rgba(2,6,3,1) 100%);
@@ -126,7 +136,7 @@ img[src*="doener_box"]{transform:scale(0.78);transform-origin:center}
 .qc-name{font-weight:700;font-size:1.75vw;color:#f8f4ee;line-height:1.18;
   letter-spacing:.03em;flex:1;text-shadow:0 1px 10px rgba(0,0,0,.85);
   word-break:break-word;overflow-wrap:break-word}
-.qc-sub{font-size:1.05vw;color:rgba(242,232,210,.88);letter-spacing:.05em;font-weight:400;font-style:normal;line-height:1.38}
+.qc-sub{font-size:1.15vw;color:rgba(242,232,210,.88);letter-spacing:.05em;font-weight:400;font-style:normal;line-height:1.38;word-break:break-word;overflow-wrap:break-word}
 .qc-price{font-weight:700;font-size:2.20vw;white-space:nowrap;
   background:linear-gradient(135deg,#c8a44a,#f0d978,#c8a44a);
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;
@@ -218,19 +228,19 @@ img[src*="doener_box"]{transform:scale(0.78);transform-origin:center}
 </div>
 <script>
 var VORSPEISEN=[
-  { name:'Samosa Gemüse',  sub:'Frittierte Teigtasche · Kartoffeln · Erbsen',  price:'4,99 €',  img:'fotos_hq/01_Samosa_nobg.png'        },
-  { name:'Afghan Burger',  sub:'Lammhack · Pommes · Salat · Gurke · Ei',      price:'6,99 €',  img:'fotos_hq/02_Afghan_Burger_nobg.png'  },
-  { name:'Afghan Soup',    sub:'Hähnchensuppe · Kichererbsen · Ei · Mais',    price:'5,99 €',  img:'fotos_hq/03_Afghan_Soup_nobg.png'    },
-  { name:'Bolani Kachalo', sub:'Fladenbrot · Kartoffeln · Koriander',         price:'2,49 €',  img:'fotos_hq/04_Bolani_nobg.png'         },
-  { name:'Bolani Gandana', sub:'Fladenbrot · Lauch · Zwiebeln · Koriander',   price:'2,49 €',  img:'fotos_hq/04_Bolani_nobg.png'         },
+  { nr:'1',  name:'Samosa Gemüse',  sub:'Frittierte Teigtasche · Kartoffeln · Erbsen',  price:'4,99 €',  img:'fotos_hq/01_Samosa_nobg.png'        },
+  { nr:'2',  name:'Afghan Burger',  sub:'Lammhack · Pommes · Salat · Gurke · Ei',      price:'6,99 €',  img:'fotos_hq/02_Afghan_Burger_nobg.png'  },
+  { nr:'3',  name:'Afghan Soup',    sub:'Hähnchensuppe · Kichererbsen · Ei · Mais',    price:'5,99 €',  img:'fotos_hq/03_Afghan_Soup_nobg.png'    },
+  { nr:'4',  name:'Bolani Kachalo', sub:'Fladenbrot · Kartoffeln · Koriander',         price:'2,49 €',  img:'fotos_hq/04_Bolani_nobg.png'         },
+  { nr:'5',  name:'Bolani Gandana', sub:'Fladenbrot · Lauch · Zwiebeln · Koriander',   price:'2,49 €',  img:'fotos_hq/04_Bolani_nobg.png'         },
 ];
 var DOENER=[
-  { name:'Döner Kebap',       sub:'Klassisch · Im frischen Brot',             price:'7,99 €',  img:'images/doener_kebab.webp'  },
-  { name:'Durum Döner',       sub:'Fladenbrot · Fleisch · Frischer Salat',    price:'8,99 €',  img:'images/objekt_30.webp'     },
-  { name:'Döner Box',         sub:'Fleisch · Salat · Soße · Pommes',          price:'7,49 €',  img:'images/doener_box.webp'    },
-  { name:'Durum Vegetarisch', sub:'Vegetarischer Durum · Frisches Gemüse',    price:'7,49 €',  img:'images/objekt_30.webp'     },
-  { name:'Falafel Döner',     sub:'Knusprige Falafel · Hummus-Soße',          price:'6,99 €',  img:'images/objekt_31.webp'     },
-  { name:'Döner Teller',      sub:'Fleisch · Salat · Soßen · Pommes/Reis',    price:'11,49 €', img:'images/objekt_26.webp'     },
+  { nr:'45', name:'Döner Kebap',       sub:'Klassisch · Im frischen Brot',             price:'7,99 €',  img:'images/doener_kebab.webp'  },
+  { nr:'46', name:'Durum Döner',       sub:'Fladenbrot · Fleisch · Frischer Salat',    price:'8,99 €',  img:'images/objekt_30.webp'     },
+  { nr:'47', name:'Döner Box',         sub:'Fleisch · Salat · Soße · Pommes',          price:'7,49 €',  img:'images/doener_box.webp'    },
+  { nr:'48', name:'Durum Vegetarisch', sub:'Vegetarischer Durum · Frisches Gemüse',    price:'7,49 €',  img:'images/objekt_30.webp'     },
+  { nr:'49', name:'Falafel Döner',     sub:'Knusprige Falafel · Hummus-Soße',          price:'6,99 €',  img:'images/objekt_31.webp'     },
+  { nr:'50', name:'Döner Teller',      sub:'Fleisch · Salat · Soßen · Pommes/Reis',    price:'11,49 €', img:'images/objekt_26.webp'     },
 ];
 var ALL_DISHES=VORSPEISEN.concat(DOENER);
 var MAIN_DUR=25000;
@@ -343,12 +353,15 @@ function startProgress(ms){
 }
 function buildMainView(){
   var grid=document.getElementById('mvGrid0'); if(!grid) return;
-  ALL_DISHES.forEach(function(d){
+  /* Zwei Sektionen: Vorspeisen (20% = 5 pro Reihe) + Döner (16.67% = 6 pro Reihe) */
+  ALL_DISHES.forEach(function(d, di){
     var c=document.createElement('div'); c.className='mv-card'; c.style.opacity='0'; c.style.transform='translateY(1.5vh)';
+    /* Proportionale Breite: Vorspeisen 5-spaltig, Döner 6-spaltig */
+    c.style.width = di < VORSPEISEN.length ? 'calc(20.00% - .48vw)' : 'calc(16.67% - .48vw)';
     var imgContent=d.img
       ?'<img class="mv-img" src="'+d.img+'" alt="" loading="eager" onerror="var ph=document.createElement(\'div\');ph.className=\'mv-no-img\';ph.innerHTML=\'<div class=\\\'mv-no-img-icon\\\'>🥙</div><div class=\\\'mv-no-img-label\\\'>Bald verfügbar</div>\';this.replaceWith(ph)">'
       :'<div class="mv-no-img"><div class="mv-no-img-icon">🥙</div><div class="mv-no-img-label">Bald verfügbar</div></div>';
-    c.innerHTML='<div class="mv-img-area">'+imgContent+'</div>'
+    c.innerHTML='<div class="mv-img-area">'+(d.nr?'<div class="mv-nr-badge">'+d.nr+'</div>':'')+imgContent+'</div>'
       +'<div class="mv-bar"><div class="mv-top-row"><div class="mv-name">'+d.name+'</div><div class="mv-price">'+d.price+'</div></div><div class="mv-sub">'+d.sub+'</div></div>';
     grid.appendChild(c);
   });
@@ -357,19 +370,43 @@ var quadSceneEls={};
 function prebuildQuadScenes(){
   SCENES.forEach(function(sc,si){
     if(sc.type!=='quad') return;
-    var n=sc.dishes.length;
-    var cardW=n<=6?'calc('+(100/n).toFixed(2)+'% - .6vw)':'calc(16.67% - .6vw)';
-    var cardH=n<=6?'calc(100% - .8vh)':'calc(50% - .4vh)';
+    var imgStyle='position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;object-position:center center;display:block;-webkit-filter:brightness(0.95) saturate(1.05);filter:brightness(0.95) saturate(1.05)';
     var grid=document.createElement('div');
-    grid.style.cssText='position:absolute;top:0;left:0;right:0;bottom:0;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;gap:.8vh .6vw;padding:1.0vh 1.4vw;opacity:0;pointer-events:none;-webkit-box-sizing:border-box;box-sizing:border-box';
-    sc.dishes.forEach(function(d){
-      var card=document.createElement('div'); card.className='qc';
-      card.style.cssText='width:'+cardW+';height:'+cardH+';-webkit-box-sizing:border-box;box-sizing:border-box;';
-      var imgH=d.img?'<img src="'+d.img+'" alt="'+d.name+'" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;object-position:center center;display:block;-webkit-filter:brightness(0.95) saturate(1.05);filter:brightness(0.95) saturate(1.05)" loading="eager" decoding="async" onerror="this.style.display=\'none\'">':'<div class="qc-emoji">🥙</div>';
-      card.innerHTML='<div class="qc-img-wrap">'+imgH+'</div>'
-        +'<div class="qc-info"><div class="qc-top-row"><div class="qc-name">'+d.name+'</div><div class="qc-price">'+d.price+'</div></div><div class="qc-sub">'+d.sub+'</div></div>';
-      grid.appendChild(card);
-    });
+    grid.className='quad-grid-pre';
+    grid.style.cssText='position:absolute;top:0;left:0;right:0;bottom:0;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;gap:.35vh;padding:.7vh 1.4vw .7vh;opacity:0;pointer-events:none;-webkit-box-sizing:border-box;box-sizing:border-box';
+
+    function mkHdr(label){
+      var h=document.createElement('div');
+      h.setAttribute('data-sep','1');
+      h.style.cssText='-webkit-flex-shrink:0;flex-shrink:0;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;gap:.8vw;padding:.3vh 0;opacity:0';
+      h.innerHTML='<div style="-webkit-flex:1;flex:1;height:1px;background:linear-gradient(270deg,rgba(201,168,76,.4),rgba(201,168,76,.08))"></div>'
+        +'<span style="font-family:\'Cormorant Garamond\',serif;font-size:1.15vw;letter-spacing:.32em;text-transform:uppercase;color:rgba(232,197,106,.85);font-weight:700;white-space:nowrap;-webkit-flex-shrink:0;flex-shrink:0;text-shadow:0 0 20px rgba(201,168,76,.3)">'+label+'</span>'
+        +'<div style="-webkit-flex:1;flex:1;height:1px;background:linear-gradient(90deg,rgba(201,168,76,.4),rgba(201,168,76,.08))"></div>';
+      return h;
+    }
+
+    function mkRow(dishes){
+      var row=document.createElement('div');
+      row.style.cssText='-webkit-flex:1;flex:1;min-height:0;display:-webkit-flex;display:flex;gap:.6vw';
+      dishes.forEach(function(d){
+        var card=document.createElement('div');
+        card.className='qc';
+        card.style.cssText='-webkit-flex:1;flex:1;min-width:0;height:100%;-webkit-box-sizing:border-box;box-sizing:border-box;';
+        var imgH=d.img
+          ?'<img src="'+d.img+'" alt="'+d.name+'" style="'+imgStyle+'" loading="eager" decoding="async" onerror="this.style.display=\'none\'">'
+          :'<div class="qc-emoji">🥙</div>';
+        card.innerHTML='<div class="qc-img-wrap">'+(d.nr?'<div class="qc-nr">'+d.nr+'</div>':'')+imgH+'</div>'
+          +'<div class="qc-info"><div class="qc-top-row"><div class="qc-name">'+d.name+'</div><div class="qc-price">'+d.price+'</div></div><div class="qc-sub">'+d.sub+'</div></div>';
+        row.appendChild(card);
+      });
+      return row;
+    }
+
+    grid.appendChild(mkHdr('Vorspeisen'));
+    grid.appendChild(mkRow(VORSPEISEN));
+    grid.appendChild(mkHdr('Döner'));
+    grid.appendChild(mkRow(DOENER));
+
     document.getElementById('quadArea').appendChild(grid);
     quadSceneEls[si]=grid;
   });
@@ -380,9 +417,8 @@ function showQuadScene(si){
   var grid=quadSceneEls[si]; if(!grid) return;
   grid.style.webkitTransition='none'; grid.style.transition='none'; grid.style.opacity='1'; grid.style.pointerEvents='auto';
   var choreo=pickQC();
-  var _all=[].slice.call(grid.children);
-  var seps=_all.filter(function(el){return el.getAttribute('data-sep');});
-  var cards=_all.filter(function(el){return !el.getAttribute('data-sep');});
+  var seps=[].slice.call(grid.querySelectorAll('[data-sep]'));
+  var cards=[].slice.call(grid.querySelectorAll('.qc'));
   seps.forEach(function(s){s.style.webkitTransition='none';s.style.transition='none';s.style.opacity='0';s.style.webkitTransform='none';s.style.transform='none';});
   cards.forEach(function(card,i){
     card.classList.remove('landed');
@@ -405,9 +441,8 @@ function showQuadScene(si){
 }
 function hideQuadScene(si){
   var grid=quadSceneEls[si]; if(!grid) return;
-  var _all2=[].slice.call(grid.children);
-  var seps=_all2.filter(function(el){return el.getAttribute('data-sep');});
-  var cards=_all2.filter(function(el){return !el.getAttribute('data-sep');});
+  var seps=[].slice.call(grid.querySelectorAll('[data-sep]'));
+  var cards=[].slice.call(grid.querySelectorAll('.qc'));
   seps.forEach(function(s){s.style.webkitTransition='opacity 220ms ease';s.style.transition='opacity 220ms ease';s.style.opacity='0';});
   var n=cards.length;
   cards.forEach(function(card,i){
@@ -463,25 +498,6 @@ function showMainView(){
 buildMainView();
 prebuildQuadScenes();
 
-/* ── Kategorie-Trenner in Quad-Szene ── */
-(function(){
-  var area = document.getElementById('quadArea');
-  if(!area) return;
-  var grid = area.querySelector('.quad-grid-pre');
-  if(!grid) return;
-  var cards = grid.children;
-  if(cards.length < 6) return;
-  var vsLen = VORSPEISEN.length; /* 5 */
-  var sep = document.createElement('div');
-  sep.style.cssText='width:100%;height:0;position:relative;overflow:visible;pointer-events:none;flex-shrink:0;z-index:5';
-  sep.setAttribute('data-sep','1');
-  sep.innerHTML='<div style="position:absolute;top:-.5vh;left:0;right:0;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;gap:.7vw;padding:0 .3vw">'
-    +'<span style="font-family:\'Cormorant Garamond\',serif;font-size:.95vw;letter-spacing:.28em;text-transform:uppercase;color:rgba(201,168,76,.5);font-style:italic;white-space:nowrap;flex-shrink:0">Vorspeisen</span>'
-    +'<div style="flex:1;height:1px;background:linear-gradient(90deg,rgba(201,168,76,.22),rgba(201,168,76,.08),rgba(201,168,76,.22))"></div>'
-    +'<span style="font-family:\'Cormorant Garamond\',serif;font-size:.95vw;letter-spacing:.28em;text-transform:uppercase;color:rgba(201,168,76,.5);font-style:italic;white-space:nowrap;flex-shrink:0">Döner</span>'
-    +'</div>';
-  grid.insertBefore(sep, cards[vsLen]);
-})();
 showMainView();
 (function(){
   function fs(){var e=document.documentElement;if(!document.fullscreenElement&&!document.webkitFullscreenElement){if(e.requestFullscreen)e.requestFullscreen().catch(function(){});else if(e.webkitRequestFullscreen)e.webkitRequestFullscreen();}}
