@@ -808,5 +808,11 @@ tick(); setInterval(tick,60000);
   setInterval(tick, 500);
 })();
 </script>
+<script>
+/* Offline-Speicher: bei kurzem Internet-/Server-Ausfall gespeicherte Version zeigen */
+if('serviceWorker' in navigator&&location.protocol==='https:'){
+  window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});
+}
+</script>
 </body>
 </html>
