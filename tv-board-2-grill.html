@@ -192,11 +192,19 @@ body{font-family:'Jost',sans-serif;color:#f0ebe0;
 .mv-grid-4 .mv-bar{padding:.7vh 1.1vw .9vh}
 .mv-grid-4 .mv-sub{font-size:.95vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* Mix Grill (13, 14): Karten minimal größer, Bild komplett sichtbar */
-.mv-grid-4 .mv-card:nth-child(-n+3){height:calc(37% - .54vh)}
-.mv-grid-4 .mv-card:nth-child(n+4){height:calc(31.5% - .54vh)}
+.mv-grid-4 .mv-card:nth-child(-n+3){height:calc(40% - .54vh)}
+.mv-grid-4 .mv-card:nth-child(n+4){height:calc(30% - .54vh)}
 .mv-grid-4 .mv-card:nth-child(1),.mv-grid-4 .mv-card:nth-child(2){width:calc(36% - .4vw)}
 .mv-grid-4 .mv-card:nth-child(3){width:calc(28% - .4vw)}
-.mv-grid-4 .mv-card:nth-child(-n+2) .mv-img{object-fit:contain;top:0;left:0;width:100%;height:100%}
+.mv-grid-4 .mv-card:nth-child(-n+2) .mv-img{object-fit:contain;top:3%;left:0;width:100%;height:97%;
+  -webkit-filter:brightness(1) saturate(1.08) drop-shadow(0 1.4vh 1.2vh rgba(0,0,0,.85));
+  filter:brightness(1) saturate(1.08) drop-shadow(0 1.4vh 1.2vh rgba(0,0,0,.85))}
+/* Mix Grill: eleganter goldener Lichtschein hinter dem Teller */
+.mv-grid-4 .mv-card:nth-child(-n+2) .mv-img-area{
+  background:radial-gradient(ellipse 36% 66% at 50% 52%,rgba(240,205,120,.34) 0%,rgba(201,168,76,.13) 42%,transparent 74%),
+             radial-gradient(ellipse 78% 70% at 50% 48%,rgba(10,30,14,.85) 0%,rgba(3,7,4,1) 100%)}
+.mv-grid-4 .mv-card:nth-child(-n+2){border-color:rgba(201,168,76,.42);
+  box-shadow:0 6px 24px rgba(0,0,0,.75),inset 0 1px 0 rgba(232,197,106,.25),0 0 1.2vw rgba(201,168,76,.10)}
 
 /* ── Animation wie Board 1: gestaffelter Einstieg + Spotlight, das durch die Gerichte wandert ── */
 @-webkit-keyframes imgFloat{
