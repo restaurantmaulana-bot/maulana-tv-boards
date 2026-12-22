@@ -1,7 +1,7 @@
 /* Maulana TV-Boards – Offline-Speicher
    Bei Internet: immer die neueste Version vom Server (und im Speicher ablegen).
    Ohne Internet / Server-Fehler: gespeicherte Version anzeigen statt Fehlerseite. */
-var CACHE = 'maulana-tv-v1';
+var CACHE = 'maulana-tv-v2';
 var BOARDS = [
   'tv-board-1-getraenke-dessert.html',
   'tv-board-2-grill.html',
@@ -44,12 +44,26 @@ function withTimeout(p, ms) {
   });
 }
 
+/* Ersatzseite, falls weder Internet noch gespeicherte Kopie da ist:
+   dunkler Bildschirm statt weißer Fehlerseite, lädt alle 15 s neu, bis das Board wieder da ist. */
+function retryPage() {
+  var html = '<!DOCTYPE html><html><head><meta charset="utf-8">' +
+    '<meta http-equiv="refresh" content="15"><title>Maulana</title></head>' +
+    '<body style="margin:0;background:#111;color:#c9a227;font-family:sans-serif;' +
+    'display:flex;align-items:center;justify-content:center;height:100vh;font-size:3vw">' +
+    'Verbindung wird hergestellt …' +
+    '<script>setTimeout(function(){location.reload();},15000);<\/script></body></html>';
+  return new Response(html, { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+}
+
 self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
   var isPage = req.mode === 'navigate';
+  /* Seiten: neue Anfrage nur aus der URL bauen (ältere TV-Browser lehnen sonst ab) */
+  var netReq = isPage ? new Request(req.url, { cache: 'no-store', credentials: 'same-origin' }) : req;
   e.respondWith(
-    withTimeout(fetch(req, isPage ? { cache: 'no-store' } : undefined), isPage ? 8000 : 20000)
+    withTimeout(fetch(netReq), isPage ? 8000 : 20000)
       .then(function (res) {
         if (res && res.ok) {
           var copy = res.clone();
@@ -60,7 +74,11 @@ self.addEventListener('fetch', function (e) {
       })
       .catch(function () {
         return caches.match(req, { ignoreSearch: true }).then(function (hit) {
-          return hit || new Response('', { status: 503 });
+          if (hit) return hit;
+          /* keine Kopie: normal ohne Zeitlimit nochmal versuchen */
+          return fetch(req).catch(function () {
+            return isPage ? retryPage() : new Response('', { status: 503 });
+          });
         });
       })
   );
